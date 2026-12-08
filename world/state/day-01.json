@@ -1,0 +1,73 @@
+{
+  "day": 1,
+  "date": "2026-12-10",
+  "towerName": null,
+  "stats": {
+    "followers": 1,
+    "comments": 0,
+    "shares": 0
+  },
+  "bricks": 0,
+  "water_m": 0,
+  "sandbags": 0,
+  "floors": [
+    {
+      "n": 1,
+      "type": "home",
+      "name": "FOUNDER'S ROOM",
+      "tenants": [
+        "founder"
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": "founder",
+      "handle": "@thelast.tower",
+      "job": "FOUNDER",
+      "floor": 1,
+      "day": 1,
+      "staff": true,
+      "points": {}
+    }
+  ],
+  "plots": [
+    {
+      "floor": 2,
+      "label": "RADIO ROOM?",
+      "type": "radio"
+    },
+    {
+      "floor": 3,
+      "label": "BAKERY?",
+      "type": "bakery"
+    },
+    {
+      "floor": 4,
+      "label": "LOOKOUT?",
+      "type": "lookout"
+    },
+    {
+      "floor": 5,
+      "label": "SHOP?",
+      "type": "market",
+      "market": true
+    }
+  ],
+  "story": {
+    "flags": []
+  },
+  "log": [
+    "Day 1. One floor. One resident. The sea is rising."
+  ],
+  "history": [
+    {
+      "day": 1,
+      "followers": 1,
+      "residents": 1,
+      "floors": 1,
+      "sea": 0,
+      "top": 3
+    }
+  ]
+}

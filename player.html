@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode player · The Tower</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0a12; color: #f4f1e8; font: 13px/1.4 ui-monospace, Menlo, monospace; }
+  body { display: grid; grid-template-rows: 1fr auto; place-items: center; }
+  canvas { height: min(86vh, 1920px); aspect-ratio: 9 / 16; image-rendering: pixelated; background: #000; }
+  .bar { display: flex; gap: 10px; align-items: center; padding: 10px; width: min(900px, 96vw); }
+  input[type=range] { flex: 1; }
+  button { background: #ffcc4d; border: 0; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .safe { position: fixed; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="360" height="640"></canvas>
+<div class="bar">
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+  <span id="time">0.00s</span>
+  <label><input id="safe" type="checkbox"> safe area</label>
+</div>
+<script type="module">
+import { loadEpisode } from './engine/runtime.js';
+
+const params = new URLSearchParams(location.search);
+const ep = await loadEpisode(params.get('ep') || 'day-01');
+const canvas = document.getElementById('c');
+const scrub = document.getElementById('scrub'), timeEl = document.getElementById('time');
+let t = Number(params.get('t') || 0), playing = false, last = 0;
+// the episode's mix (scripts/sound.mjs), played in step with the picture
+const audio = new Audio(`out/${params.get('ep') || 'day-01'}.wav`);
+audio.preload = 'auto';
+const syncAudio = () => { if (playing) { if (Math.abs(audio.currentTime - t) > 0.08) audio.currentTime = t; audio.play().catch(() => {}); } else audio.pause(); };
+
+function show() {
+  ep.draw(canvas, t);
+  if (document.getElementById('safe').checked) {
+    const c = canvas.getContext('2d');
+    c.strokeStyle = 'rgba(255,80,80,0.9)'; c.lineWidth = 1; c.strokeRect(40.5, 96.5, 256, 320);
+  }
+  scrub.value = Math.round((t / ep.duration) * 1000);
+  timeEl.textContent = t.toFixed(2) + 's';
+}
+function loop(now) {
+  if (playing) { t = audio.readyState > 2 && !audio.paused ? audio.currentTime : t + (now - last) / 1000; if (t >= ep.duration) { t = ep.duration; playing = false; syncAudio(); } }
+  last = now; show(); requestAnimationFrame(loop);
+}
+document.getElementById('play').onclick = () => { if (t >= ep.duration) t = 0; playing = !playing; syncAudio(); };
+scrub.oninput = () => { t = (scrub.value / 1000) * ep.duration; playing = false; syncAudio(); };
+addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); playing = !playing; syncAudio(); } });
+requestAnimationFrame(loop);
+
+// used by scripts/render.mjs
+window.__episode = { duration: ep.duration, fps: ep.fps };
+window.__frames = (start, count) => {
+  const outs = [];
+  for (let i = start; i < start + count; i++) { ep.draw(canvas, i / ep.fps); outs.push(canvas.toDataURL('image/png')); }
+  return outs;
+};
+window.__ready = true;
+</script>
+</body>
+</html>

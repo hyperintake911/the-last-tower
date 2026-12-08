@@ -1,0 +1,10 @@
+out/
+.DS_Store
+# Local secrets written by `elevenlabs onboard`
+/.env
+node_modules/
+
+# Kept off the public repo: story spoilers, raw comments before moderation, paid voice cache
+PLAN-season-1.md
+world/input/
+audio/vo-cache/

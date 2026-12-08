@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Tower · find your room</title>
+<meta name="description" content="A tower in a rising sea, built by the people who comment. Find your room.">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<div class="demo" id="demo" hidden>DEMO DATA · NOT REAL RESIDENTS</div>
+<canvas id="world" aria-label="The tower, live. Drag to look around."></canvas>
+
+<header class="top">
+  <div class="brand"><b id="name">THE TOWER</b><span class="live" id="day">● DAY 1</span></div>
+  <div class="chips">
+    <div class="chip"><b id="floors">1</b><span>FLOORS</span></div>
+    <div class="chip"><b id="pop">1</b><span>RESIDENTS</span></div>
+    <div class="chip sea"><b id="sea">+0.0</b><span>SEA (M)</span></div>
+  </div>
+  <div class="ticker"><span id="ticker"></span></div>
+</header>
+
+<section class="sheet" id="sheet" aria-label="Tower panel">
+  <button class="grab" id="grab" aria-label="Show or hide panel">▾</button>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="room">MY ROOM</button>
+    <button role="tab" aria-selected="false" data-tab="rank">RANKING</button>
+    <button role="tab" aria-selected="false" data-tab="council">COUNCIL</button>
+    <button role="tab" aria-selected="false" data-tab="data">DATA</button>
+    <button role="tab" aria-selected="false" data-tab="how">HOW</button>
+  </div>
+
+  <div class="panel" data-panel="room">
+    <form class="search" id="find">
+      <input id="q" placeholder="@handle or floor number" autocomplete="off" aria-label="Your handle or a floor number">
+      <button class="btn">Fly there</button>
+    </form>
+    <div id="me"></div>
+    <h3>BUSIEST FLOORS</h3>
+    <div class="row" id="busy"></div>
+    <button class="btn wide" id="shopBtn">＋ Put my shop in the tower</button>
+    <p class="muted" style="font-size:12px;margin-top:10px">Comment your name, a job and one fact on <span id="handle2"></span>'s latest post to move in.</p>
+  </div>
+
+  <div class="panel" data-panel="rank" hidden>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div class="seg" id="period"><button aria-pressed="true" data-p="week">THIS WEEK</button><button aria-pressed="false" data-p="all">ALL TIME</button></div>
+      <select id="floorFilter" aria-label="Filter by floor"><option value="">All floors</option></select>
+    </div>
+    <ul class="list" id="ranking" style="margin-top:10px"></ul>
+  </div>
+
+  <div class="panel" data-panel="council" hidden>
+    <h3>FOUNDER</h3><ul class="list" id="founder"></ul>
+    <h3>TOWER COUNCIL · THIS WEEK</h3>
+    <p class="muted" style="font-size:12px;margin:0 0 6px">The top <span id="csize">5</span> residents by this week's points. The council picks between options when the comments tie.</p>
+    <ul class="list" id="council"></ul>
+    <h3>FLOOR CAPTAINS</h3>
+    <p class="muted" style="font-size:12px;margin:0 0 6px">Most points this week on each floor. Captains name their floor's room.</p>
+    <ul class="list" id="captains"></ul>
+  </div>
+
+  <div class="panel" data-panel="data" hidden>
+    <div class="big3" id="big3"></div>
+    <h3>NEXT FLOOR</h3>
+    <div class="muted" id="nextFloor"></div><div class="bar" style="border-color:var(--line);background:var(--ink2)"><i id="nextBar"></i></div>
+    <h3>THE RACE · TOWER TOP VS THE SEA</h3>
+    <svg class="chart" id="race" viewBox="0 0 400 180" role="img" aria-label="Tower height and sea level by day"></svg>
+    <div class="legend"><span><i style="background:var(--gold)"></i>tower top</span><span><i style="background:var(--seaL)"></i>sea level</span></div>
+    <h3>FOLLOWERS BY DAY</h3>
+    <svg class="chart" id="followers" viewBox="0 0 400 120" role="img" aria-label="Followers by day"></svg>
+    <h3>JOBS IN THE TOWER</h3>
+    <div class="row" id="jobs"></div>
+    <h3>LOG</h3>
+    <div id="log" class="muted" style="font-size:12px"></div>
+  </div>
+
+  <div class="panel how" data-panel="how" hidden>
+    <h3>HOW IT WORKS</h3>
+    <div id="rules"></div>
+    <h3>POINTS</h3>
+    <table class="pts" id="ptsTable"></table>
+    <h3>ROOM LEVELS</h3>
+    <div class="row" id="levels"></div>
+    <h3>HOUSE RULES</h3>
+    <p>Every number is real: follows, comments and shares come from the platforms. Nothing is bought or faked.</p>
+    <p>Handles are checked before they appear. No hate, no ads, nothing about kids.</p>
+    <p>Shopfronts are free in season 1. Anything paid later always carries a sponsor sign in the world.</p>
+  </div>
+</section>
+
+<div class="fabs">
+  <button class="fab" id="whole" title="Whole tower" aria-label="Show the whole tower">⤢</button>
+  <button class="fab" id="toSea" title="Waterline" aria-label="Go to the waterline">≈</button>
+  <button class="fab" id="timeBtn" title="Time machine" aria-label="Time machine" aria-pressed="false">◷</button>
+  <button class="fab" id="help" title="How it works" aria-label="How it works">?</button>
+</div>
+<div class="timebar" id="timebar"><span class="muted">DAY</span><input type="range" id="dayRange" min="1" max="1" value="1" aria-label="Day"><b id="dayLabel">1</b></div>
+
+<div class="modal" id="shopModal" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+  <div class="card">
+    <h2 id="shopTitle">The Market Floor</h2>
+    <p>Small businesses, makers and creators get a shopfront in the tower, with their name over the door.</p>
+    <p><b>Season 1: free.</b> Comment <b>SHOP</b> and your business name on any episode. We place shopfronts in the order they come in.</p>
+    <p class="sub">Coming in season 2: bigger shopfronts and sponsored floors. They will always carry a sponsor sign in the world and on the post.</p>
+    <button class="btn wide" data-close>Got it</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module" src="site/app.js"></script>
+</body>
+</html>

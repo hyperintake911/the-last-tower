@@ -1,0 +1,17 @@
+{
+  "handle": "@thelast.tower",
+  "note": "The Instagram handle. Every episode and the site read it.",
+  "voice": {
+    "engine": "elevenlabs",
+    "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+    "name": "George",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.75
+    },
+    "note": "engine: 'elevenlabs' (key in .env), 'say' (free macOS voice), or 'files' (your own out/<episode>-vo/line-NN.wav). Changing voiceId/model/text regenerates only the affected lines; the rest come from audio/vo-cache."
+  },
+  "latestPostUrl": "",
+  "siteUrl": ""
+}

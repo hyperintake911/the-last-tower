@@ -1,0 +1,70 @@
+{
+  "voice": "elevenlabs:George",
+  "lines": [
+    {
+      "at": 0.3,
+      "dur": 1.929,
+      "say": "This tower has one floor."
+    },
+    {
+      "at": 2.9,
+      "dur": 1.948,
+      "say": "And the sea is rising."
+    },
+    {
+      "at": 5.5,
+      "dur": 2.585,
+      "say": "That's me. The only one living here."
+    },
+    {
+      "at": 9,
+      "dur": 1.675,
+      "say": "Everyone else comes from you."
+    },
+    {
+      "at": 11.15,
+      "dur": 3.913,
+      "say": "Comment, and you move in. With a job, and a room."
+    },
+    {
+      "at": 15.35,
+      "dur": 1.882,
+      "say": "Up here, empty floors."
+    },
+    {
+      "at": 17.5,
+      "dur": 3.191,
+      "say": "A radio room? A bakery? A little shop?"
+    },
+    {
+      "at": 21.2,
+      "dur": 2.123,
+      "say": "Our only visitor, so far."
+    },
+    {
+      "at": 23.5,
+      "dur": 0.769,
+      "say": "A thief."
+    },
+    {
+      "at": 25.2,
+      "dur": 1.733,
+      "say": "Every follow is a brick."
+    },
+    {
+      "at": 27.9,
+      "dur": 1.463,
+      "say": "The sea doesn't wait."
+    },
+    {
+      "at": 30.9,
+      "dur": 1.732,
+      "say": "Comment the job you'd do up here."
+    },
+    {
+      "at": 34.2,
+      "dur": 1.64,
+      "say": "And the tower needs a name."
+    }
+  ]
+}

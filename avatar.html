@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>The Tower · avatar</title>
+<style>body{margin:0;background:#111;display:flex;gap:16px;padding:16px;flex-wrap:wrap}img{width:320px;border-radius:50%;image-rendering:pixelated}</style>
+</head>
+<body>
+<script type="module">
+// Profile pictures, drawn by the same renderer as the site and the videos.
+// scripts/avatar.mjs saves them to out/avatar/. Re-run as the tower grows.
+import { createRenderer } from './engine/render.js';
+import { loadJSON } from './engine/episode.js';
+import { WORLD, floorBottom } from './engine/world.js';
+
+const latest = await loadJSON('world/state/latest.json');
+const state = await loadJSON('world/state/' + latest.file);
+const renderer = createRenderer();
+
+// frame the whole tower: from just under the sea to above the scaffold
+function shot(st, { sunX = WORLD.TX - 52, pad = 34, t = 3 } = {}) {
+  const top = floorBottom(st.floors.length + 1) + 92, bottom = WORLD.WATER0 - pad;
+  const size = top - bottom, scale = Math.ceil(1080 / size);
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  renderer.render(c, st, { t, camera: { x: WORLD.TX, y: (top + bottom) / 2, z: 1 }, extra: { sunX } });
+  const big = document.createElement('canvas'); big.width = big.height = size * scale;
+  const b = big.getContext('2d'); b.imageSmoothingEnabled = false; b.drawImage(c, 0, 0, big.width, big.height);
+  return big.toDataURL('image/png');
+}
+const grown = n => { const s = structuredClone(state); for (let k = s.floors.length + 1; k <= n; k++) s.floors.push({ n: k, type: 'rooms', name: `FLOOR ${k}`, tenants: [] }); return s; };
+
+window.__avatars = [
+  { name: 'today', png: shot(state) },                       // the real tower as it is
+  { name: 'three-floors', png: shot(grown(3)) },
+];
+for (const a of window.__avatars) { const i = new Image(); i.src = a.png; i.title = a.name; document.body.append(i); }
+window.__ready = true;
+</script>
+</body>
+</html>

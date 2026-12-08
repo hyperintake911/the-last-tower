@@ -1,0 +1,13 @@
+{
+  "name": "the-tower",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs 4180",
+    "sound": "node scripts/sound.mjs",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.82.0"
+  }
+}

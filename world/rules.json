@@ -1,0 +1,44 @@
+{
+  "bricks_per_follow": 1,
+  "bricks_per_floor": 20,
+  "water_rise_per_day_m": 1,
+  "storm_multiplier": 3,
+  "shares_per_sandbag": 10,
+  "sandbag_holds_m": 1,
+  "room_capacity": 3,
+  "points": {
+    "move_in": 10,
+    "comment": 5,
+    "extra_comment": 1,
+    "extra_comment_max": 10,
+    "tag_friend": 3,
+    "tag_friend_max": 10,
+    "recruit": 25,
+    "story": 30,
+    "vote": 5,
+    "tag_shop": 30
+  },
+  "room_levels": [
+    {
+      "name": "HAMMOCK",
+      "min": 0
+    },
+    {
+      "name": "ROOM",
+      "min": 20
+    },
+    {
+      "name": "SUITE",
+      "min": 45
+    },
+    {
+      "name": "LOFT",
+      "min": 80
+    },
+    {
+      "name": "PENTHOUSE",
+      "min": 140
+    }
+  ],
+  "council_size": 5
+}

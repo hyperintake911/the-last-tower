@@ -1,0 +1,1483 @@
+{
+  "day": 9,
+  "date": "2026-12-18",
+  "towerName": "Gullhaven",
+  "stats": {
+    "followers": 475,
+    "comments": 41,
+    "shares": 134
+  },
+  "bricks": 14,
+  "water_m": 0,
+  "sandbags": 1,
+  "floors": [
+    {
+      "n": 1,
+      "type": "home",
+      "name": "FOUNDER'S ROOM",
+      "tenants": [
+        "founder",
+        "@demo_painter_04",
+        "@demo_carpenter_05"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "radio",
+      "name": "RADIO ROOM",
+      "tenants": [
+        "@demo_baker_01",
+        "@demo_radiooperator_02",
+        "@demo_fisher_03"
+      ]
+    },
+    {
+      "n": 3,
+      "type": "bakery",
+      "name": "BAKERY",
+      "tenants": [
+        "@demo_cook_08",
+        "@demo_mechanic_09",
+        "@demo_gardener_10"
+      ]
+    },
+    {
+      "n": 4,
+      "type": "lookout",
+      "name": "LOOKOUT",
+      "tenants": [
+        "@demo_sailor_15",
+        "@demo_nurse_06",
+        "@demo_lookout_07"
+      ]
+    },
+    {
+      "n": 5,
+      "type": "market",
+      "name": "SHOP",
+      "tenants": [
+        "@demo_diver_12",
+        "@demo_DJ_13",
+        "@demo_tailor_14"
+      ]
+    },
+    {
+      "n": 6,
+      "type": "library",
+      "name": "LIBRARY",
+      "tenants": [
+        "@demo_librarian_16",
+        "@demo_baker_17",
+        "@demo_radiooperator_18"
+      ]
+    },
+    {
+      "n": 7,
+      "type": "rooms",
+      "name": "FLOOR 7",
+      "tenants": [
+        "@demo_teacher_11",
+        "@demo_fisher_19",
+        "@demo_diver_44"
+      ]
+    },
+    {
+      "n": 8,
+      "type": "garden",
+      "name": "GREENHOUSE",
+      "tenants": [
+        "@demo_gardener_26",
+        "@demo_teacher_27",
+        "@demo_diver_28"
+      ]
+    },
+    {
+      "n": 9,
+      "type": "rooms",
+      "name": "FLOOR 9",
+      "tenants": [
+        "@demo_lookout_23",
+        "@demo_cook_24",
+        "@demo_mechanic_25"
+      ]
+    },
+    {
+      "n": 10,
+      "type": "woodshop",
+      "name": "WOODSHOP",
+      "tenants": [
+        "@demo_painter_20",
+        "@demo_carpenter_21",
+        "@demo_nurse_22"
+      ]
+    },
+    {
+      "n": 11,
+      "type": "fishery",
+      "name": "FISHERY",
+      "tenants": [
+        "@demo_fisher_35",
+        "@demo_painter_36",
+        "@demo_carpenter_37"
+      ]
+    },
+    {
+      "n": 12,
+      "type": "dock",
+      "name": "SAIL LOFT",
+      "tenants": [
+        "@demo_librarian_32",
+        "@demo_baker_33",
+        "@demo_radiooperator_34"
+      ]
+    },
+    {
+      "n": 13,
+      "type": "rooms",
+      "name": "FLOOR 13",
+      "tenants": [
+        "@demo_DJ_29",
+        "@demo_tailor_30",
+        "@demo_sailor_31"
+      ]
+    },
+    {
+      "n": 14,
+      "type": "kitchen",
+      "name": "KITCHEN",
+      "tenants": [
+        "@demo_mechanic_41",
+        "@demo_gardener_42",
+        "@demo_teacher_43"
+      ]
+    },
+    {
+      "n": 15,
+      "type": "rooms",
+      "name": "FLOOR 15",
+      "tenants": [
+        "@demo_nurse_38",
+        "@demo_lookout_39",
+        "@demo_cook_40"
+      ]
+    },
+    {
+      "n": 16,
+      "type": "rooms",
+      "name": "FLOOR 16",
+      "tenants": []
+    },
+    {
+      "n": 17,
+      "type": "rooms",
+      "name": "FLOOR 17",
+      "tenants": []
+    },
+    {
+      "n": 18,
+      "type": "rooms",
+      "name": "FLOOR 18",
+      "tenants": [
+        "@demo_DJ_45",
+        "@demo_tailor_46"
+      ]
+    },
+    {
+      "n": 19,
+      "type": "rooms",
+      "name": "FLOOR 19",
+      "tenants": [
+        "@demo_radiooperator_50",
+        "@demo_fisher_51",
+        "@demo_painter_52"
+      ]
+    },
+    {
+      "n": 20,
+      "type": "dock",
+      "name": "SAIL LOFT",
+      "tenants": [
+        "@demo_sailor_47",
+        "@demo_librarian_48",
+        "@demo_baker_49"
+      ]
+    },
+    {
+      "n": 21,
+      "type": "rooms",
+      "name": "FLOOR 21",
+      "tenants": []
+    },
+    {
+      "n": 22,
+      "type": "workshop",
+      "name": "WORKSHOP",
+      "tenants": [
+        "@demo_teacher_59",
+        "@demo_diver_60"
+      ]
+    },
+    {
+      "n": 23,
+      "type": "workshop",
+      "name": "WORKSHOP",
+      "tenants": [
+        "@demo_cook_56",
+        "@demo_mechanic_57",
+        "@demo_gardener_58"
+      ]
+    },
+    {
+      "n": 24,
+      "type": "rooms",
+      "name": "FLOOR 24",
+      "tenants": [
+        "@demo_carpenter_53",
+        "@demo_nurse_54",
+        "@demo_lookout_55"
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": "founder",
+      "handle": "@thelast.tower",
+      "job": "FOUNDER",
+      "floor": 1,
+      "day": 1,
+      "staff": true,
+      "points": {}
+    },
+    {
+      "id": "@demo_baker_01",
+      "handle": "@demo_baker_01",
+      "job": "BAKER",
+      "fact": "sings at night",
+      "floor": 2,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "extra": 4
+      },
+      "week": {
+        "n": 1,
+        "pts": 34
+      }
+    },
+    {
+      "id": "@demo_radiooperator_02",
+      "handle": "@demo_radiooperator_02",
+      "job": "RADIO OPERATOR",
+      "fact": "collects shells",
+      "floor": 2,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 25,
+        "extra": 6,
+        "stories": 60
+      },
+      "week": {
+        "n": 1,
+        "pts": 101
+      }
+    },
+    {
+      "id": "@demo_fisher_03",
+      "handle": "@demo_fisher_03",
+      "job": "RADIO OPERATOR",
+      "fact": "hates boats",
+      "floor": 2,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "extra": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_painter_04",
+      "handle": "@demo_painter_04",
+      "job": "RADIO OPERATOR",
+      "fact": "owns 3 cats",
+      "floor": 1,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 35,
+        "extra": 9,
+        "stories": 30
+      },
+      "week": {
+        "n": 2,
+        "pts": 12
+      }
+    },
+    {
+      "id": "@demo_carpenter_05",
+      "handle": "@demo_carpenter_05",
+      "job": "CARPENTER",
+      "fact": "afraid of gulls",
+      "floor": 1,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "votes": 5,
+        "extra": 1
+      },
+      "week": {
+        "n": 1,
+        "pts": 31
+      }
+    },
+    {
+      "id": "@demo_nurse_06",
+      "handle": "@demo_nurse_06",
+      "job": "NURSE",
+      "fact": "owns 3 cats",
+      "floor": 4,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 25,
+        "votes": 5,
+        "extra": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 7
+      }
+    },
+    {
+      "id": "@demo_lookout_07",
+      "handle": "@demo_lookout_07",
+      "job": "NURSE",
+      "fact": "hates boats",
+      "floor": 4,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 25,
+        "extra": 4,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 12
+      }
+    },
+    {
+      "id": "@demo_cook_08",
+      "handle": "@demo_cook_08",
+      "job": "COOK",
+      "fact": "sings at night",
+      "floor": 3,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 30,
+        "extra": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 5
+      }
+    },
+    {
+      "id": "@demo_mechanic_09",
+      "handle": "@demo_mechanic_09",
+      "job": "MECHANIC",
+      "fact": "never been to sea",
+      "floor": 3,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 25,
+        "extra": 10,
+        "votes": 10
+      },
+      "week": {
+        "n": 2,
+        "pts": 19
+      }
+    },
+    {
+      "id": "@demo_gardener_10",
+      "handle": "@demo_gardener_10",
+      "job": "MECHANIC",
+      "fact": "sings at night",
+      "floor": 3,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 30,
+        "extra": 11
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_teacher_11",
+      "handle": "@demo_teacher_11",
+      "job": "MECHANIC",
+      "fact": "sings at night",
+      "floor": 7,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "extra": 6
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_diver_12",
+      "handle": "@demo_diver_12",
+      "job": "DIVER",
+      "fact": "afraid of gulls",
+      "floor": 5,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 30,
+        "extra": 10
+      },
+      "week": {
+        "n": 2,
+        "pts": 16
+      }
+    },
+    {
+      "id": "@demo_DJ_13",
+      "handle": "@demo_DJ_13",
+      "job": "DIVER",
+      "fact": "owns 3 cats",
+      "floor": 5,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "votes": 5,
+        "stories": 30,
+        "extra": 1
+      },
+      "week": {
+        "n": 2,
+        "pts": 6
+      }
+    },
+    {
+      "id": "@demo_tailor_14",
+      "handle": "@demo_tailor_14",
+      "job": "TAILOR",
+      "fact": "sings at night",
+      "floor": 5,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 25,
+        "extra": 7,
+        "votes": 10
+      },
+      "week": {
+        "n": 2,
+        "pts": 20
+      }
+    },
+    {
+      "id": "@demo_sailor_15",
+      "handle": "@demo_sailor_15",
+      "job": "TAILOR",
+      "fact": "collects shells",
+      "floor": 4,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 30,
+        "extra": 3,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 10
+      }
+    },
+    {
+      "id": "@demo_librarian_16",
+      "handle": "@demo_librarian_16",
+      "job": "LIBRARIAN",
+      "fact": "reads maps",
+      "floor": 6,
+      "day": 4,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 3
+      },
+      "week": {
+        "n": 2,
+        "pts": 8
+      }
+    },
+    {
+      "id": "@demo_baker_17",
+      "handle": "@demo_baker_17",
+      "job": "LIBRARIAN",
+      "fact": "sings at night",
+      "floor": 6,
+      "day": 4,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 2
+      },
+      "week": {
+        "n": 2,
+        "pts": 7
+      }
+    },
+    {
+      "id": "@demo_radiooperator_18",
+      "handle": "@demo_radiooperator_18",
+      "job": "LIBRARIAN",
+      "fact": "never been to sea",
+      "floor": 6,
+      "day": 4,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 2,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 6
+      }
+    },
+    {
+      "id": "@demo_fisher_19",
+      "handle": "@demo_fisher_19",
+      "job": "LIBRARIAN",
+      "fact": "hates boats",
+      "floor": 7,
+      "day": 4,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 1,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_painter_20",
+      "handle": "@demo_painter_20",
+      "job": "PAINTER",
+      "fact": "never been to sea",
+      "floor": 10,
+      "day": 5,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 3
+      },
+      "week": {
+        "n": 2,
+        "pts": 5
+      }
+    },
+    {
+      "id": "@demo_carpenter_21",
+      "handle": "@demo_carpenter_21",
+      "job": "CARPENTER",
+      "fact": "can whistle",
+      "floor": 10,
+      "day": 5,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "extra": 6,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 8
+      }
+    },
+    {
+      "id": "@demo_nurse_22",
+      "handle": "@demo_nurse_22",
+      "job": "CARPENTER",
+      "fact": "hates boats",
+      "floor": 10,
+      "day": 5,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "extra": 3
+      },
+      "week": {
+        "n": 2,
+        "pts": 5
+      }
+    },
+    {
+      "id": "@demo_lookout_23",
+      "handle": "@demo_lookout_23",
+      "job": "LOOKOUT",
+      "fact": "reads maps",
+      "floor": 9,
+      "day": 5,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 3
+      },
+      "week": {
+        "n": 2,
+        "pts": 8
+      }
+    },
+    {
+      "id": "@demo_cook_24",
+      "handle": "@demo_cook_24",
+      "job": "COOK",
+      "fact": "can whistle",
+      "floor": 9,
+      "day": 5,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 4,
+        "votes": 5,
+        "stories": 30
+      },
+      "week": {
+        "n": 2,
+        "pts": 37
+      }
+    },
+    {
+      "id": "@demo_mechanic_25",
+      "handle": "@demo_mechanic_25",
+      "job": "MECHANIC",
+      "fact": "owns 3 cats",
+      "floor": 9,
+      "day": 5,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 3
+      },
+      "week": {
+        "n": 2,
+        "pts": 8
+      }
+    },
+    {
+      "id": "@demo_gardener_26",
+      "handle": "@demo_gardener_26",
+      "job": "GARDENER",
+      "fact": "reads maps",
+      "floor": 8,
+      "day": 5,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "extra": 7
+      },
+      "week": {
+        "n": 2,
+        "pts": 14
+      }
+    },
+    {
+      "id": "@demo_teacher_27",
+      "handle": "@demo_teacher_27",
+      "job": "GARDENER",
+      "fact": "hates boats",
+      "floor": 8,
+      "day": 5,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 4,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 13
+      }
+    },
+    {
+      "id": "@demo_diver_28",
+      "handle": "@demo_diver_28",
+      "job": "DIVER",
+      "fact": "sings at night",
+      "floor": 8,
+      "day": 5,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 3
+      },
+      "week": {
+        "n": 2,
+        "pts": 8
+      }
+    },
+    {
+      "id": "@demo_DJ_29",
+      "handle": "@demo_DJ_29",
+      "job": "DJ",
+      "fact": "hates boats",
+      "floor": 13,
+      "day": 6,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 4,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 8
+      }
+    },
+    {
+      "id": "@demo_tailor_30",
+      "handle": "@demo_tailor_30",
+      "job": "TAILOR",
+      "fact": "collects shells",
+      "floor": 13,
+      "day": 6,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 1
+      },
+      "week": {
+        "n": 2,
+        "pts": 6
+      }
+    },
+    {
+      "id": "@demo_sailor_31",
+      "handle": "@demo_sailor_31",
+      "job": "SAILOR",
+      "fact": "can whistle",
+      "floor": 13,
+      "day": 6,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 2
+      },
+      "week": {
+        "n": 1,
+        "pts": 22
+      }
+    },
+    {
+      "id": "@demo_librarian_32",
+      "handle": "@demo_librarian_32",
+      "job": "SAILOR",
+      "fact": "hates boats",
+      "floor": 12,
+      "day": 6,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 2
+      },
+      "week": {
+        "n": 1,
+        "pts": 22
+      }
+    },
+    {
+      "id": "@demo_baker_33",
+      "handle": "@demo_baker_33",
+      "job": "SAILOR",
+      "fact": "afraid of gulls",
+      "floor": 12,
+      "day": 6,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_radiooperator_34",
+      "handle": "@demo_radiooperator_34",
+      "job": "SAILOR",
+      "fact": "can whistle",
+      "floor": 12,
+      "day": 6,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 1
+      },
+      "week": {
+        "n": 2,
+        "pts": 6
+      }
+    },
+    {
+      "id": "@demo_fisher_35",
+      "handle": "@demo_fisher_35",
+      "job": "FISHER",
+      "fact": "can whistle",
+      "floor": 11,
+      "day": 6,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 4
+      },
+      "week": {
+        "n": 2,
+        "pts": 14
+      }
+    },
+    {
+      "id": "@demo_painter_36",
+      "handle": "@demo_painter_36",
+      "job": "FISHER",
+      "fact": "hates boats",
+      "floor": 11,
+      "day": 6,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 1,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 16
+      }
+    },
+    {
+      "id": "@demo_carpenter_37",
+      "handle": "@demo_carpenter_37",
+      "job": "FISHER",
+      "fact": "sings at night",
+      "floor": 11,
+      "day": 6,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 2
+      },
+      "week": {
+        "n": 2,
+        "pts": 6
+      }
+    },
+    {
+      "id": "@demo_nurse_38",
+      "handle": "@demo_nurse_38",
+      "job": "NURSE",
+      "fact": "collects shells",
+      "floor": 15,
+      "day": 7,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 1
+      },
+      "week": {
+        "n": 2,
+        "pts": 6
+      }
+    },
+    {
+      "id": "@demo_lookout_39",
+      "handle": "@demo_lookout_39",
+      "job": "LOOKOUT",
+      "fact": "afraid of gulls",
+      "floor": 15,
+      "day": 7,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 15,
+        "extra": 3,
+        "votes": 10
+      },
+      "week": {
+        "n": 2,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@demo_cook_40",
+      "handle": "@demo_cook_40",
+      "job": "COOK",
+      "fact": "reads maps",
+      "floor": 15,
+      "day": 7,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 1,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 11
+      }
+    },
+    {
+      "id": "@demo_mechanic_41",
+      "handle": "@demo_mechanic_41",
+      "job": "COOK",
+      "fact": "reads maps",
+      "floor": 14,
+      "day": 7,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 3,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 13
+      }
+    },
+    {
+      "id": "@demo_gardener_42",
+      "handle": "@demo_gardener_42",
+      "job": "COOK",
+      "fact": "reads maps",
+      "floor": 14,
+      "day": 7,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 1,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_teacher_43",
+      "handle": "@demo_teacher_43",
+      "job": "COOK",
+      "fact": "sings at night",
+      "floor": 14,
+      "day": 7,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 3,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 13
+      }
+    },
+    {
+      "id": "@demo_diver_44",
+      "handle": "@demo_diver_44",
+      "job": "DIVER",
+      "fact": "owns 3 cats",
+      "floor": 7,
+      "day": 7,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 1,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_DJ_45",
+      "handle": "@demo_DJ_45",
+      "job": "DIVER",
+      "fact": "owns 3 cats",
+      "floor": 18,
+      "day": 7,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 2,
+        "votes": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 12
+      }
+    },
+    {
+      "id": "@demo_tailor_46",
+      "handle": "@demo_tailor_46",
+      "job": "TAILOR",
+      "fact": "reads maps",
+      "floor": 18,
+      "day": 7,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 1,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_sailor_47",
+      "handle": "@demo_sailor_47",
+      "job": "SAILOR",
+      "fact": "owns 3 cats",
+      "floor": 20,
+      "day": 8,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 3
+      },
+      "week": {
+        "n": 2,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@demo_librarian_48",
+      "handle": "@demo_librarian_48",
+      "job": "SAILOR",
+      "fact": "collects shells",
+      "floor": 20,
+      "day": 8,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_baker_49",
+      "handle": "@demo_baker_49",
+      "job": "BAKER",
+      "fact": "reads maps",
+      "floor": 20,
+      "day": 8,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 3
+      },
+      "week": {
+        "n": 2,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@demo_radiooperator_50",
+      "handle": "@demo_radiooperator_50",
+      "job": "RADIO OPERATOR",
+      "fact": "hates boats",
+      "floor": 19,
+      "day": 8,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_fisher_51",
+      "handle": "@demo_fisher_51",
+      "job": "FISHER",
+      "fact": "sings at night",
+      "floor": 19,
+      "day": 8,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_painter_52",
+      "handle": "@demo_painter_52",
+      "job": "PAINTER",
+      "fact": "reads maps",
+      "floor": 19,
+      "day": 8,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 2
+      },
+      "week": {
+        "n": 2,
+        "pts": 22
+      }
+    },
+    {
+      "id": "@demo_carpenter_53",
+      "handle": "@demo_carpenter_53",
+      "job": "CARPENTER",
+      "fact": "owns 3 cats",
+      "floor": 24,
+      "day": 9,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_nurse_54",
+      "handle": "@demo_nurse_54",
+      "job": "NURSE",
+      "fact": "afraid of gulls",
+      "floor": 24,
+      "day": 9,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_lookout_55",
+      "handle": "@demo_lookout_55",
+      "job": "LOOKOUT",
+      "fact": "owns 3 cats",
+      "floor": 24,
+      "day": 9,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_cook_56",
+      "handle": "@demo_cook_56",
+      "job": "LOOKOUT",
+      "fact": "afraid of gulls",
+      "floor": 23,
+      "day": 9,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_mechanic_57",
+      "handle": "@demo_mechanic_57",
+      "job": "MECHANIC",
+      "fact": "owns 3 cats",
+      "floor": 23,
+      "day": 9,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_gardener_58",
+      "handle": "@demo_gardener_58",
+      "job": "MECHANIC",
+      "fact": "never been to sea",
+      "floor": 23,
+      "day": 9,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_teacher_59",
+      "handle": "@demo_teacher_59",
+      "job": "MECHANIC",
+      "fact": "never been to sea",
+      "floor": 22,
+      "day": 9,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    },
+    {
+      "id": "@demo_diver_60",
+      "handle": "@demo_diver_60",
+      "job": "MECHANIC",
+      "fact": "can whistle",
+      "floor": 22,
+      "day": 9,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 5
+      },
+      "week": {
+        "n": 2,
+        "pts": 15
+      }
+    }
+  ],
+  "plots": [
+    {
+      "floor": 2,
+      "label": "RADIO ROOM?",
+      "type": "radio"
+    },
+    {
+      "floor": 3,
+      "label": "BAKERY?",
+      "type": "bakery"
+    },
+    {
+      "floor": 4,
+      "label": "LOOKOUT?",
+      "type": "lookout"
+    },
+    {
+      "floor": 5,
+      "label": "SHOP?",
+      "type": "market",
+      "market": true
+    }
+  ],
+  "story": {
+    "flags": []
+  },
+  "log": [
+    "Day 1. One floor. One resident. The sea is rising.",
+    "Day 2. 11 moved in. Built floor 2.",
+    "Day 3. 4 moved in. Built floor 3, 4, 5.",
+    "Day 4. 4 moved in. Built floor 6. Floor 6 became the LIBRARY.",
+    "Day 5. 9 moved in. Built floor 7, 8, 9, 10. Floor 8 became the GREENHOUSE. Floor 10 became the WOODSHOP.",
+    "Day 6. 9 moved in. Built floor 11, 12, 13. Floor 11 became the FISHERY. Floor 12 became the SAIL LOFT.",
+    "Day 7. 9 moved in. Built floor 14, 15. Floor 14 became the KITCHEN.",
+    "Day 8. 6 moved in. Built floor 16, 17, 18, 19, 20. Floor 20 became the SAIL LOFT.",
+    "Day 9. 8 moved in. Built floor 21, 22, 23, 24. Floor 22 became the WORKSHOP. Floor 23 became the WORKSHOP."
+  ],
+  "history": [
+    {
+      "day": 1,
+      "followers": 1,
+      "residents": 1,
+      "floors": 1,
+      "sea": 0,
+      "top": 3
+    },
+    {
+      "day": 2,
+      "followers": 32,
+      "residents": 12,
+      "floors": 2,
+      "sea": 0,
+      "top": 8.5
+    },
+    {
+      "day": 3,
+      "followers": 86,
+      "residents": 16,
+      "floors": 5,
+      "sea": 0,
+      "top": 17.5
+    },
+    {
+      "day": 4,
+      "followers": 106,
+      "residents": 20,
+      "floors": 6,
+      "sea": 0,
+      "top": 20.5
+    },
+    {
+      "day": 5,
+      "followers": 183,
+      "residents": 29,
+      "floors": 10,
+      "sea": 0,
+      "top": 32.5
+    },
+    {
+      "day": 6,
+      "followers": 247,
+      "residents": 38,
+      "floors": 13,
+      "sea": 0,
+      "top": 41.5
+    },
+    {
+      "day": 7,
+      "followers": 281,
+      "residents": 47,
+      "floors": 15,
+      "sea": 0,
+      "top": 47.5
+    },
+    {
+      "day": 8,
+      "followers": 399,
+      "residents": 53,
+      "floors": 20,
+      "sea": 0,
+      "top": 62.5
+    },
+    {
+      "day": 9,
+      "followers": 475,
+      "residents": 61,
+      "floors": 24,
+      "sea": 0,
+      "top": 74.5
+    }
+  ],
+  "today": {
+    "newFollows": 76,
+    "built": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "newBags": 1,
+    "used": 1,
+    "rise": 0,
+    "movedIn": [
+      "@demo_carpenter_53",
+      "@demo_nurse_54",
+      "@demo_lookout_55",
+      "@demo_cook_56",
+      "@demo_mechanic_57",
+      "@demo_gardener_58",
+      "@demo_teacher_59",
+      "@demo_diver_60"
+    ],
+    "became": [
+      {
+        "floor": 22,
+        "name": "WORKSHOP"
+      },
+      {
+        "floor": 23,
+        "name": "WORKSHOP"
+      }
+    ]
+  },
+  "demo": true
+}
