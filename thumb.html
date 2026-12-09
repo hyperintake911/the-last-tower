@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>The Tower · thumbnail</title>
+<style>body{margin:0;background:#111;display:flex;gap:16px;padding:16px;align-items:flex-start}img{height:90vh;image-rendering:pixelated}</style>
+</head>
+<body>
+<script type="module">
+// An episode's cover, drawn from the episode itself:
+//   DAY N + the hook on top, today's numbers, the main shot behind,
+//   and 2–3 highlight moments framed like photos at the bottom.
+// Everything important sits inside the 3:4 crop the profile grid shows.
+// Driven by the episode's `thumb` block:
+//   thumb: { t, hook: ['ONE FLOOR.', 'THE SEA IS *RISING*.'], highlights: [{ t, label, at: [x, y] }] }
+import { loadEpisode } from './engine/runtime.js';
+import { createRenderer } from './engine/render.js';
+import { floorsBuilt } from './engine/world.js';
+import { text, measure } from './engine/font.js';
+import { P } from './engine/palette.js';
+
+const W = 360, H = 640, SCALE = 3, GRID = { y0: 80, y1: 560 }; // 1080×1440 centre crop
+try {
+  const id = new URLSearchParams(location.search).get('ep') || 'day-01';
+  const ep = await loadEpisode(id);
+  const mod = (await import(`./episodes/${id}.js`)).default;
+  mod.captions = []; // no subtitles on the cover
+  const spec = ep.thumb || { t: ep.authoredDuration * 0.5, hook: [ep.title.toUpperCase()], highlights: [] };
+  const renderer = createRenderer();
+  const shot = t => {
+    const c = Object.assign(document.createElement('canvas'), { width: W, height: H });
+    const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    mod.frame.call(mod, c, t, { state: ep.state, renderer, config: ep.config, tOut: t, outDuration: ep.duration });
+    return c;
+  };
+
+  const out = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const ctx = out.getContext('2d'); ctx.imageSmoothingEnabled = false;
+  const keep = mod.camera;
+  if (spec.camera) { const [x, y, z] = spec.camera; mod.camera = [[0, x, y, z], [1e6, x, y, z]]; }
+  mod.cover = true; // episodes can hide their HUD on the main shot
+  ctx.drawImage(shot(spec.t), 0, 0);
+  mod.cover = false; mod.camera = keep;
+
+  // a dark band at the top so the title reads over any sky
+  const band = ctx.createLinearGradient(0, 92, 0, 232);
+  band.addColorStop(0, 'rgba(20,14,28,0.92)'); band.addColorStop(0.65, 'rgba(20,14,28,0.7)'); band.addColorStop(1, 'rgba(20,14,28,0)');
+  ctx.fillStyle = band; ctx.fillRect(0, 92, W, 140);
+  ctx.fillStyle = 'rgba(20,14,28,0.92)'; ctx.fillRect(0, 0, W, 92); // also hides the episode's progress bar
+
+  const s = ep.state;
+  text(ctx, `DAY ${s.day}`, W / 2, 96, { scale: 7, align: 'center', color: P.gold, outline: P.ink, shadow: P.ink });
+  (spec.hook || []).forEach((line, i) => text(ctx, line, W / 2, 152 + i * 20, { scale: 2, align: 'center', color: P.white, accent: P.gold, outline: P.ink }));
+  // today's numbers, straight from the state
+  const pop = s.tenants.length, nums = `${floorsBuilt(s)} FLOOR${floorsBuilt(s) > 1 ? 'S' : ''} · ${pop} RESIDENT${pop > 1 ? 'S' : ''} · SEA +${s.water_m.toFixed(1)} M`;
+  const y3 = 152 + (spec.hook || []).length * 20 + 6, nw = measure(nums) + 12;
+  ctx.fillStyle = 'rgba(26,20,32,0.9)'; ctx.fillRect(Math.round(W / 2 - nw / 2), y3, nw, 13);
+  text(ctx, nums, W / 2, y3 + 3, { align: 'center', color: '#9fe8e0' });
+
+  // highlight moments, framed like little photos
+  const hs = spec.highlights || [];
+  const bw = hs.length === 2 ? 140 : 100, bh = 86, gap = 10, y = GRID.y1 - bh - 26;
+  const x0 = Math.round(W / 2 - (hs.length * bw + (hs.length - 1) * gap) / 2);
+  hs.forEach((hl, i) => {
+    const x = x0 + i * (bw + gap), [cx, cy] = hl.at || [W / 2, 300];
+    const tilt = (i - (hs.length - 1) / 2) * 0.035;
+    ctx.save(); ctx.translate(x + bw / 2, y + bh / 2); ctx.rotate(tilt); ctx.translate(-bw / 2, -bh / 2);
+    ctx.fillStyle = 'rgba(10,6,16,0.5)'; ctx.fillRect(1, 3, bw + 4, bh + 18);
+    ctx.fillStyle = P.paper; ctx.fillRect(-2, -2, bw + 4, bh + 18);
+    ctx.drawImage(shot(hl.t), Math.round(cx - bw / 2), Math.round(cy - bh / 2), bw, bh, 0, 0, bw, bh);
+    ctx.strokeStyle = P.ink; ctx.lineWidth = 1; ctx.strokeRect(-0.5, -0.5, bw + 1, bh + 1);
+    text(ctx, hl.label, bw / 2, bh + 4, { align: 'center', color: P.ink, accent: P.red[1] });
+    ctx.restore();
+  });
+
+  const big = Object.assign(document.createElement('canvas'), { width: W * SCALE, height: H * SCALE });
+  const b = big.getContext('2d'); b.imageSmoothingEnabled = false; b.drawImage(out, 0, 0, big.width, big.height);
+  const grid = Object.assign(document.createElement('canvas'), { width: W * SCALE, height: (GRID.y1 - GRID.y0) * SCALE });
+  grid.getContext('2d').drawImage(big, 0, -GRID.y0 * SCALE);
+  window.__images = [{ name: id, png: big.toDataURL('image/png') }, { name: `${id}-grid`, png: grid.toDataURL('image/png') }];
+  for (const im of window.__images) { const i = new Image(); i.src = im.png; document.body.append(i); }
+} catch (e) { window.__error = e.message; console.error(e); }
+window.__ready = true;
+</script>
+</body>
+</html>

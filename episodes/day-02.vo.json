@@ -1,0 +1,70 @@
+{
+  "voice": "elevenlabs:George",
+  "lines": [
+    {
+      "at": 0.3,
+      "dur": 2.688,
+      "say": "Yesterday, this tower had one resident."
+    },
+    {
+      "at": 3.2,
+      "dur": 1.684,
+      "say": "Today, twenty-five."
+    },
+    {
+      "at": 6,
+      "dur": 2.417,
+      "say": "Twenty-four of you moved in overnight."
+    },
+    {
+      "at": 9.2,
+      "dur": 1.304,
+      "say": "We have one floor."
+    },
+    {
+      "at": 11.4,
+      "dur": 1.78,
+      "say": "Two of you got the last rooms."
+    },
+    {
+      "at": 14.4,
+      "dur": 2.424,
+      "say": "The other twenty-two are sleeping on the roof."
+    },
+    {
+      "at": 17.5,
+      "dur": 6.673,
+      "say": "A chef. A priest. A fisherman. A pigeon man. And one professional sleeper."
+    },
+    {
+      "at": 24.4,
+      "dur": 1.287,
+      "say": "Nineteen bricks."
+    },
+    {
+      "at": 26,
+      "dur": 1.731,
+      "say": "Floor two needs twenty."
+    },
+    {
+      "at": 28,
+      "dur": 0.88,
+      "say": "One short."
+    },
+    {
+      "at": 29.8,
+      "dur": 1.738,
+      "say": "And the sea came up a metre."
+    },
+    {
+      "at": 33.2,
+      "dur": 2.052,
+      "say": "One follow builds floor two."
+    },
+    {
+      "at": 35.8,
+      "dur": 4.274,
+      "say": "Radio room, or kitchen? Most-liked comment decides."
+    }
+  ]
+}

@@ -351,17 +351,30 @@ export function createRenderer() {
 
 // Everyone living here, going about their day.
 export function defaultActors(state, t) {
-  const list = [];
+  const list = [], roof = [];
   for (const tn of state.tenants || []) {
     const look = tn.id === 'founder' ? FOUNDER_LOOK : lookFromHandle(tn.handle);
     const seed = seedOf(tn.id);
     if (tn.floor && !isFlooded(state, tn.floor)) {
       const m = wander(t + seed % 7, seed, IX + 6, IX + IW - 16);
       list.push({ id: tn.id, look, x: m.x, y: floorBottom(tn.floor) + SLAB, walking: m.walking, flip: m.flip, phase: m.phase });
-    } else {
-      const m = wander(t + seed % 5, seed, IX + 30, IX + IW - 16);
-      list.push({ id: tn.id, look, x: m.x, y: topY(state) + SLAB, walking: m.walking, flip: m.flip, phase: m.phase });
-    }
+    } else roof.push({ tn, look, seed });
+  }
+  // the roof: a few people wander; a crowd gets a spot each, and the overflow
+  // stands on the scaffold plank one floor up
+  const deck = topY(state) + SLAB;
+  if (roof.length <= 4) for (const { tn, look, seed } of roof) {
+    const m = wander(t + seed % 5, seed, IX + 30, IX + IW - 16);
+    list.push({ id: tn.id, look, x: m.x, y: deck, walking: m.walking, flip: m.flip, phase: m.phase });
+  } else {
+    const onDeck = Math.min(roof.length, 12), L = TX - TW / 2;
+    roof.forEach(({ tn, look, seed }, i) => {
+      const row = i < onDeck ? 0 : 1, k = row ? i - onDeck : i, n = row ? roof.length - onDeck : onDeck;
+      const x0 = row ? L - 4 : IX + 2, x1 = row ? L + TW - 6 : IX + IW - 14;
+      const home = x0 + (n > 1 ? (k * (x1 - x0)) / (n - 1) : (x1 - x0) / 2);
+      const m = wander(t + seed % 9, seed, home - 3, home + 3, { period: 7 + (seed % 5), speed: 6 });
+      list.push({ id: tn.id, look, x: m.x, y: row ? topY(state) + FH + 1 : deck, walking: m.walking, flip: m.flip, phase: m.phase });
+    });
   }
   return list;
 }

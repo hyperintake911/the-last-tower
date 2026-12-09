@@ -20,6 +20,17 @@ export default {
   state: 'world/state/day-01.json',
   sound: { ambience: 'sea' },
 
+  // the cover (scripts/thumb.mjs): main shot + the day's highlight moments
+  thumb: {
+    t: 19.6, camera: [TX, 297, 1],                    // the empty floors, labelled, pulled back
+    hook: ['ONE FLOOR.', 'THE SEA IS *RISING*.'],
+    highlights: [
+      { t: 8.6, label: 'THE FOUNDER', at: [250, 262] },
+      { t: 14.9, label: '*@YOU?*', at: [194, 256] },
+      { t: 23.6, label: 'A THIEF', at: [132, 252] },
+    ],
+  },
+
   // [t, x, y, zoom]. Close-ups put the subject in the upper middle so the
   // captions at the bottom of the safe area never cover anyone.
   camera: [

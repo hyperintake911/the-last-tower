@@ -27,7 +27,7 @@ function shot(st, { sunX = WORLD.TX - 52, pad = 34, t = 3 } = {}) {
 }
 const grown = n => { const s = structuredClone(state); for (let k = s.floors.length + 1; k <= n; k++) s.floors.push({ n: k, type: 'rooms', name: `FLOOR ${k}`, tenants: [] }); return s; };
 
-window.__avatars = [
+window.__images = window.__avatars = [
   { name: 'today', png: shot(state) },                       // the real tower as it is
   { name: 'three-floors', png: shot(grown(3)) },
 ];

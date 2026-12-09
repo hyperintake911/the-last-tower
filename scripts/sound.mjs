@@ -24,7 +24,7 @@ await mkdir(voDir, { recursive: true });
 // clean, trimmed, 44.1 kHz mono float samples
 const VOICE_FX = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.8:0.6:28:0.12';
 function decode(file) {
-  const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-af', VOICE_FX, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-']);
+  const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-af', VOICE_FX, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
   return new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
 }
 

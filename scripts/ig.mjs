@@ -1,5 +1,5 @@
 // Instagram, through the official API (Instagram API with Instagram Login).
-// Needs two lines in tower/.env (never commit it, never paste it anywhere):
+// Needs two lines in TheLastTower/.env (never commit it, never paste it anywhere):
 //   IG_ACCESS_TOKEN=...   IG_USER_ID=...
 //
 //   node scripts/ig.mjs check                 who am I, followers, last posts
@@ -15,11 +15,14 @@ import { kitOf } from '../engine/themes.js';
 try { process.loadEnvFile(join(ROOT, '.env')); } catch { /* no .env yet */ }
 const TOKEN = process.env.IG_ACCESS_TOKEN, USER = process.env.IG_USER_ID;
 const V = process.env.IG_API_VERSION || 'v23.0';
-const API = `https://graph.instagram.com/${V}`;
+// Two kinds of token work: an Instagram-login token ("IG...") talks to graph.instagram.com;
+// a Unified/Facebook-login one (system-user token, "EAA...") talks to graph.facebook.com.
+const FB = /^EAA/.test(TOKEN || '');
+const API = `https://graph.${FB ? 'facebook' : 'instagram'}.com/${V}`;
 const [cmd = 'check', arg, flag] = process.argv.slice(2);
 
 if (!TOKEN || !USER) {
-  console.log('Missing IG_ACCESS_TOKEN or IG_USER_ID in tower/.env.\nGet both from developers.facebook.com → your app → Use cases → Instagram API → API setup → Generate token.');
+  console.log('Missing IG_ACCESS_TOKEN or IG_USER_ID in TheLastTower/.env.\nGet both from developers.facebook.com → your app → Use cases → Instagram API → API setup → Generate token.');
   process.exit(1);
 }
 
@@ -36,11 +39,12 @@ async function call(path, { method = 'GET', params = {} } = {}) {
 }
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
+const account = () => call(`/${USER}`, { params: { fields: 'username,followers_count,follows_count,media_count' } });
+
 // ---------- check ----------
 async function check() {
-  const me = await call('/me', { params: { fields: 'user_id,username,account_type,followers_count,follows_count,media_count' } });
-  console.log(`@${me.username} · ${me.account_type} · ${me.followers_count} followers · ${me.media_count} posts`);
-  if (String(me.user_id) !== String(USER)) console.log(`Note: IG_USER_ID in .env (${USER}) differs from this token's account (${me.user_id}). Use ${me.user_id}.`);
+  const me = await account();
+  console.log(`@${me.username} · ${me.followers_count} followers · ${me.media_count} posts · via ${FB ? 'system-user token' : 'Instagram login token'}`);
   const media = await call(`/${USER}/media`, { params: { fields: 'id,caption,media_type,timestamp,permalink,comments_count,like_count', limit: 5 } });
   for (const m of media.data || []) console.log(`  ${m.timestamp.slice(0, 10)} ${m.media_type} ♥${m.like_count ?? '?'} 💬${m.comments_count ?? '?'}  ${m.permalink}  (id ${m.id})`);
   if (!media.data?.length) console.log('  no posts yet');
@@ -49,12 +53,28 @@ async function check() {
 // ---------- comments → draft input for the next day ----------
 // "Sam, baker, can't swim" → { job: 'BAKER', fact: "can't swim" }. Anything we can't read is kept for a human look.
 function parse(text) {
-  const parts = text.replace(/@\S+/g, '').split(/[,\n·|\-–—]+/).map(s => s.trim()).filter(Boolean);
-  let job = parts.find(p => kitOf(p)) || (parts.length >= 2 ? parts[1] : null);
-  if (job && job.length > 24) job = null;
-  const fact = job ? parts.slice(parts.indexOf(job) + 1).join(', ').slice(0, 60) : '';
-  return { job: job ? job.toUpperCase() : null, fact };
+  const clean = text
+    .replace(/@\S+/g, '')
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/\s+/g, ' ').trim();
+  const parts = clean.split(/[,\n·|–—]+/).map(s => s.trim()).filter(Boolean);
+  // "Sam, baker, can't swim": the part that names a trade, else the 2nd part
+  let job = parts.length >= 2 ? (parts.find(p => kitOf(p)) || parts[1]) : null;
+  let fact = job ? parts.slice(parts.indexOf(job) + 1).join(', ') : '';
+  if (!job) { // "let me be the baker", "I wanna be a chef", "lemme in as Steve"
+    const m = clean.match(/^(?:pls |please |yo )?(?:let me be|lemm?ie be|lemme be|let me|lemme(?: in)?(?: as)?|i(?:'d| would)? (?:wanna|want to|will|would like to|could) (?:be|help(?: to)?)|i(?:'ll|'d) be|i am|i'm|gimme|give me|make me|can i be)[.,:]?\s+(?:an? |the )?(.+)$/i);
+    const rest = m ? m[1] : clean;
+    const [head, ...tail] = rest.split(/[.!]|\b(?:with|because|cause|so|and i|who)\b/i);
+    job = head.trim();
+    fact = tail.join(' ').trim();
+  }
+  const lead = job.match(/^(?:let me be|lemm?ie be|lemme be|i(?:'d| would)? (?:wanna|want to) be|i(?:'ll|'d) be|i'm|i am)[.,:]?\s+(.+)$/i);
+  if (lead) job = lead[1];
+  job = job.replace(/^(?:an? |the )/i, '').replace(/[.!?]+$/, '').trim();
+  if (!job || job.split(' ').length > 5) return { job: null, fact: '' };
+  return { job: job.toUpperCase(), fact: fact.slice(0, 60) };
 }
+
 async function comments() {
   let mediaId = arg;
   if (!mediaId) mediaId = (await call(`/${USER}/media`, { params: { fields: 'id', limit: 1 } })).data?.[0]?.id;
@@ -62,7 +82,7 @@ async function comments() {
   const all = [];
   let page = await call(`/${mediaId}/comments`, { params: { fields: 'id,text,username,timestamp,like_count,replies{username}', limit: 50 } });
   while (page) { all.push(...(page.data || [])); page = page.paging?.next ? await call(page.paging.next) : null; }
-  const me = (await call('/me', { params: { fields: 'username,followers_count' } }));
+  const me = await account();
   const latest = JSON.parse(await readFile(join(ROOT, 'world/state/latest.json'), 'utf8'));
   const byHandle = new Map();
   for (const c of all) {
@@ -71,9 +91,9 @@ async function comments() {
     const tags = [...(c.text || '').matchAll(/@([\w.]+)/g)].map(m => '@' + m[1]);
     const prev = byHandle.get(handle);
     if (prev) { prev.replies = (prev.replies || 0) + 1; prev.tags.push(...tags); prev.likes += c.like_count || 0; if (!prev.job && p.job) Object.assign(prev, p); continue; }
-    byHandle.set(handle, { handle, ...p, tags, likes: c.like_count || 0, replies: 0, shop: /\bshop\b/i.test(c.text) ? c.text : undefined, text: c.text });
+    byHandle.set(handle, { handle, ...p, at: c.timestamp, tags, likes: c.like_count || 0, replies: 0, shop: /\bshop\b/i.test(c.text) ? c.text : undefined, text: c.text });
   }
-  const list = [...byHandle.values()];
+  const list = [...byHandle.values()].sort((a, b) => a.at.localeCompare(b.at)); // first to comment gets the first room
   const day = latest.day + 1;
   const input = { day, followers: me.followers_count, shares: null, storm: false, comments: list, note: 'Draft from Instagram. Fill in shares (from the post insights), fix any job marked null, remove anything you would not air.' };
   await mkdir(join(ROOT, 'world/input'), { recursive: true });
@@ -124,6 +144,7 @@ async function post() {
 
 // ---------- keep the token alive ----------
 async function refresh() {
+  if (FB) { console.log('System-user tokens set to "Never" expire: nothing to refresh.'); return; }
   const r = await call('https://graph.instagram.com/refresh_access_token', { params: { grant_type: 'ig_refresh_token' } });
   const envFile = join(ROOT, '.env');
   const env = await readFile(envFile, 'utf8');
