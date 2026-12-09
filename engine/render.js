@@ -3,7 +3,7 @@
 import { P } from './palette.js';
 import { WORLD as Wd, floorBottom, waterY, topY, floorsBuilt, isFlooded, wander, seedOf } from './world.js';
 import { hash, h2, clamp, makeCanvas, disc, bayer, hexToRgb } from './util.js';
-import { sprite, draw, person, prop, gull, lookFromHandle, FOUNDER_LOOK, GHOST_LOOK } from './sprites.js';
+import { sprite, draw, person, prop, gull, lookFromHandle, FOUNDER_LOOK, GHOST_LOOK, WISH_LOOK, WISH_PROP } from './sprites.js';
 import { roomPlan, paintPaper, paintRoom, paintOutside, animateRoom, setSignMeasure } from './rooms.js';
 import { text as pixText, measure } from './font.js';
 setSignMeasure(s => measure(s));
@@ -267,8 +267,12 @@ export function createRenderer() {
     // people
     for (const a of actors ?? defaultActors(state, t)) {
       const pose = a.pose || (a.walking ? (Math.floor((a.phase ?? t) / 0.15) & 1 ? 'walkA' : 'walkB') : 'stand');
-      const spr = person(a.look, pose);
-      draw(w, spr, a.x - 4, cy(a.y) - 16 + 1 - (a.lift || 0), { flip: a.flip, alpha: a.alpha ?? 1 });
+      const wl = a.wish && WISH_LOOK[a.wish], wp = a.wish && WISH_PROP[a.wish];
+      const spr = person(wl ? wl(a.look) : a.look, pose);
+      const lift = (a.lift || 0) + (wp?.lift || 0), alpha = a.alpha ?? 1;
+      if (wp?.under || (wp && !wp.hand)) { const ps = prop(wp.prop); draw(w, ps, a.x + wp.dx, cy(a.y) - ps.height + 1 - (a.lift || 0), { alpha }); }
+      draw(w, spr, a.x - 4, cy(a.y) - 16 + 1 - lift, { flip: a.flip, alpha });
+      if (wp?.hand) { const ps = prop(wp.prop); draw(w, ps, a.x + (a.flip ? -8 : wp.dx), cy(a.y) - 10 - lift, { alpha }); }
     }
 
     w.drawImage(front, 0, 0);
@@ -369,7 +373,7 @@ export function defaultActors(state, t) {
     const seed = seedOf(tn.id);
     if (tn.floor && !isFlooded(state, tn.floor)) {
       const m = wander(t + seed % 7, seed, IX + 14, IX + IW - 26); // keep clear of the walls and the ladder
-      list.push({ id: tn.id, look, x: m.x, y: floorBottom(tn.floor) + SLAB, walking: m.walking, flip: m.flip, phase: m.phase });
+      list.push({ id: tn.id, look, wish: tn.wish?.item, x: m.x, y: floorBottom(tn.floor) + SLAB, walking: m.walking, flip: m.flip, phase: m.phase });
     } else roof.push({ tn, look, seed });
   }
   // the roof: a few people wander; a crowd gets a spot each, and the overflow
@@ -377,7 +381,7 @@ export function defaultActors(state, t) {
   const deck = topY(state) + SLAB;
   if (roof.length <= 4) for (const { tn, look, seed } of roof) {
     const m = wander(t + seed % 5, seed, IX + 30, IX + IW - 26);
-    list.push({ id: tn.id, look, x: m.x, y: deck, walking: m.walking, flip: m.flip, phase: m.phase });
+    list.push({ id: tn.id, look, wish: tn.wish?.item, x: m.x, y: deck, walking: m.walking, flip: m.flip, phase: m.phase });
   } else {
     const onDeck = Math.min(roof.length, 12), L = TX - TW / 2;
     roof.forEach(({ tn, look, seed }, i) => {
@@ -385,7 +389,7 @@ export function defaultActors(state, t) {
       const x0 = row ? L + 8 : IX + 10, x1 = row ? L + TW - 18 : IX + IW - 24; // nobody at the very edge
       const home = x0 + (n > 1 ? (k * (x1 - x0)) / (n - 1) : (x1 - x0) / 2);
       const m = wander(t + seed % 9, seed, home - 3, home + 3, { period: 7 + (seed % 5), speed: 6 });
-      list.push({ id: tn.id, look, x: m.x, y: row ? topY(state) + FH + 1 : deck, walking: m.walking, flip: m.flip, phase: m.phase });
+      list.push({ id: tn.id, look, wish: tn.wish?.item, x: m.x, y: row ? topY(state) + FH + 1 : deck, walking: m.walking, flip: m.flip, phase: m.phase });
     });
   }
   return list;

@@ -30,6 +30,7 @@ const HEAD = {
   long: ['...ooo...', '..ohhho..', '.ohhhhho.', 'ohhssshho', 'ohsesesho', 'ohsssssho', 'oh.sss.ho'],
   beanie: ['...ooo...', '..ohhho..', '.ohhhhho.', '.oHHHHHo.', '.oseseso.', '.ossssso.', '..ossso..'],
   bald: ['.........', '...ooo...', '..ossso..', '.ossssso.', '.oseseso.', '.ossssso.', '..ossso..'],
+  horns: ['.o.....o.', 'oho...oho', '.ohhhhho.', '.ohhhhho.', '.oseseso.', '.ossssso.', '..ossso..'],
 };
 const BODY = ['..occco..', '.occCcco.', 'occcCccco', 'osccCccso', '.occCcco.'];
 const LEGS = {
@@ -83,5 +84,22 @@ const PROPS = {
   boat: ['o..................o', 'onnnnnnnnnnnnnnnnnno', '.otttttttttttttttto.', '..onnnnnnnnnnnnnno..', '...oooooooooooooo...'],
   jars: ['.oo..oo..ooo', 'obbo.oyo.oro', 'obbo.oyo.oro', 'oooo.ooo.ooo'],
   bucket: ['o....o', 'oGGGGo', '.oggo.', '.oooo.'],
+  // wishes granted
+  heater: ['.oooo.', 'oRRRRo', 'oryryo', 'oRRRRo', 'oryryo', 'oRRRRo', 'oooooo', 'o....o'],
+  cat: ['o..o....', 'oyoyo..o', 'oGGGo..o', '.oGGGooo', '.oGGGGGo', '.oo..oo.'],
+  shield: ['oooooo', 'obbYbo', 'obYYbo', 'oYYYYo', 'obYYbo', '.obbo.', '..oo..'],
+  filter: ['.ooooo..', 'oGGGGGo.', 'obbbbboo', 'obBbbbGo', 'obbbbboo', 'obbBbbo.', 'oGGGGGo.', '.ooooo..'],
 };
 export const prop = name => sprite('prop:' + name, PROPS[name], W);
+
+// a wish someone was granted, carried with them (see render.js)
+export const WISH_LOOK = {
+  monster: look => ({ ...look, style: 'horns', skin: '#7ab85a', skinD: '#4f8a3a', hair: '#3f6e2e', hairD: '#2a4a1e', shirt: '#5a9a48', shirtD: '#3f6e2e' }),
+};
+export const WISH_PROP = {        // prop, x offset from the person, lift for the person
+  heater: { prop: 'heater', dx: 7 },
+  cat: { prop: 'cat', dx: -11 },
+  shield: { prop: 'shield', dx: 4, hand: true },
+  filter: { prop: 'filter', dx: 7 },
+  crate: { prop: 'crate', dx: -4, lift: 7, under: true },
+};

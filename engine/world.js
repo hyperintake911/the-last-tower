@@ -67,6 +67,7 @@ export function applyDay(prev, input, rules) {
   const topLikes = Math.max(0, ...input.comments.map(c => c.likes || 0)); // most-liked comment of the day
   for (const c of input.comments) {
     const t = known.get(c.handle.toLowerCase());
+    if (c.wish) t.wish = { ...c.wish, day: s.day }; // granted: they carry it from now on (see render.js)
     award(t, 'comments', P.comment, s.day);
     award(t, 'extra', Math.min(c.replies || 0, P.extra_comment_max) * P.extra_comment, s.day);
     // likes on your comments: the crowd decides who stands out

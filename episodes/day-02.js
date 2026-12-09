@@ -192,7 +192,7 @@ Find your room → link in bio
 
     // ---- people ----
     const named = NAMED.map(([a, h], i) => ({ a, h, until: NAMED[i + 1]?.[0] ?? ROLL_END }));
-    let actors = defaultActors(state, t).map(a => {
+    let actors = defaultActors(state, t).map(a => (t < HL_AT ? { ...a, wish: null } : a)).map(a => {
       if (past && a.id === 'founder') return { ...a, x: t < 8.6 ? TX - 8 : a.x, walking: t < 8.6 ? false : a.walking, flip: false };
       const n = named.find(x => x.h === a.id && t >= x.a && t < x.until);
       if (n) return { ...a, walking: false, pose: 'cheer', lift: Math.round(Math.abs(Math.sin((t - n.a) * 9)) * 2) };
@@ -363,46 +363,102 @@ Find your room → link in bio
   },
 };
 
-// ---- best comments: an insert after the roof roll call -----------------------
-// Everything authored after HL_AT plays HL_LEN later; the insert has its own
-// shot (the crowded roof, dimmed) and a quote card per comment.
-const HL_AT = 36.9, HL_LEN = 8.5;
-const BEST = [
-  { at: 38.6, who: '@iamhere462012', quote: ['GUARDIAN OF', 'THE CYBERPUNK.', '1000 YEARS OLD.', 'KINDEST TO ALL.'], say: 'A thousand-year-old guardian.' },
-  { at: 40.9, who: '@loryjabled', quote: ['A TUBE THAT', 'SENDS FOOD', 'INTO MY ROOM.', 'LIKE AT BANKS.'], say: 'A food tube, like at the bank.' },
-  { at: 43.2, who: '@mrslickbert', quote: ['I NEED THE', 'EXTRA POINTS', 'TO BE ON TOP'], say: 'And Steve. Who needs the points.' },
-];
+// ---- wishes granted: an insert after the roof roll call ----------------------
+// The camera visits each person, their comment pops up over their head, and
+// what they asked for appears next to them (it stays: the wish is in the state).
+// Everything authored after HL_AT plays HL_LEN later.
+const HL_AT = 36.9;
+const GRANTS = [   // in order; each has a quote and a wish in world/input/day-02.json
+  { h: '@iamhere462012', say: 'A shield, for the guardian.' },
+  { h: '@loryjabled', say: 'A water filter.' },
+  { h: '@triplardl', say: 'The monster costume.' },
+  { h: '@aiman.kun', say: 'A heater, for the heater manager.' },
+  { h: '@mrslickbert', say: 'Steve wanted to be on top. So, a crate.' },
+].map((g, i, all) => ({ ...g, at: HL_AT + 1.7 + i * 2.4, until: HL_AT + 1.7 + i * 2.4 + (i === all.length - 1 ? 3.7 : 2.4) }));
+const HL_LEN = GRANTS.at(-1).until - HL_AT;
+const GRANT = 1.0;                 // seconds after a callout that the wish appears
+const grantedAt = h => GRANTS.find(g => g.h === h)?.at + GRANT;
 const shift = t => (t > HL_AT ? t + HL_LEN : t);
 EP.duration += HL_LEN;
 EP.camera = EP.camera.map(([t, ...r]) => [shift(t), ...r]);
 EP.camera.splice(EP.camera.findIndex(k => k[0] > HL_AT), 0, [HL_AT + HL_LEN, ...EP.camera.find(k => k[0] === HL_AT).slice(1)]);
 EP.vo = EP.vo.map(l => ({ ...l, at: shift(l.at) }));
 EP.vo.splice(EP.vo.findIndex(l => l.at > HL_AT), 0,
-  { at: 37.0, say: 'Best comments of the day.', chunks: ['BEST COMMENTS', 'OF THE DAY.'] },
-  ...BEST.map(b => ({ at: b.at, say: b.say, chunks: [] })));
+  { at: HL_AT + 0.3, say: 'And you made some wishes.', chunks: ['AND YOU MADE', 'SOME *WISHES*.'] },
+  ...GRANTS.map(g => ({ at: g.at + 0.35, say: g.say, chunks: [] })));
 EP.sfx = [...EP.sfx.map(([t, ...r]) => [shift(t), ...r]),
-  [36.95, 'whoosh', { dur: 0.6, up: false, gain: 0.06 }], [37.0, 'chime'],
-  ...BEST.map((b, i) => [b.at - 0.05, 'card', { pitch: i * 2 }])];
+  [HL_AT + 0.05, 'whoosh', { dur: 0.6, up: false, gain: 0.06 }], [HL_AT + 0.1, 'chime'],
+  ...GRANTS.flatMap((g, i) => [[g.at - 0.3, 'whoosh', { dur: 0.4, up: i % 2 === 0, gain: 0.04 }], [g.at, 'tag', { pitch: i * 2 }], [g.at + GRANT, 'sparkle'], [g.at + GRANT + 0.02, 'pop', { pitch: 5 + i }]])];
 EP.thumb.highlights = EP.thumb.highlights.map(h => ({ ...h, t: shift(h.t) }));
+EP.thumb.highlights[2] = { t: GRANTS[4].at + GRANT + 0.6, label: 'WISH *GRANTED*', at: [194, 286] };
 
+// before the insert nobody has their wish yet
 const frameBase = EP.frame;
 EP.frame = function (out, t, opts) {
   if (t < HL_AT || t >= HL_AT + HL_LEN) return frameBase.call(this, out, t >= HL_AT + HL_LEN ? t - HL_LEN : t, { ...opts, outDuration: opts.outDuration ?? this.duration, tOut: opts.tOut ?? t });
   const { state: today, renderer, tOut = t, outDuration = this.duration } = opts;
   const ctx = out.getContext('2d');
-  const k = (t - HL_AT) / HL_LEN;
-  renderer.render(out, today, { t, camera: { x: TX, y: 352 - k * 10, z: 2.6 - k * 0.3 }, actors: defaultActors(today, t), extra: {} });
-  // dim the scene so the quotes read
-  ctx.save(); ctx.globalAlpha = Math.min(0.55, (t - HL_AT) / 0.3 * 0.55, (HL_AT + HL_LEN - t) / 0.3 * 0.55); ctx.fillStyle = '#0c0a18'; ctx.fillRect(0, 0, out.width, out.height); ctx.restore();
-  ui.progress(ctx, tOut / outDuration);
-  ui.card(ctx, ui.SAFE.cx, 150, [{ s: 'YOUR', color: P.grey[0] }, { s: '*BEST COMMENTS*', scale: 2 }], { t: ui.pop(t, 37.0, 38.5) });
-  BEST.forEach((b, i) => {
-    const until = BEST[i + 1]?.at ?? HL_AT + HL_LEN - 0.1;
-    ui.card(ctx, ui.SAFE.cx, 170, [
-      { s: `*${b.who}*`, scale: 1 },
-      ...b.quote.map((q, j) => ({ s: (j ? '' : '"') + q + (j === b.quote.length - 1 ? '"' : ''), scale: 2 })),
-    ], { t: ui.pop(t, b.at, until - 0.05) });
+  // people, with wishes appearing as they're granted (the cat goes last, quietly)
+  const actors = defaultActors(today, t).map(a => {
+    const g = GRANTS.find(x => x.h === a.id);
+    const at = g ? g.at + GRANT : HL_AT + HL_LEN - 0.3;
+    if (!a.wish) return a;
+    if (t < at) return { ...a, wish: null, walking: g && t > g.at - 0.4 ? false : a.walking };
+    return g && t < g.until ? { ...a, walking: false, pose: 'cheer', lift: Math.round(Math.abs(Math.sin((t - at) * 9)) * 2) } : a;
   });
+  // camera: a wide look at the roof, then from person to person
+  const wideCam = { x: TX, y: 352, z: 2.6 };
+  const camOf = g => { const a = actors.find(x => x.id === g.h); return a ? { x: a.x + 1, y: a.y + 4, z: 4.4 } : wideCam; };
+  const i = GRANTS.findIndex(g => t >= g.at - 0.45 && t < g.until - 0.45);
+  let cam = wideCam;
+  if (i >= 0) {
+    const to = camOf(GRANTS[i]), from = i ? camOf(GRANTS[i - 1]) : wideCam;
+    const k = Math.min(1, (t - (GRANTS[i].at - 0.45)) / 0.45), e = k * k * (3 - 2 * k);
+    cam = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, z: from.z + (to.z - from.z) * e };
+  } else if (t >= GRANTS.at(-1).until - 0.45) {
+    const from = camOf(GRANTS.at(-1)), k = Math.min(1, (t - (GRANTS.at(-1).until - 0.45)) / 0.45), e = k * k * (3 - 2 * k);
+    cam = { x: from.x + (wideCam.x - from.x) * e, y: from.y + (wideCam.y - from.y) * e, z: from.z + (wideCam.z - from.z) * e };
+  }
+  // the person in the spotlight is drawn last, in front of the crowd
+  const cur = GRANTS.find(g => t >= g.at - 0.45 && t < g.until);
+  if (cur) { const k = actors.findIndex(a => a.id === cur.h); if (k >= 0) actors.push(actors.splice(k, 1)[0]); }
+  const view = renderer.render(out, today, { t, camera: cam, actors, extra: {} });
+  // spotlight: everyone else dims
+  if (cur) {
+    const a = actors.at(-1), [px, py] = view.toScreen(a.x + 2, a.y + 9);
+    const k = Math.min(1, (t - (cur.at - 0.3)) / 0.3, (cur.until - t) / 0.25);
+    if (k > 0) {
+      const g = ctx.createRadialGradient(px, py, 34, px, py, 74);
+      g.addColorStop(0, 'rgba(12,10,24,0)'); g.addColorStop(1, `rgba(12,10,24,${0.6 * k})`);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, out.width, out.height);
+    }
+  }
+  ui.progress(ctx, tOut / outDuration);
+  ui.card(ctx, ui.SAFE.cx, 132, [{ s: 'YOU ASKED.', color: P.grey[0] }, { s: '*WISHES GRANTED*', scale: 2 }], { t: ui.pop(t, HL_AT + 0.1, GRANTS[0].at - 0.3) });
+  for (const g of GRANTS) {
+    if (t < g.at - 0.1 || t >= g.until) continue;
+    const a = actors.find(x => x.id === g.h), tn = today.tenants.find(x => x.id === g.h);
+    if (!a || !tn?.wish) continue;
+    // their comment in a card (big enough to read on a phone), then the wish
+    const wrap = (txt, n) => txt.split(' ').reduce((ls, w) => { const l = ls.at(-1); if (l && (l + ' ' + w).length <= n) ls[ls.length - 1] = l + ' ' + w; else ls.push(w); return ls; }, []);
+    const asked = t < g.at + GRANT + 0.05;
+    if (asked) ui.card(ctx, ui.SAFE.cx, 118, [
+      { s: `*${g.h}*` },
+      ...wrap(`"${tn.wish.quote}"`, 14).map(l => ({ s: l, scale: 2 })),
+    ], { t: ui.pop(t, g.at, g.at + GRANT + 0.05) });
+    else ui.card(ctx, ui.SAFE.cx, 118, [
+      { s: 'WISH GRANTED', color: P.grey[0] },
+      ...wrap(tn.wish.label, 14).map(l => ({ s: `*${l}*`, scale: 2 })),
+    ], { t: ui.pop(t, g.at + GRANT + 0.05, g.until - 0.1) });
+    // a burst of sparkles where the wish lands
+    const st = t - (g.at + GRANT);
+    if (st >= 0 && st < 0.5) {
+      const [sx, sy] = view.toScreen(a.x + 4, a.y + 8);
+      ctx.save(); ctx.fillStyle = P.gold;
+      for (let k = 0; k < 10; k++) { const ang = k / 10 * Math.PI * 2, r = 6 + st * 70; ctx.globalAlpha = 1 - st * 2; ctx.fillRect(Math.round(sx + Math.cos(ang) * r), Math.round(sy + Math.sin(ang) * r * 0.8), 3, 3); }
+      ctx.restore();
+    }
+  }
   const c = captionAt(this.captions, tOut);
   if (c) ui.caption(ctx, c.s, { t: c.t });
 };

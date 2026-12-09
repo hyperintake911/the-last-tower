@@ -334,6 +334,12 @@
       "week": {
         "n": 1,
         "pts": 35
+      },
+      "wish": {
+        "item": "filter",
+        "label": "WATER FILTER",
+        "quote": "WATERTIGHT FILTER ROOM",
+        "day": 2
       }
     },
     {
@@ -422,6 +428,12 @@
       "week": {
         "n": 1,
         "pts": 23
+      },
+      "wish": {
+        "item": "monster",
+        "label": "MONSTER COSTUME",
+        "quote": "THE MONSTER COSTUME",
+        "day": 2
       }
     },
     {
@@ -458,6 +470,12 @@
       "week": {
         "n": 1,
         "pts": 23
+      },
+      "wish": {
+        "item": "shield",
+        "label": "GUARDIAN'S SHIELD",
+        "quote": "GUARDIAN, 1000 YEARS OLD",
+        "day": 2
       }
     },
     {
@@ -477,6 +495,12 @@
       "week": {
         "n": 1,
         "pts": 31
+      },
+      "wish": {
+        "item": "crate",
+        "label": "A CRATE. NOW ON TOP",
+        "quote": "I NEED TO BE ON TOP",
+        "day": 2
       }
     },
     {
@@ -495,6 +519,12 @@
       "week": {
         "n": 1,
         "pts": 23
+      },
+      "wish": {
+        "item": "cat",
+        "label": "MEI MEI THE CAT",
+        "quote": "MEI MEI (THE CAT)",
+        "day": 2
       }
     },
     {
@@ -513,6 +543,12 @@
       "week": {
         "n": 1,
         "pts": 23
+      },
+      "wish": {
+        "item": "heater",
+        "label": "HEATER",
+        "quote": "HEATER FOR ALL",
+        "day": 2
       }
     }
   ],

@@ -121,7 +121,7 @@ async function comments() {
   const old = JSON.parse(await readFile(file, 'utf8').catch(() => '{"comments":[]}'));
   for (const o of old.comments || []) {
     const c = input.comments.find(x => x.handle === o.handle);
-    if (c && o.edited) Object.assign(c, { job: o.job, fact: o.fact, skip: o.skip, edited: true });
+    if (c && o.edited) Object.assign(c, { job: o.job, fact: o.fact, skip: o.skip, wish: o.wish, edited: true });
   }
   if (old.shares != null && input.shares == null) input.shares = old.shares;
   await writeFile(file, JSON.stringify(input, null, 2) + '\n');
