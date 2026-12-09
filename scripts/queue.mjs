@@ -1,5 +1,5 @@
 // Queues a finished episode to post itself from GitHub (no computer needed then).
-//   node scripts/queue.mjs day-03                      → the daily slot, 7 PM PKT (best-time.mjs)
+//   node scripts/queue.mjs day-03                      → the daily slot, 4 AM PKT (best-time.mjs)
 //   node scripts/queue.mjs --when                      → just show that time
 //   node scripts/queue.mjs day-03 2026-12-10T23:00Z    → that exact time
 //   node scripts/queue.mjs day-03 --cancel
@@ -61,27 +61,37 @@ if (when !== '--cancel') { // the day's world goes to the site with it
 try { git('commit', '-q', '-m', when === '--cancel' ? `Unqueue ${id}` : `Queue ${id}`); } catch { /* nothing new */ }
 asTower(() => { git('pull', '-q', '--rebase', '--autostash'); git('push', '-q'); });
 
-// Backup: if this Mac happens to be on 5 minutes after post time, it pokes GitHub
-// to run now (GitHub's own timer can lag). Off? GitHub's timer still posts it.
-// It can't double-post: runs queue one at a time and each checks the schedule.
+// Two timers on this Mac, both one-shot, both removed when cancelled or re-queued:
+//  - the nightly cut, at the comment cutoff (10 PM PKT): re-pulls the comments and
+//    rebuilds, re-renders and re-queues the episode (scripts/nightly.mjs)
+//  - a backup nudge 5 minutes after post time, poking GitHub to run now (its own
+//    timer can lag). It can't double-post: runs queue one at a time and each checks the schedule.
 {
   const { homedir } = await import('node:os');
-  const label = `com.thelasttower.nudge-${id}`, plist = join(homedir(), 'Library/LaunchAgents', `${label}.plist`), uid = process.getuid();
-  try { execFileSync('launchctl', ['bootout', `gui/${uid}/${label}`], { stdio: 'ignore' }); } catch {}
-  const { rm } = await import('node:fs/promises'); await rm(plist, { force: true });
-  const entry = sched.posts.find(p => p.id === id && !p.posted);
-  if (entry) {
-    const t = new Date(new Date(entry.at).getTime() + 5 * 60e3);
-    const cmd = `GH_TOKEN=$(gh auth token -u hyperintake911) gh workflow run post.yml -R hyperintake911/the-last-tower; launchctl bootout gui/${uid}/${label}; rm -f '${plist}'`;
+  const { rm } = await import('node:fs/promises');
+  const { PREP_HOURS } = await import('./best-time.mjs');
+  const uid = process.getuid();
+  const timer = async (kind, t, cmd) => {
+    const label = `com.thelasttower.${kind}-${id}`, plist = join(homedir(), 'Library/LaunchAgents', `${label}.plist`);
+    try { execFileSync('launchctl', ['bootout', `gui/${uid}/${label}`], { stdio: 'ignore' }); } catch {}
+    await rm(plist, { force: true });
+    if (!t || t <= Date.now()) return;
+    const full = `${cmd}; launchctl bootout gui/${uid}/${label}; rm -f '${plist}'`;
     await writeFile(plist, `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>${label}</string>
-  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>-lc</string><string>${cmd.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</string></array>
+  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>-lc</string><string>${full.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</string></array>
   <key>StartCalendarInterval</key><dict><key>Month</key><integer>${t.getMonth() + 1}</integer><key>Day</key><integer>${t.getDate()}</integer><key>Hour</key><integer>${t.getHours()}</integer><key>Minute</key><integer>${t.getMinutes()}</integer></dict>
 </dict></plist>
 `);
     execFileSync('launchctl', ['bootstrap', `gui/${uid}`, plist]);
-  }
+  };
+  const entry = sched.posts.find(p => p.id === id && !p.posted);
+  const at = entry && new Date(entry.at);
+  // nightly cut only for episodes whose numbers come from their state (they declare builtFloors)
+  const ep = entry && (await import(join(ROOT, 'episodes', `${id}.js`)).catch(() => null))?.default;
+  if (!process.env.NIGHTLY) await timer('nightly', ep?.builtFloors != null && new Date(at - PREP_HOURS * 3600e3), `cd '${ROOT}' && caffeinate -i node scripts/nightly.mjs ${id} >> out/nightly-run.log 2>&1`);
+  await timer('nudge', at && new Date(+at + 5 * 60e3), 'GH_TOKEN=$(gh auth token -u hyperintake911) gh workflow run post.yml -R hyperintake911/the-last-tower');
 }
 console.log(when === '--cancel' ? `Cancelled ${id}.` : 'Queued on GitHub. Nothing needs to be on at home now.');

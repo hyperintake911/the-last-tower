@@ -12,6 +12,20 @@ import { WORLD, floorBottom, waterY } from '../engine/world.js';
 import * as ui from '../engine/ui.js';
 import { text } from '../engine/font.js';
 import { P } from '../engine/palette.js';
+// the day's numbers, so a fresh comment pull updates the voice and captions too
+import S from '../world/state/day-02.json' with { type: 'json' };
+
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS = ',,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(',');
+const words = n => (n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '') : String(n));
+const Words = n => { const w = words(n); return w[0].toUpperCase() + w.slice(1); };
+const N = {
+  moved: S.today.movedIn.length, follows: S.today.newFollows, carried: S.today.residentBricks,
+  built: S.today.built.length, roof: S.tenants.filter(t => !t.floor).length, next: S.floors.length + 1,
+  names: S.today.built.map(f => S.floors[f - 1].name.toLowerCase()),
+};
+N.total = N.follows + N.carried;
+const floorsWord = n => `${words(n)} floor${n === 1 ? '' : 's'}`;
 
 const { TX, IX, SLAB, WATER0, FH } = WORLD;
 const DECK1 = floorBottom(2) + SLAB;      // the roof while there's one floor
@@ -51,7 +65,7 @@ function stage(s, floors, past = false) {
 
 export default {
   id: 'day-02',
-  title: 'Day 2 · Two floors',
+  title: `Day 2 · ${Words(N.built)} floors`,
   fps: 30,
   duration: 49.0,
   state: 'world/state/day-02.json',
@@ -59,7 +73,7 @@ export default {
 
   thumb: {
     t: 2.0, camera: [TX, 318, 1.25],
-    hook: ['*24* MOVED IN.', 'THE TOWER GREW *2 FLOORS*.'],
+    hook: [`*${N.moved}* MOVED IN.`, `THE TOWER GREW *${N.built} FLOOR${N.built === 1 ? '' : 'S'}*.`],
     highlights: [
       { t: 24.6, label: 'THE *RADIO ROOM*', at: [180, 385] },
       { t: 29.8, label: '*FIRST* IN', at: [160, 298] },
@@ -98,23 +112,23 @@ export default {
   ],
 
   vo: [
-    { at: 0.3, say: 'Twenty-four of you moved in overnight.', chunks: ['24 OF YOU', 'MOVED IN OVERNIGHT.'] },
-    { at: 3.2, say: 'And the tower grew two floors.', chunks: ['AND THE TOWER GREW', '*TWO FLOORS*.'] },
+    { at: 0.3, say: `${Words(N.moved)} of you moved in overnight.`, chunks: [`${N.moved} OF YOU`, 'MOVED IN OVERNIGHT.'] },
+    { at: 3.2, say: `And the tower grew ${floorsWord(N.built)}.`, chunks: ['AND THE TOWER GREW', `*${floorsWord(N.built).toUpperCase()}*.`] },
     { at: 6.0, say: 'Yesterday, it was just me.', chunks: ['YESTERDAY,', 'IT WAS JUST *ME*.'] },
     { at: 8.0, say: 'One room. An empty roof.', chunks: ['ONE ROOM.', 'AN EMPTY ROOF.'] },
     { at: 10.7, say: 'So I asked you to move in.', chunks: [] },
     { at: 12.9, say: 'You did.', chunks: ['YOU *DID*.'] },
     { at: 14.6, say: 'And every one of you brought a brick.', chunks: ['EVERY ONE OF YOU', 'BROUGHT A *BRICK*.'] },
-    { at: 17.3, say: 'Twenty-four bricks. Plus nineteen follows.', chunks: [] },
-    { at: 20.75, say: "Forty-three. That's two floors.", chunks: [] },
-    { at: 23.75, say: 'The radio room.', chunks: ['THE *RADIO ROOM*.'] },
-    { at: 25.3, say: 'And the bakery.', chunks: ['AND THE *BAKERY*.'] },
+    { at: 17.3, say: `${Words(N.carried)} bricks. Plus ${words(N.follows)} follows.`, chunks: [] },
+    { at: 20.75, say: `${Words(N.total)}. That's ${floorsWord(N.built)}.`, chunks: [] },
+    { at: 23.75, say: `The ${N.names[0]}.`, chunks: [`THE *${N.names[0].toUpperCase()}*.`] },
+    { at: 25.3, say: `And the ${N.names[1]}.`, chunks: [`AND THE *${N.names[1].toUpperCase()}*.`] },
     { at: 27.2, say: 'First to comment, first to move in.', chunks: ['FIRST TO COMMENT,', 'FIRST TO *MOVE IN*.'] },
-    { at: 30.4, say: 'Sixteen are still on the roof.', chunks: ['*16* ARE STILL', 'ON THE ROOF.'] },
+    { at: 30.4, say: `${Words(N.roof)} are still on the roof.`, chunks: [`*${N.roof}* ARE STILL`, 'ON THE ROOF.'] },
     { at: 32.6, say: 'A priest. A pigeon man. And one professional sleeper.', chunks: [] },
     { at: 37.2, say: 'And the sea came up a metre.', chunks: ['AND THE SEA', 'CAME UP *A METRE*.'] },
     { at: 40.6, say: 'Move in, and you bring a brick.', chunks: ['MOVE IN,', 'AND YOU BRING A *BRICK*.'] },
-    { at: 43.5, say: 'Floor four: lookout, or kitchen? Most-liked comment decides.', chunks: ['FLOOR 4:', 'LOOKOUT, OR *KITCHEN*?', 'MOST-LIKED', 'COMMENT DECIDES.'] },
+    { at: 43.5, say: `Floor ${words(N.next)}: lookout, or kitchen? Most-liked comment decides.`, chunks: [`FLOOR ${N.next}:`, 'LOOKOUT, OR *KITCHEN*?', 'MOST-LIKED', 'COMMENT DECIDES.'] },
   ],
 
   sfx: [
@@ -145,6 +159,24 @@ export default {
 
   music: { bpm: 88, gain: 0.55 },
   pacing: { maxGap: 0.12, maxTail: 2.2, pad: 0.06, ramp: 0.12, minRate: 0.05 },
+
+  // the cut is timed for exactly two new floors; the nightly job checks this
+  builtFloors: 2,
+
+  caption: () => `Day 2 🌊 ${N.moved} of you moved in overnight. The tower grew ${floorsWord(N.built)}.
+
+New rule: everyone who moves in brings a brick 🧱
+${N.carried} newcomers + ${N.follows} follows = ${N.total} bricks. Floor 2 is the ${N.names[0]}, floor 3 the ${N.names[1]}.
+${N.roof} are still sleeping on the roof 🛏️ The sea came up 1 m.
+
+💬 Floor ${N.next}: lookout or kitchen? Most-liked comment decides
+🏠 Still want in? Comment your name, a job and one fact
+👥 Mention a friend for +20 points
+
+Find your room → link in bio
+
+#pixelart #indiegame #worldbuilding #interactivestory #thelasttower
+`,
 
   frame(out, t, { state: today, renderer, config, tOut = t, outDuration = this.duration }) {
     const ctx = out.getContext('2d');

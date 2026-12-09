@@ -113,7 +113,7 @@ async function comments() {
     if (t && r.username !== me.username) t.replies = (t.replies || 0) + 1;
   }
   const list = [...byHandle.values()].sort((a, b) => a.at.localeCompare(b.at)); // first to comment gets the first room
-  const day = latest.day + 1;
+  const day = Number(process.env.DAY) || latest.day + 1; // DAY=2 re-pulls a day that is already built
   const input = { day, followers: me.followers_count, shares: null, storm: false, comments: list, note: 'Draft from Instagram. Fill in shares (from the post insights), fix any job marked null, remove anything you would not air.' };
   await mkdir(join(ROOT, 'world/input'), { recursive: true });
   const file = join(ROOT, `world/input/day-${String(day).padStart(2, '0')}.json`);
