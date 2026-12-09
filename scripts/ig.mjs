@@ -190,8 +190,8 @@ async function reply() {
     r.sent = res.id; console.log(`sent to ${r.to}`);
     await writeFile(file, JSON.stringify(doc, null, 2) + '\n');
     if (r === todo.at(-1)) break;
-    // a random 2–6 minute gap, so it reads like a person replying, not a bot burst
-    const wait = (120 + Math.random() * 240) * 1000;
+    // a random 2–3 minute gap, so it reads like a person replying, not a bot burst
+    const wait = (120 + Math.random() * 60) * 1000;
     console.log(`  next in ${Math.round(wait / 60000 * 10) / 10} min (${new Date(Date.now() + wait).toLocaleTimeString()})`);
     await pause(wait);
   }
