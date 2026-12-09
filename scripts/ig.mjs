@@ -94,6 +94,11 @@ async function comments() {
     if (prev) { prev.replies = (prev.replies || 0) + 1; prev.tags.push(...tags); prev.likes += c.like_count || 0; if (!prev.job && p.job) Object.assign(prev, p); continue; }
     byHandle.set(handle, { handle, ...p, at: c.timestamp, tags, likes: c.like_count || 0, replies: 0, shop: /\bshop\b/i.test(c.text) ? c.text : undefined, text: c.text });
   }
+  // replies in other people's threads count as extra comments too
+  for (const c of all) for (const r of c.replies?.data || []) {
+    const t = byHandle.get('@' + r.username);
+    if (t && r.username !== me.username) t.replies = (t.replies || 0) + 1;
+  }
   const list = [...byHandle.values()].sort((a, b) => a.at.localeCompare(b.at)); // first to comment gets the first room
   const day = latest.day + 1;
   const input = { day, followers: me.followers_count, shares: null, storm: false, comments: list, note: 'Draft from Instagram. Fill in shares (from the post insights), fix any job marked null, remove anything you would not air.' };

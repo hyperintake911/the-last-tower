@@ -145,7 +145,7 @@ const weekly = t => weekPoints(t, state.day);
 function positions(t) {
   const floorMates = residents().filter(x => x.floor === t.floor);
   const fr = rankList(floorMates, weekly), tr = rankList(residents(), weekly);
-  const cap = fr[0], council = tr.slice(0, rules.council_size), last = council.at(-1);
+  const cap = t.floor ? fr[0] : null, council = tr.slice(0, rules.council_size), last = council.at(-1); // the roof has no captain
   return {
     floor: fr.indexOf(t) + 1, floorOf: floorMates.length, tower: tr.indexOf(t) + 1, towerOf: tr.length,
     toCaptain: cap && cap !== t ? weekly(cap) - weekly(t) + 1 : 0,
@@ -155,10 +155,12 @@ function positions(t) {
 }
 
 // ---------- my room ----------
-const LABEL = { move_in: 'moving in', comments: 'comments', extra: 'extra comments', tags: 'tagged friends', recruits: 'recruited', stories: 'stories', votes: 'votes', shops: 'tagged shops' };
+const LABEL = { move_in: 'moving in', comments: 'comments', extra: 'extra comments', likes: 'likes on comments', top: 'top comment', tags: 'tagged friends', recruits: 'recruited', stories: 'stories', votes: 'votes', shops: 'tagged shops' };
 const EARN = [
   ['comment', 'Comment on a post', 'Once per post. Every new episode counts.'],
   ['extra_comment', 'Extra comment, same post', `Up to ${rules.points.extra_comment_max} per post.`],
+  ['like', 'Each like on your comment', `Up to ${rules.points.like_max} likes per post. Say something worth liking.`],
+  ['top_comment', 'Most-liked comment of the day', 'Bonus for the top comment (2+ likes). Ties share it.'],
   ['tag_friend', 'Tag a friend who lives here', `Up to ${rules.points.tag_friend_max} per post.`],
   ['recruit', 'Recruit a friend', 'Tag someone who then moves in. First tag wins.'],
   ['vote', 'Votes for you', `Someone comments "vote ${'@you'}".`],

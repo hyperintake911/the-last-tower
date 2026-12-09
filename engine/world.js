@@ -60,10 +60,14 @@ export function applyDay(prev, input, rules) {
   }
   // points for today's comments (see rules.points)
   const P = rules.points, recruitedBy = new Set();
+  const topLikes = Math.max(0, ...input.comments.map(c => c.likes || 0)); // most-liked comment of the day
   for (const c of input.comments) {
     const t = known.get(c.handle.toLowerCase());
     award(t, 'comments', P.comment, s.day);
     award(t, 'extra', Math.min(c.replies || 0, P.extra_comment_max) * P.extra_comment, s.day);
+    // likes on your comments: the crowd decides who stands out
+    award(t, 'likes', Math.min(c.likes || 0, P.like_max ?? 25) * (P.like || 0), s.day);
+    if (P.top_comment && c.likes >= 2 && c.likes === topLikes) award(t, 'top', P.top_comment, s.day);
     let tagged = 0;
     for (const h of c.tags || []) {
       const friend = known.get(h.toLowerCase());

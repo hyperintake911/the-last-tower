@@ -9,8 +9,11 @@
   "points": {
     "move_in": 10,
     "comment": 5,
-    "extra_comment": 1,
+    "extra_comment": 3,
     "extra_comment_max": 10,
+    "like": 2,
+    "like_max": 25,
+    "top_comment": 25,
     "tag_friend": 3,
     "tag_friend_max": 10,
     "recruit": 25,

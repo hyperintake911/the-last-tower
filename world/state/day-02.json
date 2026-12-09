@@ -42,11 +42,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -59,11 +60,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -93,11 +95,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -110,11 +113,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -144,11 +148,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -178,11 +183,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -195,11 +201,13 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 8,
+        "top": 25
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 48
       }
     },
     {
@@ -229,11 +237,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -246,11 +255,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -297,11 +307,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "extra": 9
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 24
       }
     },
     {
@@ -314,11 +325,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -365,11 +377,13 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "extra": 3,
+        "likes": 4
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 22
       }
     },
     {
@@ -382,11 +396,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -399,11 +414,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -416,11 +432,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     },
     {
@@ -433,11 +450,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 5
+        "comments": 5,
+        "likes": 2
       },
       "week": {
         "n": 1,
-        "pts": 15
+        "pts": 17
       }
     }
   ],
