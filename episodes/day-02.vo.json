@@ -3,17 +3,17 @@
   "lines": [
     {
       "at": 0.3,
-      "dur": 2.4,
+      "dur": 2.385,
       "say": "Twenty-four of you moved in overnight."
     },
     {
-      "at": 3.4,
-      "dur": 1.282,
-      "say": "We have one floor."
+      "at": 3.2,
+      "dur": 2.018,
+      "say": "And the tower grew two floors."
     },
     {
       "at": 6,
-      "dur": 1.837,
+      "dur": 1.834,
       "say": "Yesterday, it was just me."
     },
     {
@@ -28,53 +28,63 @@
     },
     {
       "at": 12.9,
-      "dur": 0.619,
+      "dur": 0.588,
       "say": "You did."
     },
     {
       "at": 14.6,
-      "dur": 1.865,
-      "say": "Two of you got the last rooms."
+      "dur": 1.985,
+      "say": "And every one of you brought a brick."
     },
     {
-      "at": 17.4,
-      "dur": 2.455,
-      "say": "The other twenty-two are sleeping on the roof."
+      "at": 17.3,
+      "dur": 3.346,
+      "say": "Twenty-four bricks. Plus nineteen follows."
     },
     {
-      "at": 20.4,
-      "dur": 6.654,
-      "say": "A chef. A priest. A fisherman. A pigeon man. And one professional sleeper."
+      "at": 20.75,
+      "dur": 2.974,
+      "say": "Forty-three. That's two floors."
     },
     {
-      "at": 27.4,
-      "dur": 1.698,
-      "say": "Nineteen bricks."
+      "at": 23.75,
+      "dur": 1.103,
+      "say": "The radio room."
     },
     {
-      "at": 29.25,
-      "dur": 1.676,
-      "say": "Floor two needs twenty."
+      "at": 25.3,
+      "dur": 1.051,
+      "say": "And the bakery."
     },
     {
-      "at": 31,
-      "dur": 0.877,
-      "say": "One short."
+      "at": 27.2,
+      "dur": 2.339,
+      "say": "First to comment, first to move in."
+    },
+    {
+      "at": 30.4,
+      "dur": 1.824,
+      "say": "Sixteen are still on the roof."
     },
     {
       "at": 32.6,
-      "dur": 1.776,
+      "dur": 4.446,
+      "say": "A priest. A pigeon man. And one professional sleeper."
+    },
+    {
+      "at": 37.2,
+      "dur": 1.796,
       "say": "And the sea came up a metre."
     },
     {
-      "at": 36,
-      "dur": 2.588,
-      "say": "One follow builds floor two."
+      "at": 40.6,
+      "dur": 2.748,
+      "say": "Move in, and you bring a brick."
     },
     {
-      "at": 38.75,
-      "dur": 4.21,
-      "say": "Radio room, or kitchen? Most-liked comment decides."
+      "at": 43.5,
+      "dur": 5.283,
+      "say": "Floor four: lookout, or kitchen? Most-liked comment decides."
     }
   ]
 }
