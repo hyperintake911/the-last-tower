@@ -77,14 +77,27 @@ function parse(text) {
 }
 
 async function comments() {
-  let mediaId = arg;
-  if (!mediaId) mediaId = (await call(`/${USER}/media`, { params: { fields: 'id', limit: 1 } })).data?.[0]?.id;
+  const recent = (await call(`/${USER}/media`, { params: { fields: 'id', limit: 2 } })).data || [];
+  const mediaId = arg || recent[0]?.id;
   if (!mediaId) throw new Error('No posts yet.');
-  const all = [];
-  let page = await call(`/${mediaId}/comments`, { params: { fields: 'id,text,username,timestamp,like_count,replies{username}', limit: 50 } });
-  while (page) { all.push(...(page.data || [])); page = page.paging?.next ? await call(page.paging.next) : null; }
+  const fetchAll = async id => {
+    const out = [];
+    let page = await call(`/${id}/comments`, { params: { fields: 'id,text,username,timestamp,like_count,replies{username}', limit: 50 } });
+    while (page) { out.push(...(page.data || [])); page = page.paging?.next ? await call(page.paging.next) : null; }
+    return out;
+  };
+  const all = await fetchAll(mediaId);
   const me = await account();
   const latest = JSON.parse(await readFile(join(ROOT, 'world/state/latest.json'), 'utf8'));
+  // people who commented on the previous Reel after its day was counted still
+  // move in now (newcomers only: residents already got their points for it)
+  const prevId = !arg && recent[1]?.id;
+  if (prevId) {
+    const living = new Set(latest.tenants.map(t => t.handle.toLowerCase()));
+    const late = (await fetchAll(prevId)).filter(c => c.username !== me.username && !living.has('@' + c.username.toLowerCase()));
+    if (late.length) console.log(`+ ${late.length} late comments on the previous Reel`);
+    all.push(...late);
+  }
   const byHandle = new Map();
   for (const c of all) {
     if (c.username === me.username) continue;
