@@ -63,7 +63,7 @@ function stage(s, floors, past = false) {
   return memo[key];
 }
 
-export default {
+const EP = {
   id: 'day-02',
   title: `Day 2 · ${Words(N.built)} floors`,
   fps: 30,
@@ -362,3 +362,49 @@ Find your room → link in bio
     if (c) ui.caption(ctx, c.s, { t: c.t });
   },
 };
+
+// ---- best comments: an insert after the roof roll call -----------------------
+// Everything authored after HL_AT plays HL_LEN later; the insert has its own
+// shot (the crowded roof, dimmed) and a quote card per comment.
+const HL_AT = 36.9, HL_LEN = 8.5;
+const BEST = [
+  { at: 38.6, who: '@iamhere462012', quote: ['GUARDIAN OF', 'THE CYBERPUNK.', '1000 YEARS OLD.', 'KINDEST TO ALL.'], say: 'A thousand-year-old guardian.' },
+  { at: 40.9, who: '@loryjabled', quote: ['A TUBE THAT', 'SENDS FOOD', 'INTO MY ROOM.', 'LIKE AT BANKS.'], say: 'A food tube, like at the bank.' },
+  { at: 43.2, who: '@mrslickbert', quote: ['I NEED THE', 'EXTRA POINTS', 'TO BE ON TOP'], say: 'And Steve. Who needs the points.' },
+];
+const shift = t => (t > HL_AT ? t + HL_LEN : t);
+EP.duration += HL_LEN;
+EP.camera = EP.camera.map(([t, ...r]) => [shift(t), ...r]);
+EP.camera.splice(EP.camera.findIndex(k => k[0] > HL_AT), 0, [HL_AT + HL_LEN, ...EP.camera.find(k => k[0] === HL_AT).slice(1)]);
+EP.vo = EP.vo.map(l => ({ ...l, at: shift(l.at) }));
+EP.vo.splice(EP.vo.findIndex(l => l.at > HL_AT), 0,
+  { at: 37.0, say: 'Best comments of the day.', chunks: ['BEST COMMENTS', 'OF THE DAY.'] },
+  ...BEST.map(b => ({ at: b.at, say: b.say, chunks: [] })));
+EP.sfx = [...EP.sfx.map(([t, ...r]) => [shift(t), ...r]),
+  [36.95, 'whoosh', { dur: 0.6, up: false, gain: 0.06 }], [37.0, 'chime'],
+  ...BEST.map((b, i) => [b.at - 0.05, 'card', { pitch: i * 2 }])];
+EP.thumb.highlights = EP.thumb.highlights.map(h => ({ ...h, t: shift(h.t) }));
+
+const frameBase = EP.frame;
+EP.frame = function (out, t, opts) {
+  if (t < HL_AT || t >= HL_AT + HL_LEN) return frameBase.call(this, out, t >= HL_AT + HL_LEN ? t - HL_LEN : t, { ...opts, outDuration: opts.outDuration ?? this.duration, tOut: opts.tOut ?? t });
+  const { state: today, renderer, tOut = t, outDuration = this.duration } = opts;
+  const ctx = out.getContext('2d');
+  const k = (t - HL_AT) / HL_LEN;
+  renderer.render(out, today, { t, camera: { x: TX, y: 352 - k * 10, z: 2.6 - k * 0.3 }, actors: defaultActors(today, t), extra: {} });
+  // dim the scene so the quotes read
+  ctx.save(); ctx.globalAlpha = Math.min(0.55, (t - HL_AT) / 0.3 * 0.55, (HL_AT + HL_LEN - t) / 0.3 * 0.55); ctx.fillStyle = '#0c0a18'; ctx.fillRect(0, 0, out.width, out.height); ctx.restore();
+  ui.progress(ctx, tOut / outDuration);
+  ui.card(ctx, ui.SAFE.cx, 150, [{ s: 'YOUR', color: P.grey[0] }, { s: '*BEST COMMENTS*', scale: 2 }], { t: ui.pop(t, 37.0, 38.5) });
+  BEST.forEach((b, i) => {
+    const until = BEST[i + 1]?.at ?? HL_AT + HL_LEN - 0.1;
+    ui.card(ctx, ui.SAFE.cx, 170, [
+      { s: `*${b.who}*`, scale: 1 },
+      ...b.quote.map((q, j) => ({ s: (j ? '' : '"') + q + (j === b.quote.length - 1 ? '"' : ''), scale: 2 })),
+    ], { t: ui.pop(t, b.at, until - 0.05) });
+  });
+  const c = captionAt(this.captions, tOut);
+  if (c) ui.caption(ctx, c.s, { t: c.t });
+};
+
+export default EP;

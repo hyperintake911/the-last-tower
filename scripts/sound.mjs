@@ -84,13 +84,13 @@ if (ep.music) place(bed, chiptune(DUR, ep.music), 0, 1);
 const duck = new Float32Array(N).fill(1);
 for (const l of lines) { const a = Math.round((T(l.at) - 0.1) * SR), b = Math.round((T(l.at) + l.dur + 0.1) * SR); for (let i = Math.max(0, a); i < Math.min(N, b); i++) duck[i] = 0.38; }
 const k = 1 - Math.exp(-1 / (0.12 * SR)); let g = 1;
-const fadeIn = 0.6 * SR, fadeOut = 1.8 * SR;
+const fadeIn = 0.6 * SR, fadeOut = 0.5 * SR; // a short tail on the beds only: the voice never fades
 const master = new Float32Array(N);
 for (let i = 0; i < N; i++) {
   g += k * (duck[i] - g);
   const fade = Math.min(1, i / fadeIn, (N - i) / fadeOut);
   const fxDuck = 0.7 + 0.3 * (g - 0.38) / 0.62;
-  master[i] = Math.tanh((voBus[i] * 1.0 + fxBus[i] * 0.7 * fxDuck + bed[i] * g * 0.5) * fade * 1.1);
+  master[i] = Math.tanh((voBus[i] * 1.0 + (fxBus[i] * 0.7 * fxDuck + bed[i] * g * 0.5) * fade) * 1.1);
 }
 const out = join(ROOT, 'out', `${id}.wav`);
 await writeFile(out, wav16(master));
