@@ -116,8 +116,14 @@ async function post() {
   console.log(`Reel: out/${id}.mp4 (${(size / 1e6).toFixed(1)} MB)\nCaption:\n${caption.replace(/^/gm, '  | ')}`);
   if (flag !== '--yes') { console.log('\nPreview only. Nothing was posted. Add --yes to publish.'); return; }
 
+  // the cover: covers/<id>.png on the live site (Instagram fetches it from there)
+  const cfg0 = JSON.parse(await readFile(join(ROOT, 'world/config.json'), 'utf8'));
+  const coverUrl = cfg0.siteUrl && new URL(`covers/${id}.png`, cfg0.siteUrl).href;
+  const cover = coverUrl && (await fetch(coverUrl, { method: 'HEAD' }).then(r => r.ok, () => false)) ? { cover_url: coverUrl } : { thumb_offset: '2000' };
+  console.log(cover.cover_url ? `Cover: ${cover.cover_url}` : 'Cover: frame at 2 s (no covers/' + id + '.png on the site)');
+
   // 1. a container that waits for the upload
-  const box = await call(`/${USER}/media`, { method: 'POST', params: { media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', thumb_offset: '2000' } });
+  const box = await call(`/${USER}/media`, { method: 'POST', params: { media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', ...cover } });
   // 2. send the bytes straight from disk (no public URL needed)
   const up = await fetch(`https://rupload.facebook.com/ig-api-upload/${V}/${box.id}`, {
     method: 'POST', headers: { Authorization: `OAuth ${TOKEN}`, offset: '0', file_size: String(size) }, body: await readFile(video),
