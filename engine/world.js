@@ -69,11 +69,16 @@ export function applyDay(prev, input, rules) {
     award(t, 'likes', Math.min(c.likes || 0, P.like_max ?? 25) * (P.like || 0), s.day);
     if (P.top_comment && c.likes >= 2 && c.likes === topLikes) award(t, 'top', P.top_comment, s.day);
     let tagged = 0;
+    // mentioning friends brings new eyes: any other account counts (not yourself;
+    // ig.mjs already drops tags of the tower), each once, up to tag_friend_max a post
+    const seen = new Set();
     for (const h of c.tags || []) {
-      const friend = known.get(h.toLowerCase());
-      if (!friend || friend === t || tagged >= P.tag_friend_max) continue;
-      tagged++; award(t, 'tags', P.tag_friend, s.day);
-      if (friend.day === s.day && !recruitedBy.has(friend.id)) { recruitedBy.add(friend.id); award(t, 'recruits', P.recruit, s.day); }
+      const k = h.toLowerCase();
+      if (k === c.handle.toLowerCase() || seen.has(k)) continue;
+      seen.add(k);
+      if (tagged < P.tag_friend_max) { tagged++; award(t, 'tags', P.tag_friend, s.day); }
+      const friend = known.get(k); // and if they moved in today, it's a recruit
+      if (friend && friend !== t && friend.day === s.day && !recruitedBy.has(friend.id)) { recruitedBy.add(friend.id); award(t, 'recruits', P.recruit, s.day); }
     }
     if (c.story) award(t, 'stories', P.story, s.day);
     award(t, 'votes', (c.votes || 0) * P.vote, s.day);

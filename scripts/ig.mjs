@@ -89,7 +89,7 @@ async function comments() {
   for (const c of all) {
     if (c.username === me.username) continue;
     const handle = '@' + c.username, p = parse(c.text || '');
-    const tags = [...(c.text || '').matchAll(/@([\w.]+)/g)].map(m => '@' + m[1]);
+    const tags = [...(c.text || '').matchAll(/@([\w.]+)/g)].map(m => '@' + m[1]).filter(h => h.toLowerCase() !== '@' + me.username.toLowerCase()); // tagging the tower isn't a friend
     const prev = byHandle.get(handle);
     if (prev) { prev.replies = (prev.replies || 0) + 1; prev.tags.push(...tags); prev.likes += c.like_count || 0; if (!prev.job && p.job) Object.assign(prev, p); continue; }
     byHandle.set(handle, { handle, ...p, at: c.timestamp, tags, likes: c.like_count || 0, replies: 0, shop: /\bshop\b/i.test(c.text) ? c.text : undefined, text: c.text });

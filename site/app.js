@@ -155,13 +155,13 @@ function positions(t) {
 }
 
 // ---------- my room ----------
-const LABEL = { move_in: 'moving in', comments: 'comments', extra: 'extra comments', likes: 'likes on comments', top: 'top comment', tags: 'tagged friends', recruits: 'recruited', stories: 'stories', votes: 'votes', shops: 'tagged shops' };
+const LABEL = { move_in: 'moving in', comments: 'comments', extra: 'extra comments', likes: 'likes on comments', top: 'top comment', tags: 'mentioned friends', recruits: 'recruited', stories: 'stories', votes: 'votes', shops: 'tagged shops' };
 const EARN = [
   ['comment', 'Comment on a post', 'Once per post. Every new episode counts.'],
   ['extra_comment', 'Extra comment, same post', `Up to ${rules.points.extra_comment_max} per post.`],
   ['like', 'Each like on your comment', `Up to ${rules.points.like_max} likes per post. Say something worth liking.`],
   ['top_comment', 'Most-liked comment of the day', 'Bonus for the top comment (2+ likes). Ties share it.'],
-  ['tag_friend', 'Tag a friend who lives here', `Up to ${rules.points.tag_friend_max} per post.`],
+  ['tag_friend', 'Mention a friend in your comment', `@ them. Up to ${rules.points.tag_friend_max} friends per post.`],
   ['recruit', 'Recruit a friend', 'Tag someone who then moves in. First tag wins.'],
   ['vote', 'Votes for you', `Someone comments "vote ${'@you'}".`],
   ['story', 'Post your room on your story', `Tag ${config.handle}. Use "Share my room" below.`],
