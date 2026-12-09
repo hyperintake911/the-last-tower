@@ -145,7 +145,7 @@ async function post() {
   // the cover: covers/<id>.png on the live site (Instagram fetches it from there)
   const cfg0 = JSON.parse(await readFile(join(ROOT, 'world/config.json'), 'utf8'));
   const coverUrl = cfg0.siteUrl && new URL(`covers/${id}.png`, cfg0.siteUrl).href;
-  const cover = coverUrl && (await fetch(coverUrl, { method: 'HEAD' }).then(r => r.ok, () => false)) ? { cover_url: coverUrl } : { thumb_offset: '2000' };
+  const cover = !process.env.NO_COVER && coverUrl && (await fetch(coverUrl, { method: 'HEAD' }).then(r => r.ok, () => false)) ? { cover_url: coverUrl } : { thumb_offset: '2000' };
   console.log(cover.cover_url ? `Cover: ${cover.cover_url}` : 'Cover: frame at 2 s (no covers/' + id + '.png on the site)');
 
   // 1. a container that waits for the upload

@@ -5,3 +5,6 @@ import { snap } from './snap.mjs';
 const id = process.argv[2] || 'day-01';
 const files = await snap(`thumb.html?ep=${id}`, 'out/thumbs');
 console.log(files.join('\n'));
+
+// keep exports/<id>/ in step (video, cover, caption)
+await import('./export.mjs');

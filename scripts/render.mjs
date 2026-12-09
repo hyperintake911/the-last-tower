@@ -78,3 +78,6 @@ try {
   }
   ws.close();
 } finally { await cleanup(); }
+
+// keep exports/<id>/ in step (video, cover, caption)
+await import('./export.mjs');
