@@ -1,5 +1,14 @@
 {
   "posts": [
-    { "id": "day-01", "at": "2026-12-08T21:39:13Z", "posted": "2026-12-08T21:39:13Z", "url": "https://www.instagram.com/reel/Dgs_JzaMpso/" }
+    {
+      "id": "day-01",
+      "at": "2026-12-08T21:39:13Z",
+      "posted": "2026-12-08T21:39:13Z",
+      "url": "https://www.instagram.com/reel/Dgs_JzaMpso/"
+    },
+    {
+      "id": "day-02",
+      "at": "2026-12-09T23:00:00Z"
+    }
   ]
 }
