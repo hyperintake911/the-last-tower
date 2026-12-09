@@ -91,7 +91,9 @@ asTower(() => { git('pull', '-q', '--rebase', '--autostash'); git('push', '-q');
   const at = entry && new Date(entry.at);
   // nightly cut only for episodes whose numbers come from their state (they declare builtFloors)
   const ep = entry && (await import(join(ROOT, 'episodes', `${id}.js`)).catch(() => null))?.default;
-  if (!process.env.NIGHTLY) await timer('nightly', ep?.builtFloors != null && new Date(at - PREP_HOURS * 3600e3), `cd '${ROOT}' && caffeinate -i node scripts/nightly.mjs ${id} >> out/nightly-run.log 2>&1`);
+  // the 10 PM rebuild runs when you say the comments are done (node scripts/nightly.mjs day-NN);
+  // AUTO_NIGHTLY=1 sets a timer for it instead
+  if (process.env.AUTO_NIGHTLY && !process.env.NIGHTLY) await timer('nightly', ep?.builtFloors != null && new Date(at - PREP_HOURS * 3600e3), `cd '${ROOT}' && caffeinate -i node scripts/nightly.mjs ${id} >> out/nightly-run.log 2>&1`);
   await timer('nudge', at && new Date(+at + 5 * 60e3), 'GH_TOKEN=$(gh auth token -u hyperintake911) gh workflow run post.yml -R hyperintake911/the-last-tower');
 }
 console.log(when === '--cancel' ? `Cancelled ${id}.` : 'Queued on GitHub. Nothing needs to be on at home now.');
