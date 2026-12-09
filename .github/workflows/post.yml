@@ -1,0 +1,42 @@
+# Posts queued episodes to Instagram on time, with no computer on.
+# Queue one with: node scripts/queue.mjs day-03
+# Needs repo secrets IG_ACCESS_TOKEN and IG_USER_ID.
+name: Post scheduled episodes
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Post what's due
+        run: node scripts/post-due.mjs ${{ github.event_name == 'workflow_dispatch' && '--check' || '' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Save what was posted
+        run: |
+          if ! git diff --quiet -- world/schedule.json world/config.json; then
+            git config user.name "tower-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add world/schedule.json world/config.json
+            git commit -m "Posted $(node -e "const s=require('./world/schedule.json');const p=s.posts.filter(p=>p.posted).sort((a,b)=>b.posted.localeCompare(a.posted))[0];console.log(p.id)")"
+            git pull --rebase
+            git push
+          fi

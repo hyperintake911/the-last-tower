@@ -1,0 +1,56 @@
+{
+  "note": "Replies to Day 1 comments, in the founder's voice. node scripts/ig.mjs reply day-01 (preview) / --yes (send). Sent ones are marked so they never go twice.",
+  "replies": [
+    {
+      "id": "18093734078265799",
+      "to": "@emil.zehet",
+      "text": "First to comment, first room. Floor 1 is yours, blacksmith 🔨 Tomorrow you'll see it.",
+      "sent": "18134940313837738"
+    },
+    {
+      "id": "18419527852082670",
+      "to": "@whati.freels",
+      "text": "Second room went to the DJ 🎧 Keep it down, 22 people are sleeping on the roof."
+    },
+    {
+      "id": "18104260418416751",
+      "to": "@jamesmiddleton09",
+      "text": "Most-liked comment on Day 1. The tower's only netrunner. We don't have wifi yet."
+    },
+    {
+      "id": "18100663886136523",
+      "to": "@whoss.cam_",
+      "text": "Professional sleeper. You'll be right at home on the roof 😴"
+    },
+    {
+      "id": "18120152711146265",
+      "to": "@z._.f21",
+      "text": "Pigeon man accepted. The gull is not happy about it 🐦"
+    },
+    {
+      "id": "18027743747718205",
+      "to": "@hassanistan_",
+      "text": "Criminal. We'll be watching you. The gull already steals bricks, don't give it ideas."
+    },
+    {
+      "id": "18140938153655069",
+      "to": "@eric444444443",
+      "text": "We put you down as \"chemist\". No questions asked 🧪"
+    },
+    {
+      "id": "18096730439694822",
+      "to": "@alden_z542",
+      "text": "A fisherman in a tower surrounded by sea. Finally, someone useful 🐟"
+    },
+    {
+      "id": "18119310134138356",
+      "to": "@loryjabled",
+      "text": "Water filtration manager in a world that's mostly water. Job security ✅"
+    },
+    {
+      "id": "18142788238730600",
+      "to": "@iamhere462012",
+      "text": "Guardian, kindest of all. Guard the brick pile from the gull please, it's down to 19."
+    }
+  ]
+}

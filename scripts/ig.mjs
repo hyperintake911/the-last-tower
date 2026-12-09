@@ -7,6 +7,7 @@
 //   node scripts/ig.mjs post day-01           preview the Reel + caption (posts nothing)
 //   node scripts/ig.mjs post day-01 --yes     upload and publish out/day-01.mp4
 //   node scripts/ig.mjs refresh               extend the token another 60 days (run monthly)
+//   node scripts/ig.mjs reply day-01          preview replies in episodes/day-01.replies.json (--yes sends them)
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ROOT } from './serve.mjs';
@@ -148,6 +149,29 @@ async function post() {
   await writeFile(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
 }
 
+// ---------- reply to comments ----------
+// episodes/<id>.replies.json: { replies: [{ id, to, text }] }. Each reply goes once.
+async function reply() {
+  const id = arg;
+  if (!id) throw new Error('Which episode? e.g. node scripts/ig.mjs reply day-01');
+  const file = join(ROOT, 'episodes', `${id}.replies.json`);
+  const doc = JSON.parse(await readFile(file, 'utf8'));
+  const todo = doc.replies.filter(r => !r.sent);
+  for (const r of todo) console.log(`  ${r.to.padEnd(20)} → ${r.text}`);
+  if (!todo.length) { console.log('All replies already sent.'); return; }
+  if (flag !== '--yes') { console.log(`\nPreview only. ${todo.length} replies, nothing sent. Add --yes to send.`); return; }
+  for (const r of todo) {
+    const res = await call(`/${r.id}/replies`, { method: 'POST', params: { message: r.text } });
+    r.sent = res.id; console.log(`sent to ${r.to}`);
+    await writeFile(file, JSON.stringify(doc, null, 2) + '\n');
+    if (r === todo.at(-1)) break;
+    // a random 2–6 minute gap, so it reads like a person replying, not a bot burst
+    const wait = (120 + Math.random() * 240) * 1000;
+    console.log(`  next in ${Math.round(wait / 60000 * 10) / 10} min (${new Date(Date.now() + wait).toLocaleTimeString()})`);
+    await pause(wait);
+  }
+}
+
 // ---------- keep the token alive ----------
 async function refresh() {
   if (FB) { console.log('System-user tokens set to "Never" expire: nothing to refresh.'); return; }
@@ -159,5 +183,5 @@ async function refresh() {
 }
 
 try {
-  await ({ check, comments, post, refresh }[cmd] || (() => { throw new Error(`Unknown command "${cmd}". Use check, comments, post or refresh.`); }))();
+  await ({ check, comments, post, reply, refresh }[cmd] || (() => { throw new Error(`Unknown command "${cmd}". Use check, comments, post, reply or refresh.`); }))();
 } catch (e) { console.error(e.message); process.exit(1); }
