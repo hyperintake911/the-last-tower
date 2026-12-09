@@ -3,11 +3,11 @@
   "date": "2026-12-09",
   "towerName": null,
   "stats": {
-    "followers": 20,
-    "comments": 24,
+    "followers": 22,
+    "comments": 26,
     "shares": 0
   },
-  "bricks": 3,
+  "bricks": 7,
   "water_m": 1,
   "sandbags": 0,
   "floors": [
@@ -98,11 +98,12 @@
       "shop": null,
       "points": {
         "move_in": 10,
-        "comments": 10
+        "comments": 10,
+        "likes": 3
       },
       "week": {
         "n": 1,
-        "pts": 20
+        "pts": 23
       }
     },
     {
@@ -214,7 +215,7 @@
     {
       "id": "@jamesmiddleton09",
       "handle": "@jamesmiddleton09",
-      "job": "NETRUNNER",
+      "job": "NET RUNNER FROM CYBERPUNK",
       "fact": "",
       "floor": null,
       "day": 2,
@@ -250,7 +251,7 @@
     {
       "id": "@marcyoungjr",
       "handle": "@marcyoungjr",
-      "job": "BAKER",
+      "job": "BAKER/FARMER",
       "fact": "",
       "floor": null,
       "day": 2,
@@ -338,7 +339,7 @@
     {
       "id": "@ayushrajbhar_1234",
       "handle": "@ayushrajbhar_1234",
-      "job": "ARMY LEADER",
+      "job": "LEADER OF ARMY",
       "fact": "",
       "floor": null,
       "day": 2,
@@ -373,7 +374,7 @@
     {
       "id": "@eric444444443",
       "handle": "@eric444444443",
-      "job": "CHEMIST",
+      "job": "WALTERWHITE",
       "fact": "",
       "floor": null,
       "day": 2,
@@ -385,25 +386,6 @@
       "week": {
         "n": 1,
         "pts": 20
-      }
-    },
-    {
-      "id": "@mrslickbert",
-      "handle": "@mrslickbert",
-      "job": "STEVE",
-      "fact": "",
-      "floor": null,
-      "day": 2,
-      "shop": null,
-      "points": {
-        "move_in": 10,
-        "comments": 10,
-        "extra": 5,
-        "likes": 6
-      },
-      "week": {
-        "n": 1,
-        "pts": 31
       }
     },
     {
@@ -445,7 +427,7 @@
     {
       "id": "@inkmachinekidd",
       "handle": "@inkmachinekidd",
-      "job": "COOK",
+      "job": "COOK FOOD",
       "fact": "",
       "floor": null,
       "day": 2,
@@ -463,8 +445,63 @@
     {
       "id": "@iamhere462012",
       "handle": "@iamhere462012",
-      "job": "GUARDIAN",
+      "job": "NEIGHBOUR",
       "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@mrslickbert",
+      "handle": "@mrslickbert",
+      "job": "STEVE",
+      "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 5,
+        "likes": 6
+      },
+      "week": {
+        "n": 1,
+        "pts": 31
+      }
+    },
+    {
+      "id": "@foidslayer2983",
+      "handle": "@foidslayer2983",
+      "job": "CAT KEEPER",
+      "fact": "room: sith capri, with Mei Mei the cat",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@aiman.kun",
+      "handle": "@aiman.kun",
+      "job": "HEATER MANAGER",
+      "fact": "keeps the whole tower warm",
       "floor": null,
       "day": 2,
       "shop": null,
@@ -507,7 +544,7 @@
   },
   "log": [
     "Day 1. One floor. One resident. The sea is rising.",
-    "Day 2. 24 moved in. Built floor 2, 3. The sea rose 1 m."
+    "Day 2. 26 moved in. Built floor 2, 3. The sea rose 1 m."
   ],
   "history": [
     {
@@ -520,16 +557,16 @@
     },
     {
       "day": 2,
-      "followers": 20,
-      "residents": 25,
+      "followers": 22,
+      "residents": 27,
       "floors": 3,
       "sea": 1,
       "top": 11.5
     }
   ],
   "today": {
-    "newFollows": 19,
-    "residentBricks": 24,
+    "newFollows": 21,
+    "residentBricks": 26,
     "built": [
       2,
       3
@@ -557,11 +594,13 @@
       "@ayushrajbhar_1234",
       "@vincentciatti112",
       "@eric444444443",
-      "@mrslickbert",
       "@z._.f21",
       "@triplardl",
       "@inkmachinekidd",
-      "@iamhere462012"
+      "@iamhere462012",
+      "@mrslickbert",
+      "@foidslayer2983",
+      "@aiman.kun"
     ],
     "became": []
   }
