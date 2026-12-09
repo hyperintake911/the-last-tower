@@ -3,67 +3,77 @@
   "lines": [
     {
       "at": 0.3,
-      "dur": 2.688,
-      "say": "Yesterday, this tower had one resident."
-    },
-    {
-      "at": 3.2,
-      "dur": 1.684,
-      "say": "Today, twenty-five."
-    },
-    {
-      "at": 6,
-      "dur": 2.417,
+      "dur": 2.4,
       "say": "Twenty-four of you moved in overnight."
     },
     {
-      "at": 9.2,
-      "dur": 1.304,
+      "at": 3.4,
+      "dur": 1.282,
       "say": "We have one floor."
     },
     {
-      "at": 11.4,
-      "dur": 1.78,
+      "at": 6,
+      "dur": 1.837,
+      "say": "Yesterday, it was just me."
+    },
+    {
+      "at": 8,
+      "dur": 2.497,
+      "say": "One room. An empty roof."
+    },
+    {
+      "at": 10.7,
+      "dur": 1.725,
+      "say": "So I asked you to move in."
+    },
+    {
+      "at": 12.9,
+      "dur": 0.619,
+      "say": "You did."
+    },
+    {
+      "at": 14.6,
+      "dur": 1.865,
       "say": "Two of you got the last rooms."
     },
     {
-      "at": 14.4,
-      "dur": 2.424,
+      "at": 17.4,
+      "dur": 2.455,
       "say": "The other twenty-two are sleeping on the roof."
     },
     {
-      "at": 17.5,
-      "dur": 6.673,
+      "at": 20.4,
+      "dur": 6.654,
       "say": "A chef. A priest. A fisherman. A pigeon man. And one professional sleeper."
     },
     {
-      "at": 24.4,
-      "dur": 1.287,
+      "at": 27.4,
+      "dur": 1.698,
       "say": "Nineteen bricks."
     },
     {
-      "at": 26,
-      "dur": 1.731,
+      "at": 29.25,
+      "dur": 1.676,
       "say": "Floor two needs twenty."
     },
     {
-      "at": 28,
-      "dur": 0.88,
+      "at": 31,
+      "dur": 0.877,
       "say": "One short."
     },
     {
-      "at": 29.8,
-      "dur": 1.738,
+      "at": 32.6,
+      "dur": 1.776,
       "say": "And the sea came up a metre."
     },
     {
-      "at": 33.2,
-      "dur": 2.052,
+      "at": 36,
+      "dur": 2.588,
       "say": "One follow builds floor two."
     },
     {
-      "at": 35.8,
-      "dur": 4.274,
+      "at": 38.75,
+      "dur": 4.21,
       "say": "Radio room, or kitchen? Most-liked comment decides."
     }
   ]
