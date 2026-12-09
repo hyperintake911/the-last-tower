@@ -91,10 +91,10 @@ function todos() {
     if (d.queued) { out.push({ kind: 'info', t: `${N} posts automatically in ${fmtIn(d.queued)}`, s: local(d.queued) + ' · GitHub posts it, your Mac can be off', btn: ['Cancel', () => cancel(d)] }); continue; }
     if (!d.input && !d.state) {
       if (!prevPosted) continue;
-      // comments keep coming all day: pull them about an hour before the video is due
-      const pullAt = new Date(+new Date(O.best.cutoff) - 3600e3);
-      if (Date.now() < pullAt) out.push({ kind: 'info', t: `${N}: comments are still coming in`, s: `Pull them around ${local(pullAt)}, video by ${local(O.best.cutoff)}, posts ${local(O.best.at)}`, btn: ['Pull now anyway', () => runTask('comments', null, null, 'Pull comments')] });
-      else out.push({ t: `Pull the comments for ${N}`, s: `Video due ${local(O.best.cutoff)} (in ${fmtIn(O.best.cutoff)}), posts ${local(O.best.at)}`, btn: ['Pull comments', () => runTask('comments', null, null, 'Pull comments')] });
+      // comments keep coming all day: they close at the cutoff (12 AM), then the video gets made
+      const pullAt = new Date(O.best.cutoff);
+      if (Date.now() < pullAt) out.push({ kind: 'info', t: `${N}: comments are still coming in`, s: `They close ${local(pullAt)} (in ${fmtIn(pullAt)}). Then pull, make the video, and it posts ${local(O.best.at)}`, btn: ['Pull now anyway', () => runTask('comments', null, null, 'Pull comments')] });
+      else out.push({ t: `Pull the comments for ${N}`, s: `Comments closed. Make the video, it posts ${local(O.best.at)} (in ${fmtIn(O.best.at)})`, btn: ['Pull comments', () => runTask('comments', null, null, 'Pull comments')] });
       continue;
     }
     if (d.input && !d.state) {

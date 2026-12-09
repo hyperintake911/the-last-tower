@@ -1,9 +1,10 @@
-// When to post: a fixed slot, 7 PM Pakistan time (14:00 UTC), a few hours
-// before the day turns over. Comments are pulled ~5 PM, so each episode gets
-// nearly a full day of comments. The comment-hour histogram is still measured
-// (the Control Room charts it), it just no longer moves the slot.
-export const POST_HOUR_UTC = 14;   // 7 PM PKT
-export const PREP_HOURS = 2;       // video ready by 5 PM PKT
+// When to post: a fixed slot, 4 AM Pakistan time (23:00 UTC), so GitHub
+// posts it while the Mac sleeps. Comments and follows are counted up to
+// midnight PKT (`cutoff`) and the video is made then. The comment-hour
+// histogram is still measured (the Control Room charts it), it just no longer
+// moves the slot.
+export const POST_HOUR_UTC = 23;   // 4 AM PKT
+export const PREP_HOURS = 4;       // comments close and the video is made at 12 AM PKT
 
 // `after`: the last post already queued or out. The next slot is at least
 // MIN_GAP hours after it, so two episodes never land the same day.
@@ -12,7 +13,7 @@ export function lastPost(schedule, except) {
   return Math.max(0, ...(schedule?.posts || []).filter(p => p.id !== except).map(p => +new Date(p.posted || p.at)));
 }
 export async function bestTime({ token, user, version = 'v23.0', after = 0 } = {}) {
-  const hour = POST_HOUR_UTC, why = '7 PM daily slot, video by 5 PM';
+  const hour = POST_HOUR_UTC, why = '4 AM daily slot, comments close at 12 AM';
   let peak = null, hist = Array(24).fill(0), n = 0;
   try {
     const host = /^EAA/.test(token) ? 'facebook' : 'instagram';
