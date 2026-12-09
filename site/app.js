@@ -36,43 +36,114 @@ const byHandle = q => { const k = q.trim().replace(/^@?/, '@').toLowerCase(); re
 
 // ---------- the canvas ----------
 const canvas = $('#world'), renderer = createRenderer();
-let S = 3;
+let S = 2;
 function resize() {
-  S = innerWidth > 760 ? 2 : 3;
+  S = innerWidth > 1800 ? 3 : 2;   // css px per native px
   canvas.width = Math.ceil(innerWidth / S); canvas.height = Math.ceil(innerHeight / S);
 }
 addEventListener('resize', resize); resize();
 
-const sheetW = () => (innerWidth > 760 ? $('#sheet').offsetWidth + 24 : 0);
-const sheetH = () => (innerWidth > 760 ? 0 : $('#sheet').offsetHeight + 6);
+const wide = () => innerWidth > 760;
+const sheetW = () => (wide() ? $('#sheet').offsetWidth + 24 : 0);
+const sheetH = () => (wide() ? 0 : $('#sheet').offsetHeight + 6);
 // the camera aims a world point at the middle of the part of the screen the panel doesn't cover
 let cam = { x: WORLD.TX, y: WORLD.ROCK_TOP + 40, z: 3 }, target = { ...cam }, selected = null, drag = null, pulse = 0;
+const PAN = 140;                                   // how far past the world's sides you can look
+const MAXZ = 6;
+const minZ = () => Math.max(0.75, canvas.height / WORLD.H);
+const clampTarget = () => {
+  target.z = Math.max(minZ(), Math.min(MAXZ, target.z));
+  target.x = Math.max(-PAN, Math.min(WORLD.W + PAN, target.x));
+  target.y = Math.max(0, Math.min(WORLD.H, target.y));
+};
 function aim(wx, wy, z = target.z) {
   const ox = sheetW() / 2 / S, oy = sheetH() / 2 / S;          // native px offsets
+  z = Math.round(z * S) / S;                                   // a crisp zoom
   target = { x: wx + 16 + ox / z, y: wy - oy / z, z };   // +16: room for the shop signs on the right
+  clampTarget();
 }
-const flyZ = () => Math.max(1, Math.min(3, Math.floor((canvas.height - sheetH() / S) / (WORLD.FH * 2.4))));
-const minZ = () => Math.max(1, canvas.width / WORLD.W);
+const flyZ = () => Math.max(1.5, Math.min(3, (canvas.height - sheetH() / S) / (WORLD.FH * 2.4)));
 function wholeTower() {
   const top = topY(state) + WORLD.FH * 2, bottom = WORLD.WATER0 - 30;
-  const z = Math.max(minZ(), Math.min(3, (canvas.height - sheetH() / S - 70) / (top - bottom)));
+  const usableH = canvas.height - sheetH() / S - 70, usableW = canvas.width - sheetW() / S;
+  const z = Math.max(minZ(), Math.min(3, usableH / (top - bottom), usableW / 150));
   aim(WORLD.TX, (top + bottom) / 2, z);
 }
 
-canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, tx: target.x, ty: target.y, moved: false }; canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging'); });
+// screen (css px) → world point, using the camera we are heading to
+const toWorld = (px, py, c = target) => [c.x + (px / S - canvas.width / 2) / c.z, c.y - (py / S - canvas.height / 2) / c.z];
+// zoom to z, keeping the world point under (px, py) where it is
+function zoomAt(px, py, z) {
+  const [wx, wy] = toWorld(px, py);
+  target.z = Math.max(minZ(), Math.min(MAXZ, z));
+  target.x = wx - (px / S - canvas.width / 2) / target.z;
+  target.y = wy + (py / S - canvas.height / 2) / target.z;
+  clampTarget();
+}
+// crisp pixels: once nothing is touching the view, settle on a zoom where every
+// world pixel is a whole number of screen pixels (smooth while moving, sharp at rest)
+let touched = 0;
+const touch = () => { touched = performance.now(); };
+function settle() {
+  if (pts.size || performance.now() - touched < 180) return;
+  const step = 1 / S, z = Math.max(Math.ceil(minZ() / step) * step, Math.round(target.z / step) * step);
+  if (Math.abs(z - target.z) > 1e-3) zoomAt(innerWidth / 2, innerHeight / 2, z);
+}
+function zoomBy(d) { zoomAt(innerWidth / 2, innerHeight / 2, target.z * (d > 0 ? 1.4 : 1 / 1.4)); }
+
+// one finger / mouse drags; two fingers pinch (and pan by their midpoint)
+const pts = new Map();
+let pinch = null;
+canvas.addEventListener('pointerdown', e => {
+  touch();
+  try { canvas.setPointerCapture(e.pointerId); } catch {}
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 1) { drag = { x: e.clientX, y: e.clientY, tx: target.x, ty: target.y, moved: false }; canvas.classList.add('dragging'); }
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()];
+    pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: target.z, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, tx: target.x, ty: target.y };
+    if (drag) drag.moved = true;
+  }
+});
 canvas.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  touch();
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch && pts.size >= 2) {
+    const [a, b] = [...pts.values()];
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    target.x = pinch.tx - (mx - pinch.mx) / S / target.z; target.y = pinch.ty + (my - pinch.my) / S / target.z;
+    zoomAt(mx, my, pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d);
+    pinch.tx = target.x; pinch.ty = target.y; pinch.mx = mx; pinch.my = my; pinch.z = target.z; pinch.d = Math.hypot(a.x - b.x, a.y - b.y);
+    return;
+  }
   if (!drag) return;
-  const dx = (e.clientX - drag.x) / S / cam.z, dy = (e.clientY - drag.y) / S / cam.z;
-  if (Math.abs(dx) + Math.abs(dy) > 1) drag.moved = true;
-  target.x = drag.tx - dx; target.y = drag.ty + dy;
+  const dx = (e.clientX - drag.x) / S / target.z, dy = (e.clientY - drag.y) / S / target.z;
+  if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 6) drag.moved = true;
+  target.x = drag.tx - dx; target.y = drag.ty + dy; clampTarget();
 });
-canvas.addEventListener('pointerup', e => {
+const lift = e => {
+  pts.delete(e.pointerId);
+  if (pts.size < 2) pinch = null;
+  if (pts.size === 1) { const [p] = [...pts.values()]; drag = { x: p.x, y: p.y, tx: target.x, ty: target.y, moved: true }; return; }
   canvas.classList.remove('dragging');
-  if (drag && !drag.moved) pick(e.clientX / S, e.clientY / S);
+  if (e.type === 'pointerup' && drag && !drag.moved) pick(e.clientX / S, e.clientY / S);
   drag = null;
-});
-canvas.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1 : -1); }, { passive: false });
-function zoomBy(d) { target.z = Math.max(minZ(), Math.min(5, Math.round(target.z) + d)); }
+};
+canvas.addEventListener('pointerup', lift);
+canvas.addEventListener('pointercancel', lift);
+// mouse wheel and trackpad: smooth zoom toward the cursor (trackpad pinch arrives as ctrl+wheel);
+// a two-finger trackpad swipe sideways pans
+canvas.addEventListener('wheel', e => {
+  e.preventDefault(); touch();
+  const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+  if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(dy)) { target.x += e.deltaX / S / target.z; clampTarget(); return; }
+  zoomAt(e.clientX, e.clientY, target.z * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0022)));
+}, { passive: false });
+// Safari trackpad pinch
+canvas.addEventListener('gesturestart', e => { e.preventDefault(); pinch = { z: target.z }; });
+canvas.addEventListener('gesturechange', e => { e.preventDefault(); touch(); if (pinch) zoomAt(e.clientX, e.clientY, pinch.z * e.scale); });
+canvas.addEventListener('gestureend', e => { e.preventDefault(); pinch = null; });
 
 // who is where right now (same motion as in the videos)
 let lastActors = [], lastView = null;
@@ -90,11 +161,16 @@ function pick(px, py) {
 const t0 = performance.now();
 function frame(now) {
   const t = (now - t0) / 1000;
-  cam.x += (target.x - cam.x) * 0.14; cam.y += (target.y - cam.y) * 0.14; cam.z += (target.z - cam.z) * 0.2;
-  if (Math.abs(target.z - cam.z) < 0.01) cam.z = target.z;
+  settle();
+  // ease toward the target at the same speed on any refresh rate
+  const dt = Math.min(0.05, (now - (frame.last || now)) / 1000); frame.last = now;
+  const kp = 1 - Math.exp(-dt * 14), kz = 1 - Math.exp(-dt * 16);
+  cam.x += (target.x - cam.x) * kp; cam.y += (target.y - cam.y) * kp;
+  cam.z = Math.exp(Math.log(cam.z) + (Math.log(target.z) - Math.log(cam.z)) * kz);
+  if (Math.abs(target.z - cam.z) < 0.002) cam.z = target.z;
   const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
   lastActors = defaultActors(state, t);
-  lastView = renderer.render(canvas, state, { t, camera: cam, actors: lastActors });
+  lastView = renderer.render(canvas, state, { t, camera: cam, actors: lastActors, extra: { free: true } });
   // name tags: everyone when close, the selected resident always
   const z = lastView.zoom, placed = [];
   const order = [...lastActors].sort((a, b) => (selected && b.id === selected.id) - (selected && a.id === selected.id));
@@ -137,7 +213,9 @@ function openTab(name) {
   for (const p of document.querySelectorAll('[data-panel]')) p.hidden = p.dataset.panel !== name;
   $('#sheet').classList.remove('min');
 }
-$('#grab').addEventListener('click', () => $('#sheet').classList.toggle('min'));
+const grabArrow = () => { $('#grab').textContent = $('#sheet').classList.contains('min') ? '▴' : '▾'; };
+$('#grab').addEventListener('click', () => { $('#sheet').classList.toggle('min'); grabArrow(); });
+new MutationObserver(grabArrow).observe($('#sheet'), { attributes: true, attributeFilter: ['class'] });
 
 // ---------- ranks ----------
 const rankList = (list, key) => [...list].sort((a, b) => key(b) - key(a) || a.day - b.day);
@@ -342,6 +420,7 @@ refresh();
 
 // arrive: ?u=handle flies to that room, otherwise show the whole tower
 const u = params.get('u');
+if (!wide() && !params.get('u')) $('#sheet').classList.add('min'); // phones: the tower first, the panel folded
 wholeTower(); cam = { ...target };
 if (u) { const t = byHandle(u); if (t) { $('#q').value = t.handle; select(t); } else renderMe('@' + u.replace(/^@/, '')); }
 requestAnimationFrame(frame);

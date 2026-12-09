@@ -340,10 +340,22 @@ export function createRenderer() {
 
     // camera
     const OW = out.width, OH = out.height;
-    const z = Math.max(camera.z, OW / W, OH / H), sw = OW / z, sh = OH / z;
-    const sx = Math.round(clamp(camera.x - sw / 2, 0, W - sw)), sy = Math.round(clamp(cy(camera.y) - sh / 2, 0, H - sh));
+    // free (the website): any zoom, and the camera may leave the world sideways;
+    // the sky and sea carry on past the edges. Videos keep the clamped camera.
+    const free = !!extra.free;
+    const z = free ? Math.max(camera.z, OH / H) : Math.max(camera.z, OW / W, OH / H), sw = OW / z, sh = OH / z;
+    const sx = free ? Math.round(camera.x - sw / 2) : Math.round(clamp(camera.x - sw / 2, 0, W - sw)), sy = Math.round(clamp(cy(camera.y) - sh / 2, 0, H - sh));
     const o = out.getContext('2d'); o.imageSmoothingEnabled = false;
-    o.drawImage(wc, sx, sy, sw, sh, 0, 0, OW, OH);
+    if (free && (sx < 0 || sx + sw > W)) {
+      // tile a 16 px strip of open sky and sea from each edge outwards
+      const strip = 16;
+      for (let x = -strip; x + strip > sx; x -= strip) o.drawImage(wc, 0, sy, strip, sh, (x - sx) * z, 0, strip * z, OH);
+      for (let x = W; x < sx + sw; x += strip) o.drawImage(wc, W - strip, sy, strip, sh, (x - sx) * z, 0, strip * z, OH);
+    }
+    if (free) {
+      const a = Math.max(0, sx), b = Math.min(W, sx + sw);
+      if (b > a) o.drawImage(wc, a, sy, b - a, sh, (a - sx) * z, 0, (b - a) * z, OH);
+    } else o.drawImage(wc, sx, sy, sw, sh, 0, 0, OW, OH);
     return { toScreen: (wx, wy) => [Math.round((wx - sx) * z), Math.round((cy(wy) - sy) * z)], toWorld: (px, py) => [px / z + sx, H - (py / z + sy)], zoom: z };
   }
   return { render };
@@ -356,7 +368,7 @@ export function defaultActors(state, t) {
     const look = tn.id === 'founder' ? FOUNDER_LOOK : lookFromHandle(tn.handle);
     const seed = seedOf(tn.id);
     if (tn.floor && !isFlooded(state, tn.floor)) {
-      const m = wander(t + seed % 7, seed, IX + 6, IX + IW - 16);
+      const m = wander(t + seed % 7, seed, IX + 14, IX + IW - 26); // keep clear of the walls and the ladder
       list.push({ id: tn.id, look, x: m.x, y: floorBottom(tn.floor) + SLAB, walking: m.walking, flip: m.flip, phase: m.phase });
     } else roof.push({ tn, look, seed });
   }
@@ -364,13 +376,13 @@ export function defaultActors(state, t) {
   // stands on the scaffold plank one floor up
   const deck = topY(state) + SLAB;
   if (roof.length <= 4) for (const { tn, look, seed } of roof) {
-    const m = wander(t + seed % 5, seed, IX + 30, IX + IW - 16);
+    const m = wander(t + seed % 5, seed, IX + 30, IX + IW - 26);
     list.push({ id: tn.id, look, x: m.x, y: deck, walking: m.walking, flip: m.flip, phase: m.phase });
   } else {
     const onDeck = Math.min(roof.length, 12), L = TX - TW / 2;
     roof.forEach(({ tn, look, seed }, i) => {
       const row = i < onDeck ? 0 : 1, k = row ? i - onDeck : i, n = row ? roof.length - onDeck : onDeck;
-      const x0 = row ? L - 4 : IX + 2, x1 = row ? L + TW - 6 : IX + IW - 14;
+      const x0 = row ? L + 8 : IX + 10, x1 = row ? L + TW - 18 : IX + IW - 24; // nobody at the very edge
       const home = x0 + (n > 1 ? (k * (x1 - x0)) / (n - 1) : (x1 - x0) / 2);
       const m = wander(t + seed % 9, seed, home - 3, home + 3, { period: 7 + (seed % 5), speed: 6 });
       list.push({ id: tn.id, look, x: m.x, y: row ? topY(state) + FH + 1 : deck, walking: m.walking, flip: m.flip, phase: m.phase });

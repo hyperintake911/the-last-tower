@@ -100,12 +100,19 @@ table.pts { width: 100%; border-collapse: collapse; } table.pts td { padding: 5p
 .modal .card { width: min(460px, 92vw); max-height: 86vh; overflow: auto; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--gold); color: var(--ink); padding: 8px 14px; font-weight: 700; z-index: 40; display: none; }
 
-/* ---- phones: the sheet becomes a bottom drawer ---- */
+/* ---- phones: the sheet becomes a bottom drawer, folded to its tabs by default ---- */
 @media (max-width: 760px) {
-  .sheet { left: 6px; right: 6px; top: auto; bottom: 6px; width: auto; height: 52vh; transition: height 0.2s; }
-  .sheet.min { height: 112px; }
-  .sheet .grab { display: block; background: none; border: 0; color: var(--muted); padding: 4px; }
-  .fabs { bottom: calc(52vh + 16px); } .sheet.min ~ .fabs { bottom: 128px; }
-  .timebar { bottom: calc(52vh + 16px); }
-  .chip { min-width: 64px; } .tabs button { font-size: 10px; }
+  .sheet { left: 6px; right: 6px; top: auto; bottom: max(6px, env(safe-area-inset-bottom)); width: auto; height: 55dvh; transition: height 0.22s ease; }
+  .sheet.min { height: 76px; }
+  .sheet.min .panel { display: none; }
+  .sheet .grab { display: block; background: none; border: 0; color: var(--muted); padding: 2px; font-size: 12px; }
+  .tabs { padding: 4px 6px 6px; }
+  .tabs button { font-size: 10px; letter-spacing: 0.5px; padding: 7px 0; }
+  .fabs { left: 8px; bottom: calc(55dvh + 14px); transition: bottom 0.22s ease; } .sheet.min ~ .fabs { bottom: 94px; }
+  .fab { width: 38px; height: 38px; }
+  .timebar { left: 56px; bottom: calc(55dvh + 14px); } .sheet.min ~ .timebar { bottom: 94px; }
+  .top { top: max(6px, env(safe-area-inset-top)); gap: 4px; }
+  .brand { padding: 3px 10px; } .brand b { font-size: 13px; }
+  .chip { min-width: 56px; padding: 2px 8px; } .chip b { font-size: 13px; } .chip span { font-size: 9px; }
+  .ticker { display: none; }
 }
