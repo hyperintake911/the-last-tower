@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "tower", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve.mjs", "4180"], "port": 4180 },
+    { "name": "control", "runtimeExecutable": "node", "runtimeArgs": ["scripts/control.mjs", "4190"], "port": 4190 }
+  ]
+}

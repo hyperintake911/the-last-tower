@@ -11,31 +11,13 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT } from './serve.mjs';
 
-const POST_HOUR_UTC = 23; // fallback: 6 PM US east
+import { bestTime as pick } from './best-time.mjs';
 
-// Picks the time from your own audience: the hour (UTC) your comments peak,
-// across recent posts, then posts an hour before it so the Reel is fresh
-// when they show up. Needs ~15 comments to trust; otherwise POST_HOUR_UTC.
 async function bestTime() {
-  let hour = POST_HOUR_UTC, why = 'default';
-  try {
-    process.loadEnvFile(join(ROOT, '.env'));
-    const T = process.env.IG_ACCESS_TOKEN, U = process.env.IG_USER_ID;
-    const host = /^EAA/.test(T) ? 'facebook' : 'instagram';
-    const r = await (await fetch(`https://graph.${host}.com/v23.0/${U}/media?fields=timestamp,comments.limit(200){timestamp}&limit=7&access_token=${T}`)).json();
-    const hist = Array(24).fill(0); let n = 0;
-    for (const m of r.data || []) for (const c of m.comments?.data || []) { hist[new Date(c.timestamp).getUTCHours()]++; n++; }
-    if (n >= 15) {
-      // smooth over neighbouring hours so one burst doesn't decide it
-      const sm = hist.map((_, h) => hist[(h + 23) % 24] + 2 * hist[h] + hist[(h + 1) % 24]);
-      const peak = sm.indexOf(Math.max(...sm));
-      hour = (peak + 23) % 24; why = `comments peak ${peak}:00 UTC (${n} comments)`;
-    }
-  } catch { /* offline or no token: use the default */ }
-  const d = new Date(); d.setUTCHours(hour, 0, 0, 0);
-  if (d <= Date.now() + 30 * 60e3) d.setUTCDate(d.getUTCDate() + 1);
-  console.log(`Best time: ${hour}:00 UTC · ${why}`);
-  return d;
+  try { process.loadEnvFile(join(ROOT, '.env')); } catch {}
+  const b = await pick({ token: process.env.IG_ACCESS_TOKEN, user: process.env.IG_USER_ID });
+  console.log(`Best time: ${b.hour}:00 UTC · ${b.why}`);
+  return b.at;
 }
 const [id, when] = process.argv.slice(2);
 if (id === '--when') { console.log((await bestTime()).toString()); process.exit(0); } // just show the pick
@@ -71,6 +53,34 @@ if (when === '--cancel') {
 }
 await writeFile(file, JSON.stringify(sched, null, 2) + '\n');
 git('add', 'world/schedule.json', 'covers', `episodes/${id}.caption.txt`);
+if (when !== '--cancel') { // the day's world goes to the site with it
+  const n = id.replace('day-', '');
+  for (const f of [`world/state/day-${n}.json`, 'world/state/latest.json', `episodes/${id}.js`, `episodes/${id}.vo.json`]) try { git('add', f); } catch {}
+}
 try { git('commit', '-q', '-m', when === '--cancel' ? `Unqueue ${id}` : `Queue ${id}`); } catch { /* nothing new */ }
-asTower(() => { git('pull', '-q', '--rebase'); git('push', '-q'); });
+asTower(() => { git('pull', '-q', '--rebase', '--autostash'); git('push', '-q'); });
+
+// Backup: if this Mac happens to be on 5 minutes after post time, it pokes GitHub
+// to run now (GitHub's own timer can lag). Off? GitHub's timer still posts it.
+// It can't double-post: runs queue one at a time and each checks the schedule.
+{
+  const { homedir } = await import('node:os');
+  const label = `com.thelasttower.nudge-${id}`, plist = join(homedir(), 'Library/LaunchAgents', `${label}.plist`), uid = process.getuid();
+  try { execFileSync('launchctl', ['bootout', `gui/${uid}/${label}`], { stdio: 'ignore' }); } catch {}
+  const { rm } = await import('node:fs/promises'); await rm(plist, { force: true });
+  const entry = sched.posts.find(p => p.id === id && !p.posted);
+  if (entry) {
+    const t = new Date(new Date(entry.at).getTime() + 5 * 60e3);
+    const cmd = `GH_TOKEN=$(gh auth token -u hyperintake911) gh workflow run post.yml -R hyperintake911/the-last-tower; launchctl bootout gui/${uid}/${label}; rm -f '${plist}'`;
+    await writeFile(plist, `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>${label}</string>
+  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>-lc</string><string>${cmd.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</string></array>
+  <key>StartCalendarInterval</key><dict><key>Month</key><integer>${t.getMonth() + 1}</integer><key>Day</key><integer>${t.getDate()}</integer><key>Hour</key><integer>${t.getHours()}</integer><key>Minute</key><integer>${t.getMinutes()}</integer></dict>
+</dict></plist>
+`);
+    execFileSync('launchctl', ['bootstrap', `gui/${uid}`, plist]);
+  }
+}
 console.log(when === '--cancel' ? `Cancelled ${id}.` : 'Queued on GitHub. Nothing needs to be on at home now.');

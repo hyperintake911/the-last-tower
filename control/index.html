@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Room · The Last Tower</title>
+<link rel="stylesheet" href="/control/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><b>THE LAST TOWER</b><span>CONTROL ROOM</span></div>
+  <nav id="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="episode">Next episode</button>
+    <button data-tab="inbox">Comments <i id="inboxCount"></i></button>
+    <button data-tab="residents">Residents</button>
+    <button data-tab="schedule">Schedule</button>
+  </nav>
+  <div class="health" id="health"></div>
+  <button class="ghost" id="refresh" title="Fetch fresh numbers">↻</button>
+</header>
+<main id="main"><p class="muted pad">Loading…</p></main>
+<aside id="jobs"></aside>
+<div id="modal" hidden></div>
+<div id="toast"></div>
+<script type="module" src="/control/app.js"></script>
+</body>
+</html>

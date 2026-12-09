@@ -8,3 +8,4 @@ node_modules/
 PLAN-season-1.md
 world/input/
 audio/vo-cache/
+.claude/settings.local.json

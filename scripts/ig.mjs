@@ -99,6 +99,13 @@ async function comments() {
   const input = { day, followers: me.followers_count, shares: null, storm: false, comments: list, note: 'Draft from Instagram. Fill in shares (from the post insights), fix any job marked null, remove anything you would not air.' };
   await mkdir(join(ROOT, 'world/input'), { recursive: true });
   const file = join(ROOT, `world/input/day-${String(day).padStart(2, '0')}.json`);
+  // keep anything already reviewed by hand (control room edits): job, fact, skip
+  const old = JSON.parse(await readFile(file, 'utf8').catch(() => '{"comments":[]}'));
+  for (const o of old.comments || []) {
+    const c = input.comments.find(x => x.handle === o.handle);
+    if (c && o.edited) Object.assign(c, { job: o.job, fact: o.fact, skip: o.skip, edited: true });
+  }
+  if (old.shares != null && input.shares == null) input.shares = old.shares;
   await writeFile(file, JSON.stringify(input, null, 2) + '\n');
   console.log(`${all.length} comments from ${list.length} people · ${me.followers_count} followers`);
   for (const c of list.sort((a, b) => b.likes - a.likes)) console.log(`  ${c.job ? '✓' : '?'} ${c.handle.padEnd(22)} ♥${String(c.likes).padEnd(3)} ${c.job || '(no job found)'}${c.fact ? ' · ' + c.fact : ''}`);
