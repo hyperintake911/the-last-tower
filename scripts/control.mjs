@@ -7,7 +7,7 @@ import { readFile, writeFile, stat, readdir } from 'node:fs/promises';
 import { spawn, execFile } from 'node:child_process';
 import { extname, join, normalize } from 'node:path';
 import { ROOT } from './serve.mjs';
-import { bestTime } from './best-time.mjs';
+import { bestTime, lastPost } from './best-time.mjs';
 
 try { process.loadEnvFile(join(ROOT, '.env')); } catch {}
 const PORT = Number(process.env.PORT || process.argv[2] || 4190);
@@ -83,7 +83,7 @@ async function overview() {
     try { const r = await fetch(new URL('world/state/latest.json', config.siteUrl) + '?' + Date.now()); return { ok: r.ok, day: r.ok ? (await r.json()).day : null }; }
     catch { return { ok: false }; }
   });
-  const best = await cached('best', 600e3, () => bestTime({ token: TOKEN, user: USER }));
+  const best = await cached('best', 600e3, () => bestTime({ token: TOKEN, user: USER, after: lastPost(schedule) }));
   return { latest, state, prev: prev && { stats: prev.stats, tenants: prev.tenants.length }, config, schedule, rules, account, actions, site, best, jobs: jobs.slice(-8).map(({ log, ...j }) => ({ ...j, tail: log.split('\n').filter(Boolean).slice(-2).join(' · ') })) };
 }
 

@@ -91,7 +91,10 @@ function todos() {
     if (d.queued) { out.push({ kind: 'info', t: `${N} posts automatically in ${fmtIn(d.queued)}`, s: local(d.queued) + ' · GitHub posts it, your Mac can be off', btn: ['Cancel', () => cancel(d)] }); continue; }
     if (!d.input && !d.state) {
       if (!prevPosted) continue;
-      out.push({ t: `Pull the comments for ${N}`, s: `Reads the latest Reel's comments into a draft. Nothing changes yet.`, btn: ['Pull comments', () => runTask('comments', null, null, 'Pull comments')] });
+      // comments keep coming all day: pull them about an hour before the video is due
+      const pullAt = new Date(+new Date(O.best.cutoff) - 3600e3);
+      if (Date.now() < pullAt) out.push({ kind: 'info', t: `${N}: comments are still coming in`, s: `Pull them around ${local(pullAt)}, video by ${local(O.best.cutoff)}, posts ${local(O.best.at)}`, btn: ['Pull now anyway', () => runTask('comments', null, null, 'Pull comments')] });
+      else out.push({ t: `Pull the comments for ${N}`, s: `Video due ${local(O.best.cutoff)} (in ${fmtIn(O.best.cutoff)}), posts ${local(O.best.at)}`, btn: ['Pull comments', () => runTask('comments', null, null, 'Pull comments')] });
       continue;
     }
     if (d.input && !d.state) {
@@ -104,7 +107,7 @@ function todos() {
     if (!d.video || d.video.stale) { out.push({ t: `${d.video ? 'Re-render' : 'Render'} ${N}`, s: d.video ? 'The episode changed since the last render' : 'About a minute', btn: ['Render', () => runTask('render', d.id, null, `Render ${d.id}`)] }); continue; }
     if (!d.cover) { out.push({ t: `Make the ${N} cover`, btn: ['Make cover', () => runTask('thumb', d.id, null, `Cover ${d.id}`)] }); continue; }
     if (!d.caption) { out.push({ t: `Write the ${N} caption`, btn: ['Write', () => go('episode')] }); continue; }
-    out.push({ t: `${N} is ready. Approve it to post`, s: `Best time: ${local(O.best.at)} (${O.best.why})`, btn: ['Watch & approve', () => go('episode')] });
+    out.push({ t: `${N} is ready. Approve it to post`, s: `Posts ${local(O.best.at)} (${O.best.why})`, btn: ['Watch & approve', () => go('episode')] });
   }
   for (const d of PL.drafts) out.push({ t: `${d.replies.filter(r => !r.sent).length} reply drafts for ${d.id} are waiting`, s: 'Read them, edit, then send (spaced out)', btn: ['Review', () => go('inbox')] });
   const open = INBOX?.comments.filter(c => !c.mine && !c.answered && !c.hidden).length;
@@ -132,7 +135,7 @@ function viewOverview() {
     h('div', { class: 'stat gold' }, h('span', {}, 'FOLLOWERS'), h('b', {}, fol), h('small', {}, dFol != null ? h('span', { class: dFol >= 0 ? 'up' : 'down' }, `${dFol >= 0 ? '+' : ''}${dFol}`) : '', ' since Day ' + (s.day - 1 || 1))),
     h('div', { class: 'stat' }, h('span', {}, 'DAY'), h('b', {}, s.day), h('small', {}, s.towerName || 'tower unnamed')),
     h('div', { class: 'stat' }, h('span', {}, 'RESIDENTS'), h('b', {}, s.tenants.length), h('small', {}, roof ? `${roof} sleeping on the roof` : 'everyone has a room')),
-    h('div', { class: 'stat' }, h('span', {}, `FLOOR ${s.floors.length + 1}`), h('b', {}, `${s.bricks}/${per}`), h('div', { class: 'meter' }, h('i', { style: `width:${Math.min(100, (s.bricks / per) * 100)}%` })), h('small', {}, `${per - s.bricks} follows to build`)),
+    h('div', { class: 'stat' }, h('span', {}, `FLOOR ${s.floors.length + 1}`), h('b', {}, `${s.bricks}/${per}`), h('div', { class: 'meter' }, h('i', { style: `width:${Math.min(100, (s.bricks / per) * 100)}%` })), h('small', {}, `${per - s.bricks} bricks to go (move-ins + follows)`)),
     h('div', { class: 'stat sea' + (flood && flood.days <= 3 ? ' alert' : '') }, h('span', {}, 'SEA'), h('b', {}, `+${s.water_m} m`), h('small', {}, flood ? `floor ${flood.floor} floods in ~${flood.days} days` : 'all floors under')),
     h('div', { class: 'stat' }, h('span', {}, 'NEXT POST'), h('b', {}, next ? fmtIn(next.at) : '—'), h('small', {}, next ? `${next.id} · ${local(next.at)}` : 'nothing scheduled')),
   );
@@ -203,7 +206,7 @@ function viewEpisode() {
       d.voice && B(d.video && !d.video.stale ? 'Redo' : 'Render', () => runTask('render', d.id, null, `Render ${d.id}`), d.video && !d.video.stale ? 'btn sec small' : 'btn small'), !d.voice),
     step(7, d.cover, 'Cover', '', d.episode && B(d.cover ? 'Redo' : 'Make', () => runTask('thumb', d.id, null, `Cover ${d.id}`), d.cover ? 'btn sec small' : 'btn small'), !d.episode),
     step(8, !!d.caption, 'Caption', d.caption ? d.caption.split('\n')[0] : 'Write it below', null, !d.episode),
-    step(9, d.queued || d.posted, 'Approve and schedule', d.posted ? `Posted ${fmtAgo(d.posted.at)}` : d.queued ? `Posts ${local(d.queued)} (in ${fmtIn(d.queued)})` : `Best time: ${local(O.best.at)} · ${O.best.why}`,
+    step(9, d.queued || d.posted, 'Approve and schedule', d.posted ? `Posted ${fmtAgo(d.posted.at)}` : d.queued ? `Posts ${local(d.queued)} (in ${fmtIn(d.queued)})` : `Posts ${local(O.best.at)} · ${O.best.why}`,
       d.queued ? h('button', { class: 'btn sec small', onclick: () => cancel(d) }, 'Cancel')
         : !d.posted && h('button', { class: 'btn', disabled: !(d.video && !d.video.stale && d.cover && d.caption), onclick: () => approve(d) }, 'Approve'), !(d.video && d.cover && d.caption)),
   );

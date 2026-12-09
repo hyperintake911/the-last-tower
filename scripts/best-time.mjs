@@ -1,10 +1,19 @@
-// When to post: the hour (UTC) your comments peak across recent posts, minus
-// one, so the Reel is fresh when people show up. Falls back to 23:00 UTC
-// (6 PM US east) until there are ~15 comments to go on.
-export const POST_HOUR_UTC = 23;
+// When to post: a fixed slot, 7 PM Pakistan time (14:00 UTC), a few hours
+// before the day turns over. Comments are pulled ~5 PM, so each episode gets
+// nearly a full day of comments. The comment-hour histogram is still measured
+// (the Control Room charts it), it just no longer moves the slot.
+export const POST_HOUR_UTC = 14;   // 7 PM PKT
+export const PREP_HOURS = 2;       // video ready by 5 PM PKT
 
-export async function bestTime({ token, user, version = 'v23.0' } = {}) {
-  let hour = POST_HOUR_UTC, why = 'default (not enough comments yet)', hist = Array(24).fill(0), n = 0;
+// `after`: the last post already queued or out. The next slot is at least
+// MIN_GAP hours after it, so two episodes never land the same day.
+export const MIN_GAP = 12;
+export function lastPost(schedule, except) {
+  return Math.max(0, ...(schedule?.posts || []).filter(p => p.id !== except).map(p => +new Date(p.posted || p.at)));
+}
+export async function bestTime({ token, user, version = 'v23.0', after = 0 } = {}) {
+  const hour = POST_HOUR_UTC, why = '7 PM daily slot, video by 5 PM';
+  let peak = null, hist = Array(24).fill(0), n = 0;
   try {
     const host = /^EAA/.test(token) ? 'facebook' : 'instagram';
     const r = await (await fetch(`https://graph.${host}.com/${version}/${user}/media?fields=timestamp,comments.limit(200){timestamp}&limit=7&access_token=${token}`)).json();
@@ -12,11 +21,12 @@ export async function bestTime({ token, user, version = 'v23.0' } = {}) {
     if (n >= 15) {
       // smooth over neighbouring hours so one burst doesn't decide it
       const sm = hist.map((_, h) => hist[(h + 23) % 24] + 2 * hist[h] + hist[(h + 1) % 24]);
-      const peak = sm.indexOf(Math.max(...sm));
-      hour = (peak + 23) % 24; why = `comments peak ${peak}:00 UTC (${n} comments)`;
+      peak = sm.indexOf(Math.max(...sm));
     }
   } catch { /* offline or no token: use the default */ }
   const at = new Date(); at.setUTCHours(hour, 0, 0, 0);
-  if (at <= Date.now() + 30 * 60e3) at.setUTCDate(at.getUTCDate() + 1);
-  return { at, hour, why, hist, comments: n };
+  const earliest = Math.max(Date.now() + 30 * 60e3, after + MIN_GAP * 3600e3);
+  while (at <= earliest) at.setUTCDate(at.getUTCDate() + 1);
+  const cutoff = new Date(at - PREP_HOURS * 3600e3);
+  return { at, cutoff, hour, peak, why, hist, comments: n };
 }

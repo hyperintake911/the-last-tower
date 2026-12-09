@@ -1,5 +1,5 @@
 // Queues a finished episode to post itself from GitHub (no computer needed then).
-//   node scripts/queue.mjs day-03                      → the best time, from when your comments peak
+//   node scripts/queue.mjs day-03                      → the daily slot, 7 PM PKT (best-time.mjs)
 //   node scripts/queue.mjs --when                      → just show that time
 //   node scripts/queue.mjs day-03 2026-12-10T23:00Z    → that exact time
 //   node scripts/queue.mjs day-03 --cancel
@@ -11,12 +11,13 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT } from './serve.mjs';
 
-import { bestTime as pick } from './best-time.mjs';
+import { bestTime as pick, lastPost } from './best-time.mjs';
 
-async function bestTime() {
+async function bestTime(except) {
   try { process.loadEnvFile(join(ROOT, '.env')); } catch {}
-  const b = await pick({ token: process.env.IG_ACCESS_TOKEN, user: process.env.IG_USER_ID });
-  console.log(`Best time: ${b.hour}:00 UTC · ${b.why}`);
+  const sched = JSON.parse(await readFile(join(ROOT, 'world/schedule.json'), 'utf8').catch(() => '{}'));
+  const b = await pick({ token: process.env.IG_ACCESS_TOKEN, user: process.env.IG_USER_ID, after: lastPost(sched, except) });
+  console.log(`Post time: ${b.at.toLocaleString()} · ${b.why}`);
   return b.at;
 }
 const [id, when] = process.argv.slice(2);
@@ -37,7 +38,7 @@ function asTower(fn) {
 if (when === '--cancel') {
   sched.posts = sched.posts.filter(p => p.id !== id || p.posted);
 } else {
-  const at = when ? new Date(when) : await bestTime();
+  const at = when ? new Date(when) : await bestTime(id);
   if (isNaN(at) || at <= new Date()) throw new Error(`${when} is not a time in the future`);
   if (sched.posts.some(p => p.id === id && p.posted)) throw new Error(`${id} was already posted.`);
   for (const f of [`out/${id}.mp4`, `episodes/${id}.caption.txt`, `out/thumbs/${id}.png`])
