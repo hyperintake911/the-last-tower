@@ -30,7 +30,11 @@ export function applyDay(prev, input, rules) {
   s.day += 1;
   const newFollows = Math.max(0, input.followers - prev.stats.followers);
   s.stats = { followers: input.followers, comments: input.comments.length, shares: input.shares };
-  s.bricks += newFollows * rules.bricks_per_follow;
+  // every newcomer brings a brick (counted before building, so they help raise their own floor)
+  const seenHandles = new Set(prev.tenants.map(t => t.handle.toLowerCase()));
+  const newcomers = new Set(input.comments.map(c => c.handle.toLowerCase()).filter(h => !seenHandles.has(h))).size;
+  const residentBricks = newcomers * (rules.bricks_per_resident || 0);
+  s.bricks += newFollows * rules.bricks_per_follow + residentBricks;
   const built = [];
   while (s.bricks >= rules.bricks_per_floor) {
     s.bricks -= rules.bricks_per_floor;
@@ -100,7 +104,7 @@ export function applyDay(prev, input, rules) {
     if (th.themed) { f.type = th.key; f.name = KITS[th.key].name; s.became.push({ floor: f.n, name: f.name }); }
   }
   s.history = [...(prev.history || []), { day: s.day, followers: input.followers, residents: s.tenants.length, floors: s.floors.length, sea: s.water_m, top: +(s.floors.length * 3 + 2.5).toFixed(1) }];
-  s.today = { newFollows, built, newBags, used, rise, movedIn: movedIn.map(t => t.id), became: s.became };
+  s.today = { newFollows, residentBricks, built, newBags, used, rise, movedIn: movedIn.map(t => t.id), became: s.became };
   delete s.became;
   return s;
 }

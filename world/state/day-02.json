@@ -7,7 +7,7 @@
     "comments": 24,
     "shares": 0
   },
-  "bricks": 19,
+  "bricks": 3,
   "water_m": 1,
   "sandbags": 0,
   "floors": [
@@ -17,8 +17,28 @@
       "name": "FOUNDER'S ROOM",
       "tenants": [
         "founder",
+        "@notsozamari",
+        "@fariseinstein69"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "radio",
+      "name": "RADIO ROOM",
+      "tenants": [
+        "@carter_j_loftus",
+        "@arthur.peuze2026",
+        "@littlegoofy2.0"
+      ]
+    },
+    {
+      "n": 3,
+      "type": "bakery",
+      "name": "BAKERY",
+      "tenants": [
         "@emil.zehet",
-        "@whati.freels"
+        "@whati.freels",
+        "@alden_z542"
       ]
     }
   ],
@@ -37,7 +57,7 @@
       "handle": "@emil.zehet",
       "job": "BLACK SMITH",
       "fact": "",
-      "floor": 1,
+      "floor": 3,
       "day": 2,
       "shop": null,
       "points": {
@@ -55,7 +75,7 @@
       "handle": "@whati.freels",
       "job": "DJ",
       "fact": "",
-      "floor": 1,
+      "floor": 3,
       "day": 2,
       "shop": null,
       "points": {
@@ -73,7 +93,7 @@
       "handle": "@alden_z542",
       "job": "FISHERMAN",
       "fact": "",
-      "floor": null,
+      "floor": 3,
       "day": 2,
       "shop": null,
       "points": {
@@ -90,7 +110,7 @@
       "handle": "@carter_j_loftus",
       "job": "BOAT BUILDER",
       "fact": "",
-      "floor": null,
+      "floor": 2,
       "day": 2,
       "shop": null,
       "points": {
@@ -108,7 +128,7 @@
       "handle": "@arthur.peuze2026",
       "job": "ARMED SECURITY",
       "fact": "",
-      "floor": null,
+      "floor": 2,
       "day": 2,
       "shop": null,
       "points": {
@@ -126,7 +146,7 @@
       "handle": "@littlegoofy2.0",
       "job": "ARMORY",
       "fact": "",
-      "floor": null,
+      "floor": 2,
       "day": 2,
       "shop": null,
       "points": {
@@ -143,7 +163,7 @@
       "handle": "@notsozamari",
       "job": "CHEF",
       "fact": "",
-      "floor": null,
+      "floor": 1,
       "day": 2,
       "shop": null,
       "points": {
@@ -161,7 +181,7 @@
       "handle": "@fariseinstein69",
       "job": "THERAPIST",
       "fact": "",
-      "floor": null,
+      "floor": 1,
       "day": 2,
       "shop": null,
       "points": {
@@ -487,7 +507,7 @@
   },
   "log": [
     "Day 1. One floor. One resident. The sea is rising.",
-    "Day 2. 24 moved in. 19/20 bricks. The sea rose 1 m."
+    "Day 2. 24 moved in. Built floor 2, 3. The sea rose 1 m."
   ],
   "history": [
     {
@@ -502,14 +522,18 @@
       "day": 2,
       "followers": 20,
       "residents": 25,
-      "floors": 1,
+      "floors": 3,
       "sea": 1,
-      "top": 5.5
+      "top": 11.5
     }
   ],
   "today": {
     "newFollows": 19,
-    "built": [],
+    "residentBricks": 24,
+    "built": [
+      2,
+      3
+    ],
     "newBags": 0,
     "used": 0,
     "rise": 1,

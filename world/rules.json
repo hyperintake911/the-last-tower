@@ -1,5 +1,6 @@
 {
   "bricks_per_follow": 1,
+  "bricks_per_resident": 1,
   "bricks_per_floor": 20,
   "water_rise_per_day_m": 1,
   "storm_multiplier": 3,
