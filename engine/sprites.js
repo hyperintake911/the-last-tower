@@ -111,13 +111,13 @@ export const WISH_LOOK = {
 };
 export const WISH_PROP = {        // prop, x offset from the person, lift for the person
   heater: { prop: 'heater', dx: 7 },
-  cat: { prop: 'cat', dx: -11 },
+  cat: { prop: 'cat', dx: -11, pet: true },
   shield: { prop: 'shield', dx: 4, hand: true },
   filter: { prop: 'filter', dx: 7 },
   crate: { prop: 'crate', dx: -4, lift: 7, under: true },
-  catboy: { prop: 'cats2', dx: -24 },
-  glorbus: { prop: 'glorbus', dx: -11 },
-  alienbaby: { prop: 'alienbaby', dx: 7 },
+  catboy: { prop: 'cats2', dx: -24, pet: true },
+  glorbus: { prop: 'glorbus', dx: -11, pet: true },
+  alienbaby: { prop: 'alienbaby', dx: 7, pet: true },
   bricks: { prop: 'bricks', dx: 7 },
   reactor: { prop: 'reactor', dx: 7, glow: '#7dff6a' },
   cooler: { prop: 'cooler', dx: 7 },

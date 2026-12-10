@@ -280,7 +280,12 @@ export function createRenderer() {
       }
       if (wp?.glow) { w.save(); w.globalCompositeOperation = 'lighter'; for (const [r, al] of [[16, 0.06], [9, 0.1]]) { w.globalAlpha = al * (0.8 + 0.2 * Math.sin(t * 6)); disc(w, a.x + wp.dx + 3, cy(a.y) - 4, r, wp.glow); } w.restore(); }
       const lift = (a.lift || 0) + (wp?.lift || 0), alpha = a.alpha ?? 1;
-      if (wp?.under || (wp && !wp.hand)) { const ps = prop(wp.prop); draw(w, ps, a.x + wp.dx, cy(a.y) - ps.height + 1 - (a.lift || 0), { alpha }); }
+      if (wp?.pet && a.pet && Math.abs(a.pet.x - a.x) < 24) { // (a person a script moved elsewhere keeps the pet at heel) // a pet walks on its own, along its owner's path a moment later
+        const ps = prop(wp.prop), left = a.pet.flip; // flip = heading left
+        const hop = a.pet.walking && Math.floor(t / 0.12) % 2 ? 1 : 0;
+        const px = left ? a.pet.x + 10 : a.pet.x - ps.width - 1; // just behind where the owner was
+        draw(w, ps, Math.round(px), cy(a.y) - ps.height + 1 - hop, { alpha, flip: !left }); // pet sprites face left
+      } else if (wp?.under || (wp && !wp.hand)) { const ps = prop(wp.prop); draw(w, ps, a.x + wp.dx, cy(a.y) - ps.height + 1 - (a.lift || 0), { alpha }); }
       draw(w, spr, a.x - 4, cy(a.y) - 16 + 1 - lift, { flip: a.flip, alpha });
       if (wp?.hand) { const ps = prop(wp.prop); draw(w, ps, a.x + (a.flip ? -8 : wp.dx), cy(a.y) - 10 - lift - (wp.up || 0), { alpha, flip: a.flip }); }
     }
@@ -395,6 +400,14 @@ export function createRenderer() {
   return { render };
 }
 
+// a pet walks the owner's path a moment later, so it trails instead of sticking to them
+const PETS = new Set(['cat', 'catboy', 'glorbus', 'alienbaby']);
+function petOf(tn, go, t, m) {
+  if (!PETS.has(tn.wish?.item)) return null;
+  const p = go(t - 0.7), dx = m.x - p.x;
+  // standing still: sit on the side they last came from
+  return { x: p.x, walking: p.walking, flip: Math.abs(dx) > 0.5 ? dx < 0 : p.flip };
+}
 // residents who live in the sea (the shark), at time t: a slow lap around the tower
 export function sharksAt(state, t) {
   return (state.tenants || []).filter(x => x.sea).map(x => {
@@ -410,25 +423,26 @@ export function defaultActors(state, t) {
     const seed = seedOf(tn.id);
     if (tn.sea) continue; // drawn as a fin, see sharksAt
     if (tn.floor && !isFlooded(state, tn.floor)) {
-      const m = wander(t + seed % 7, seed, IX + 14, IX + IW - 26); // keep clear of the walls and the ladder
+      const go = tt => wander(tt + seed % 7, seed, IX + 14, IX + IW - 26); // keep clear of the walls and the ladder
+      const m = go(t);
       if (tn.wish?.item === 'bed') { m.x = IX + IW - 32; m.walking = false; m.flip = false; }
-      list.push({ id: tn.id, look, wish: tn.wish?.item, x: m.x, y: floorBottom(tn.floor) + SLAB, walking: m.walking, flip: m.flip, phase: m.phase });
+      list.push({ id: tn.id, look, wish: tn.wish?.item, x: m.x, y: floorBottom(tn.floor) + SLAB, walking: m.walking, flip: m.flip, phase: m.phase, pet: petOf(tn, go, t, m) });
     } else roof.push({ tn, look, seed });
   }
   // the roof: a few people wander; a crowd gets a spot each, and the overflow
   // stands on the scaffold plank one floor up
   const deck = topY(state) + SLAB;
   if (roof.length <= 4) for (const { tn, look, seed } of roof) {
-    const m = wander(t + seed % 5, seed, IX + 30, IX + IW - 26);
-    list.push({ id: tn.id, look, wish: tn.wish?.item, x: m.x, y: deck, walking: m.walking, flip: m.flip, phase: m.phase });
+    const go = tt => wander(tt + seed % 5, seed, IX + 30, IX + IW - 26), m = go(t);
+    list.push({ id: tn.id, look, wish: tn.wish?.item, x: m.x, y: deck, walking: m.walking, flip: m.flip, phase: m.phase, pet: petOf(tn, go, t, m) });
   } else {
     const onDeck = Math.min(roof.length, 12), L = TX - TW / 2;
     roof.forEach(({ tn, look, seed }, i) => {
       const row = i < onDeck ? 0 : 1, k = row ? i - onDeck : i, n = row ? roof.length - onDeck : onDeck;
       const x0 = row ? L + 8 : IX + 10, x1 = row ? L + TW - 18 : IX + IW - 24; // nobody at the very edge
       const home = x0 + (n > 1 ? (k * (x1 - x0)) / (n - 1) : (x1 - x0) / 2);
-      const m = wander(t + seed % 9, seed, home - 3, home + 3, { period: 7 + (seed % 5), speed: 6 });
-      list.push({ id: tn.id, look, wish: tn.wish?.item, x: m.x, y: row ? topY(state) + FH + 1 : deck, walking: m.walking, flip: m.flip, phase: m.phase });
+      const go = tt => wander(tt + seed % 9, seed, home - 3, home + 3, { period: 7 + (seed % 5), speed: 6 }), m = go(t);
+      list.push({ id: tn.id, look, wish: tn.wish?.item, x: m.x, y: row ? topY(state) + FH + 1 : deck, walking: m.walking, flip: m.flip, phase: m.phase, pet: petOf(tn, go, t, m) });
     });
   }
   return list;
