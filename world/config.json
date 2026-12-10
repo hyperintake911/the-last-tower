@@ -12,6 +12,6 @@
     },
     "note": "engine: 'elevenlabs' (key in .env), 'say' (free macOS voice), or 'files' (your own out/<episode>-vo/line-NN.wav). Changing voiceId/model/text regenerates only the affected lines; the rest come from audio/vo-cache."
   },
-  "latestPostUrl": "",
+  "latestPostUrl": "https://www.instagram.com/reel/Dgu5NxbxnVS/",
   "siteUrl": "https://hyperintake911.github.io/the-last-tower/"
 }
