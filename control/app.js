@@ -109,6 +109,8 @@ function todos() {
     if (!d.caption) { out.push({ t: `Write the ${N} caption`, btn: ['Write', () => go('episode')] }); continue; }
     out.push({ t: `${N} is ready. Approve it to post`, s: `Posts ${local(O.best.at)} (${O.best.why})`, btn: ['Watch & approve', () => go('episode')] });
   }
+  const wd = WISHES?.at(-1), wopen = wd?.items.filter(i => !i.decision).length;
+  if (wopen) out.unshift({ t: `${wopen} wish proposals for ${wd.title?.replace(' wishes', '') || wd.id} need your OK`, s: 'Approve or reject each one', btn: ['Review wishes', () => go('wishes')] });
   for (const d of PL.drafts) out.push({ t: `${d.replies.filter(r => !r.sent).length} reply drafts for ${d.id} are waiting`, s: 'Read them, edit, then send (spaced out)', btn: ['Review', () => go('inbox')] });
   const open = INBOX?.comments.filter(c => !c.mine && !c.answered && !c.hidden).length;
   if (open) out.push({ kind: 'info', t: `${open} comments without a reply`, s: 'Replying early helps the Reel spread', btn: ['Open', () => go('inbox')] });
@@ -259,6 +261,40 @@ function reviewPanel(d) {
   return box;
 }
 
+// ---------- wishes: approve or reject each proposal ----------
+let WISHES = null;
+function viewWishes() {
+  if (!WISHES) return h('div', { class: 'panel' }, 'Loading…');
+  if (!WISHES.length) return h('div', { class: 'panel empty' }, 'No wish proposals yet. Ask Claude to read the comments and propose wishes.');
+  const doc = WISHES.at(-1);                         // the newest day
+  const set = async (it, change) => {
+    Object.assign(it, change); render();
+    try { Object.assign(it, await api(`wishes/${doc.id}`, { id: it.id, ...change })); } catch (e) { toast(e.message, true); }
+    render();
+  };
+  const n = { yes: 0, no: 0, open: 0 };
+  for (const it of doc.items) n[it.decision || 'open']++;
+  const card = it => h('div', { class: 'wish ' + (it.decision || '') },
+    h('div', { class: 'wtop' }, h('b', {}, it.who), it.flag ? h('span', { class: 'pill red' }, '⚠ ' + it.flag) : ''),
+    h('div', { class: 'asked' }, '“' + it.asked + '”'),
+    h('div', { class: 'grant' }, h('span', { class: 'muted' }, 'Plan: '), it.grant),
+    it.options ? h('div', { class: 'opts' }, it.options.map((o, i) => h('button', { class: 'opt' + (it.choice === i ? ' on' : ''), onclick: () => set(it, { choice: i }) },
+      h('span', { class: 'dot' }, it.choice === i ? '●' : '○'), o))) : '',
+    h('div', { class: 'wact' },
+      h('button', { class: 'btn small ' + (it.decision === 'yes' ? 'yes' : 'sec'), onclick: () => set(it, { decision: it.decision === 'yes' ? null : 'yes' }) }, it.decision === 'yes' ? '✓ Approved' : 'Approve'),
+      h('button', { class: 'btn small ' + (it.decision === 'no' ? 'red' : 'sec'), onclick: () => set(it, { decision: it.decision === 'no' ? null : 'no' }) }, it.decision === 'no' ? '✕ Rejected' : 'Reject'),
+      h('input', { class: 'wnote', placeholder: 'Note for Claude (optional)', value: it.note || '', onchange: e => set(it, { note: e.target.value }) })));
+  const groups = [...new Set(doc.items.map(i => i.group))];
+  return h('div', {},
+    h('div', { class: 'panel wsum' },
+      h('h2', {}, doc.title || doc.id),
+      h('p', { class: 'muted' }, 'Tick what you approve. It saves as you click. When you are done, tell Claude: "wishes are done".'),
+      h('div', { class: 'row' },
+        h('span', { class: 'pill green' }, `${n.yes} approved`), h('span', { class: 'pill red' }, `${n.no} rejected`), h('span', { class: 'pill gold' }, `${n.open} to decide`),
+        n.open ? h('button', { class: 'btn small sec', onclick: async () => { for (const it of doc.items.filter(i => !i.decision)) await set(it, { decision: 'yes' }); toast('All the rest approved'); } }, 'Approve all the rest') : '')),
+    groups.map(g => h('div', { class: 'panel' }, h('h2', {}, g.toUpperCase()), h('div', { class: 'wishes' }, doc.items.filter(i => i.group === g).map(card)))));
+}
+
 function viewInbox() {
   const panel = h('div', { class: 'panel' });
   const wrap = h('div', { class: 'grid' }, h('div', {}, panel), h('div', {}, draftsPanel(), newCommentPanel()));
@@ -368,12 +404,15 @@ function health() {
   $('#health').replaceChildren(...items.map(([c, t]) => h('span', { class: c }, t)));
   const open = INBOX?.comments.filter(c => !c.mine && !c.answered && !c.hidden).length;
   $('#inboxCount').textContent = open || '';
+  const undecided = WISHES?.at(-1)?.items.filter(i => !i.decision).length;
+  $('#wishCount').textContent = undecided || '';
 }
 function render() {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  if (tab === 'wishes' && (!O || !PL)) { $('#main').replaceChildren(viewWishes()); return; } // wishes don't wait for Instagram
   if (!O || !PL) return;
   health();
-  const v = { overview: viewOverview, episode: viewEpisode, inbox: viewInbox, residents: viewResidents, schedule: viewSchedule }[tab] || viewOverview;
+  const v = { overview: viewOverview, wishes: viewWishes, episode: viewEpisode, inbox: viewInbox, residents: viewResidents, schedule: viewSchedule }[tab] || viewOverview;
   const keepScroll = scrollY;
   $('#main').replaceChildren(v());
   scrollTo(0, keepScroll);
@@ -383,6 +422,7 @@ async function load() {
     [O, PL] = await Promise.all([api('overview'), api('pipeline')]);
     render();
     api('inbox').then(x => { INBOX = x; render(); }).catch(() => {});
+    api('wishes').then(x => { WISHES = x; render(); }).catch(() => { WISHES = []; render(); });
     for (const j of O.jobs) if (j.status === 'running') watch(j.id, `${j.task} ${j.ep || ''}`);
   } catch (e) { $('#main').replaceChildren(h('div', { class: 'panel' }, 'The Control Room server is not answering: ', e.message, h('p', { class: 'muted' }, 'Start it with: node scripts/control.mjs'))); }
 }
@@ -390,4 +430,5 @@ document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.da
 $('#refresh').onclick = async () => { await api('refresh', {}); INBOX = null; toast('Refreshing'); load(); };
 setInterval(() => { if (!document.hidden && $('#modal').hidden && !document.activeElement?.matches('input,textarea')) load(); }, 60000);
 render(); // highlight the tab from the URL before the data arrives
+api('wishes').then(x => { WISHES = x; render(); }).catch(() => {});
 load();

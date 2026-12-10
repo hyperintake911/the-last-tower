@@ -161,6 +161,25 @@ http.createServer(async (req, res) => {
         await writeFile(f, JSON.stringify(doc, null, 2) + '\n');
         return send(res, 200, { ok: true });
       }
+      // wish proposals for a day: you tick approve / reject (and pick an option), Claude builds from it
+      if (what === 'wishes') {
+        const dir = join(ROOT, 'world/input');
+        if (!arg) {
+          const days = (await readdir(dir).catch(() => [])).filter(f => /^day-\d\d\.wishes\.json$/.test(f)).sort();
+          return send(res, 200, await Promise.all(days.map(async f => ({ id: f.slice(0, 6), ...JSON.parse(await readFile(join(dir, f), 'utf8')) }))));
+        }
+        if (!/^day-\d\d$/.test(arg)) return send(res, 400, { error: 'bad day' });
+        const f = join(dir, `${arg}.wishes.json`), doc = JSON.parse(await readFile(f, 'utf8'));
+        if (req.method === 'GET') return send(res, 200, doc);
+        const b = await body(req), it = doc.items.find(x => x.id === b.id);
+        if (!it) return send(res, 404, { error: 'no such wish' });
+        if ('decision' in b) it.decision = b.decision === 'yes' || b.decision === 'no' ? b.decision : null;
+        if ('choice' in b && it.options) it.choice = Math.max(0, Math.min(it.options.length - 1, Number(b.choice) || 0));
+        if ('note' in b) it.note = String(b.note || '').slice(0, 300);
+        doc.updated = new Date().toISOString();
+        await writeFile(f, JSON.stringify(doc, null, 2) + '\n');
+        return send(res, 200, it);
+      }
       if (what === 'caption' && /^day-\d\d$/.test(arg) && req.method === 'POST') {
         const b = await body(req);
         await writeFile(join(ROOT, `episodes/${arg}.caption.txt`), String(b.text).trim().slice(0, 2200) + '\n');
