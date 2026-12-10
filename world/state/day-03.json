@@ -1,0 +1,955 @@
+{
+  "day": 3,
+  "date": "2026-12-10",
+  "towerName": null,
+  "stats": {
+    "followers": 43,
+    "comments": 19,
+    "shares": 0
+  },
+  "bricks": 0,
+  "water_m": 2,
+  "sandbags": 0,
+  "floors": [
+    {
+      "n": 1,
+      "type": "home",
+      "name": "FOUNDER'S ROOM",
+      "tenants": [
+        "founder",
+        "@notsozamari",
+        "@fariseinstein69"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "radio",
+      "name": "RADIO ROOM",
+      "tenants": [
+        "@carter_j_loftus",
+        "@arthur.peuze2026",
+        "@littlegoofy2.0",
+        "@j0nath4n.c4t"
+      ]
+    },
+    {
+      "n": 3,
+      "type": "bakery",
+      "name": "BAKERY",
+      "tenants": [
+        "@emil.zehet",
+        "@whati.freels",
+        "@alden_z542"
+      ]
+    },
+    {
+      "n": 4,
+      "type": "kitchen",
+      "name": "KITCHEN",
+      "tenants": [
+        "@inkmachinekidd",
+        "@mrslickbert",
+        "@whoss.cam_"
+      ]
+    },
+    {
+      "n": 5,
+      "type": "market",
+      "name": "SHOP",
+      "tenants": [
+        "@foidslayer2983",
+        "@loryjabled",
+        "@jamesmiddleton09"
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "id": "founder",
+      "handle": "@thelast.tower",
+      "job": "FOUNDER",
+      "floor": 1,
+      "day": 1,
+      "staff": true,
+      "points": {}
+    },
+    {
+      "id": "@emil.zehet",
+      "handle": "@emil.zehet",
+      "job": "BLACK SMITH",
+      "fact": "",
+      "floor": 3,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@whati.freels",
+      "handle": "@whati.freels",
+      "job": "DJ",
+      "fact": "",
+      "floor": 3,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@alden_z542",
+      "handle": "@alden_z542",
+      "job": "FISHERMAN",
+      "fact": "",
+      "floor": 3,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@carter_j_loftus",
+      "handle": "@carter_j_loftus",
+      "job": "BOAT BUILDER",
+      "fact": "",
+      "floor": 2,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@arthur.peuze2026",
+      "handle": "@arthur.peuze2026",
+      "job": "ARMED SECURITY",
+      "fact": "",
+      "floor": 2,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@littlegoofy2.0",
+      "handle": "@littlegoofy2.0",
+      "job": "ARMORY",
+      "fact": "",
+      "floor": 2,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10
+      },
+      "week": {
+        "n": 1,
+        "pts": 20
+      }
+    },
+    {
+      "id": "@notsozamari",
+      "handle": "@notsozamari",
+      "job": "CHEF",
+      "fact": "",
+      "floor": 1,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@fariseinstein69",
+      "handle": "@fariseinstein69",
+      "job": "THERAPIST",
+      "fact": "",
+      "floor": 1,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10
+      },
+      "week": {
+        "n": 1,
+        "pts": 20
+      }
+    },
+    {
+      "id": "@andrew_jordan07",
+      "handle": "@andrew_jordan07",
+      "job": "EXPLORER",
+      "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@jamesmiddleton09",
+      "handle": "@jamesmiddleton09",
+      "job": "NET RUNNER FROM CYBERPUNK",
+      "fact": "",
+      "floor": 5,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 12,
+        "top": 15
+      },
+      "week": {
+        "n": 1,
+        "pts": 47
+      }
+    },
+    {
+      "id": "@hassanistan_",
+      "handle": "@hassanistan_",
+      "job": "CRIMINAL",
+      "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10
+      },
+      "week": {
+        "n": 1,
+        "pts": 20
+      }
+    },
+    {
+      "id": "@marcyoungjr",
+      "handle": "@marcyoungjr",
+      "job": "BAKER/FARMER",
+      "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@whoss.cam_",
+      "handle": "@whoss.cam_",
+      "job": "SLEEPER",
+      "fact": "",
+      "floor": 4,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "likes": 6
+      },
+      "week": {
+        "n": 1,
+        "pts": 36
+      },
+      "wish": {
+        "item": "bed",
+        "label": "A BED. HE'S AT WORK",
+        "quote": "I REQUIRE A BED TO DO MY WORK",
+        "day": 3
+      }
+    },
+    {
+      "id": "@idontmisssax",
+      "handle": "@idontmisssax",
+      "job": "PRIEST",
+      "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10
+      },
+      "week": {
+        "n": 1,
+        "pts": 20
+      }
+    },
+    {
+      "id": "@slappinthruhighst",
+      "handle": "@slappinthruhighst",
+      "job": "MECHANIC",
+      "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 33
+      },
+      "wish": {
+        "item": "rat",
+        "label": "A PET RAT",
+        "quote": "A PET MOUSE OR RAT",
+        "day": 3
+      }
+    },
+    {
+      "id": "@loryjabled",
+      "handle": "@loryjabled",
+      "job": "WATER FILTRATION MANAGER",
+      "fact": "",
+      "floor": 5,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "extra": 15,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 48
+      },
+      "wish": {
+        "item": "filter",
+        "label": "WATER FILTER",
+        "quote": "WATERTIGHT FILTER ROOM",
+        "day": 2
+      }
+    },
+    {
+      "id": "@ayushrajbhar_1234",
+      "handle": "@ayushrajbhar_1234",
+      "job": "LEADER OF ARMY",
+      "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@vincentciatti112",
+      "handle": "@vincentciatti112",
+      "job": "PHILOSOPHER",
+      "fact": "I wanna think about stuff",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 33
+      },
+      "wish": {
+        "item": "book",
+        "label": "THE PHILOSOPHER'S BOOK",
+        "quote": "I WANTED TO BE A PHILOSOPHER :(",
+        "day": 3
+      }
+    },
+    {
+      "id": "@eric444444443",
+      "handle": "@eric444444443",
+      "job": "WALTERWHITE",
+      "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10
+      },
+      "week": {
+        "n": 1,
+        "pts": 20
+      }
+    },
+    {
+      "id": "@z._.f21",
+      "handle": "@z._.f21",
+      "job": "PIGEON MAN",
+      "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "likes": 6
+      },
+      "week": {
+        "n": 1,
+        "pts": 36
+      }
+    },
+    {
+      "id": "@triplardl",
+      "handle": "@triplardl",
+      "job": "ENTERTAINER",
+      "fact": "the monster costume im wearing on my pfp",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      },
+      "wish": {
+        "item": "monster",
+        "label": "MONSTER COSTUME",
+        "quote": "THE MONSTER COSTUME",
+        "day": 2
+      }
+    },
+    {
+      "id": "@inkmachinekidd",
+      "handle": "@inkmachinekidd",
+      "job": "COOK FOOD",
+      "fact": "",
+      "floor": 4,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      }
+    },
+    {
+      "id": "@iamhere462012",
+      "handle": "@iamhere462012",
+      "job": "NEIGHBOUR",
+      "fact": "",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      },
+      "wish": {
+        "item": "shield",
+        "label": "GUARDIAN'S SHIELD",
+        "quote": "GUARDIAN, 1000 YEARS OLD",
+        "day": 2
+      }
+    },
+    {
+      "id": "@mrslickbert",
+      "handle": "@mrslickbert",
+      "job": "STEVE",
+      "fact": "",
+      "floor": 4,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "extra": 5,
+        "likes": 9
+      },
+      "week": {
+        "n": 1,
+        "pts": 44
+      },
+      "wish": {
+        "item": "crate",
+        "label": "A CRATE. NOW ON TOP",
+        "quote": "I NEED TO BE ON TOP",
+        "day": 2
+      }
+    },
+    {
+      "id": "@foidslayer2983",
+      "handle": "@foidslayer2983",
+      "job": "CAT KEEPER",
+      "fact": "room: sith capri, with Mei Mei the cat",
+      "floor": 5,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "likes": 12,
+        "extra": 5,
+        "top": 15
+      },
+      "week": {
+        "n": 1,
+        "pts": 62
+      },
+      "wish": {
+        "item": "catboy",
+        "label": "MORE CATS + CAT EARS",
+        "quote": "MAKE ME A CATBOY",
+        "novoice": true,
+        "day": 3
+      }
+    },
+    {
+      "id": "@aiman.kun",
+      "handle": "@aiman.kun",
+      "job": "HEATER MANAGER",
+      "fact": "keeps the whole tower warm",
+      "floor": null,
+      "day": 2,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 20,
+        "likes": 6
+      },
+      "week": {
+        "n": 1,
+        "pts": 36
+      },
+      "wish": {
+        "item": "heater",
+        "label": "HEATER",
+        "quote": "HEATER FOR ALL",
+        "day": 2
+      }
+    },
+    {
+      "id": "@indio_jero0402",
+      "handle": "@indio_jero0402",
+      "job": "COOLER GUY",
+      "fact": "monsters",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10
+      },
+      "week": {
+        "n": 1,
+        "pts": 20
+      },
+      "wish": {
+        "item": "cooler",
+        "label": "A COOLER. WITH MONSTERS",
+        "quote": "A COOLER WITH MONSTERS",
+        "day": 3
+      }
+    },
+    {
+      "id": "@the_king_logesh_18",
+      "handle": "@the_king_logesh_18",
+      "job": "ELECTRICIAN",
+      "fact": "",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      },
+      "wish": {
+        "item": "wire",
+        "label": "LIGHTS ON EVERY FLOOR",
+        "quote": "ELECTRICIAN TO ALL FLOORS",
+        "day": 3
+      }
+    },
+    {
+      "id": "@worthless_bastards_daughter",
+      "handle": "@worthless_bastards_daughter",
+      "job": "ALIEN CAT OWNER",
+      "fact": "",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      },
+      "wish": {
+        "item": "glorbus",
+        "label": "GLORBUS THE ALIEN CAT",
+        "quote": "I NEED MY PET ALIEN CAT GLORBUS",
+        "anon": true,
+        "day": 3
+      }
+    },
+    {
+      "id": "@kelky_451",
+      "handle": "@kelky_451",
+      "job": "REACTOR GUY",
+      "fact": "",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10
+      },
+      "week": {
+        "n": 1,
+        "pts": 20
+      },
+      "wish": {
+        "item": "reactor",
+        "label": "A (SMALL) NUCLEAR REACTOR",
+        "quote": "A NUCLEAR REACTOR",
+        "day": 3
+      }
+    },
+    {
+      "id": "@tresejotos",
+      "handle": "@tresejotos",
+      "job": "ALIEN PARENT",
+      "fact": "",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10
+      },
+      "week": {
+        "n": 1,
+        "pts": 20
+      },
+      "wish": {
+        "item": "alienbaby",
+        "label": "AN ALIEN BABY + NAILS",
+        "quote": "A LITTLE ALIEN BABY THAT EATS NAILS",
+        "day": 3
+      }
+    },
+    {
+      "id": "@zeffer_lh",
+      "handle": "@zeffer_lh",
+      "job": "FISHER",
+      "fact": "",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10
+      },
+      "week": {
+        "n": 1,
+        "pts": 20
+      },
+      "wish": {
+        "item": "rod",
+        "label": "THE SECOND FISHER",
+        "quote": "FISHER",
+        "day": 3
+      }
+    },
+    {
+      "id": "@autisticguy2011",
+      "handle": "@autisticguy2011",
+      "job": "IT GUY",
+      "fact": "THE FRUIT ORANGE CAME BEFORE THE COLOUR",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 5,
+        "likes": 6
+      },
+      "week": {
+        "n": 1,
+        "pts": 31
+      }
+    },
+    {
+      "id": "@j0nath4n.c4t",
+      "handle": "@j0nath4n.c4t",
+      "job": "RADIO MECHANIC",
+      "fact": "",
+      "floor": 2,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      },
+      "wish": {
+        "item": "radio",
+        "label": "A ROOM IN THE RADIO ROOM",
+        "quote": "LET ME BE THE RADIO MECHANIC",
+        "day": 3
+      }
+    },
+    {
+      "id": "@themagicman400",
+      "handle": "@themagicman400",
+      "job": "SHARK",
+      "fact": "",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 23
+      },
+      "sea": true,
+      "wish": {
+        "item": "shark",
+        "label": "A SHARK. FOR REAL",
+        "quote": "I WANNA BE THE SHARK",
+        "day": 3
+      }
+    },
+    {
+      "id": "@pitha1879_santhat",
+      "handle": "@pitha1879_santhat",
+      "job": "ENGINEER",
+      "fact": "",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 5,
+        "likes": 6
+      },
+      "week": {
+        "n": 1,
+        "pts": 31
+      }
+    },
+    {
+      "id": "@froinky4zz",
+      "handle": "@froinky4zz",
+      "job": "MASON",
+      "fact": "",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10,
+        "extra": 5,
+        "likes": 3
+      },
+      "week": {
+        "n": 1,
+        "pts": 28
+      },
+      "wish": {
+        "item": "bricks",
+        "label": "A MASON'S BRICKS",
+        "quote": "I CAN BRING 100 BRICKS",
+        "day": 3
+      }
+    }
+  ],
+  "plots": [
+    {
+      "floor": 2,
+      "label": "RADIO ROOM?",
+      "type": "radio"
+    },
+    {
+      "floor": 3,
+      "label": "BAKERY?",
+      "type": "bakery"
+    },
+    {
+      "floor": 4,
+      "label": "KITCHEN?",
+      "type": "kitchen"
+    },
+    {
+      "floor": 5,
+      "label": "SHOP?",
+      "type": "market",
+      "market": true
+    },
+    {
+      "floor": 6,
+      "label": "LOOKOUT?",
+      "type": "lookout"
+    },
+    {
+      "floor": 7,
+      "label": "CLINIC?",
+      "type": "clinic"
+    }
+  ],
+  "story": {
+    "flags": []
+  },
+  "log": [
+    "Day 1. One floor. One resident. The sea is rising.",
+    "Day 2. 26 moved in. Built floor 2, 3. The sea rose 1 m.",
+    "Day 3. 11 moved in. Built floor 4, 5. The sea rose 1 m."
+  ],
+  "history": [
+    {
+      "day": 1,
+      "followers": 1,
+      "residents": 1,
+      "floors": 1,
+      "sea": 0,
+      "top": 3
+    },
+    {
+      "day": 2,
+      "followers": 22,
+      "residents": 27,
+      "floors": 3,
+      "sea": 1,
+      "top": 11.5
+    },
+    {
+      "day": 3,
+      "followers": 43,
+      "residents": 38,
+      "floors": 5,
+      "sea": 2,
+      "top": 17.5
+    }
+  ],
+  "today": {
+    "newFollows": 21,
+    "residentBricks": 11,
+    "bonusBricks": 1,
+    "bonusBy": "@froinky4zz",
+    "housed": [
+      "@foidslayer2983",
+      "@loryjabled",
+      "@jamesmiddleton09",
+      "@inkmachinekidd",
+      "@mrslickbert",
+      "@whoss.cam_"
+    ],
+    "built": [
+      4,
+      5
+    ],
+    "newBags": 0,
+    "used": 0,
+    "rise": 1,
+    "movedIn": [
+      "@indio_jero0402",
+      "@the_king_logesh_18",
+      "@worthless_bastards_daughter",
+      "@kelky_451",
+      "@tresejotos",
+      "@zeffer_lh",
+      "@autisticguy2011",
+      "@j0nath4n.c4t",
+      "@themagicman400",
+      "@pitha1879_santhat",
+      "@froinky4zz"
+    ],
+    "became": []
+  }
+}

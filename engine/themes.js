@@ -38,7 +38,7 @@ export function floorTheme(floor, tenants) {
   const kits = floor.tenants.map(id => kitOf(byId(id)?.job));
   const type = ALIAS[floor.type] || floor.type;
   if (type === 'home') return { key: 'home', themed: false, name: floor.name, kits };
-  if (KITS[type]) return { key: type, themed: true, name: KITS[type].name, kits };
+  if (KITS[type]) return { key: type, themed: true, name: floor.name || KITS[type].name, kits }; // a plot keeps the name it was given
   const count = {};
   for (const k of kits) if (k) count[k] = (count[k] || 0) + 1;
   const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0];

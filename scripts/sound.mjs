@@ -23,20 +23,48 @@ await mkdir(voDir, { recursive: true });
 
 // clean, trimmed, 44.1 kHz mono float samples
 const VOICE_FX = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.8:0.6:28:0.12';
+// ep.voiceTempo > 1 speeds the voice up without changing its pitch
 function decode(file) {
-  const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-af', VOICE_FX, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
+  const fx = ep.voiceTempo && ep.voiceTempo !== 1 ? `${VOICE_FX},atempo=${ep.voiceTempo}` : VOICE_FX;
+  const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-af', fx, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
   return new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
 }
 
 // One ElevenLabs request per line. The file name is a hash of everything that
 // shapes the audio, so an unchanged line is never paid for twice.
 let eleven = null;
+const cacheKey = req => createHash('sha1').update(JSON.stringify([voice.voiceId, req])).digest('hex').slice(0, 10);
+// words → audio file, from the order of lines in this episode's last vo.json
+let prevMap = null;
+const INDEX = join(ROOT, 'audio', 'vo-cache', 'index.json');
+const remembered = {};
+function remember(say, file) { remembered[`${voice.voiceId}|${say}`] = file.split('/').pop(); return file; }
+async function saveIndex() {
+  const idx = JSON.parse(await readFile(INDEX, 'utf8').catch(() => '{}'));
+  await writeFile(INDEX, JSON.stringify({ ...idx, ...remembered }, null, 1) + '\n');
+}
+async function previousLines() {
+  if (prevMap) return prevMap;
+  prevMap = {};
+  const idx = JSON.parse(await readFile(INDEX, 'utf8').catch(() => '{}'));
+  for (const [k, f] of Object.entries(idx)) if (k.startsWith(voice.voiceId + '|') && await access(join(ROOT, 'audio', 'vo-cache', f)).then(() => true, () => false)) prevMap[k.slice(voice.voiceId.length + 1)] = join(ROOT, 'audio', 'vo-cache', f);
+  const old = JSON.parse(await readFile(join(ROOT, 'episodes', `${id}.vo.json`), 'utf8').catch(() => '{"lines":[]}')).lines;
+  for (const [i, l] of old.entries()) {
+    const req = { text: l.say, modelId: voice.model || 'eleven_v4', voiceSettings: voice.settings || { stability: 0.5, similarityBoost: 0.75 }, previousText: old[i - 1]?.say, nextText: old[i + 1]?.say };
+    const f = join(ROOT, 'audio', 'vo-cache', `${id}-${String(i + 1).padStart(2, '0')}-${cacheKey(req)}.mp3`);
+    if (await access(f).then(() => true, () => false)) prevMap[l.say] = f;
+  }
+  return prevMap;
+}
 async function elevenLine(i, line) {
   const prev = ep.vo[i - 1]?.say, next = ep.vo[i + 1]?.say;
   const req = { text: line.say, modelId: voice.model || 'eleven_v4', voiceSettings: voice.settings || { stability: 0.5, similarityBoost: 0.75 }, previousText: prev, nextText: next };
-  const key = createHash('sha1').update(JSON.stringify([voice.voiceId, req])).digest('hex').slice(0, 10);
+  const key = cacheKey(req);
   const file = join(ROOT, 'audio', 'vo-cache', `${id}-${String(i + 1).padStart(2, '0')}-${key}.mp3`);
-  if (await access(file).then(() => true, () => false)) return file;
+  if (await access(file).then(() => true, () => false)) return remember(line.say, file);
+  // the same words were said before (only the lines around them changed): reuse them
+  const old = (await previousLines())[line.say];
+  if (old) { console.log(`  reused line ${i + 1}: "${line.say}"`); return remember(line.say, old); }
   if (!process.env.ELEVENLABS_API_KEY) throw new Error('ELEVENLABS_API_KEY is not set: run `npx -y @elevenlabs/cli@latest onboard init` in this folder');
   if (!eleven) { const { ElevenLabsClient } = await import('@elevenlabs/elevenlabs-js'); eleven = new ElevenLabsClient(); }
   const stream = await eleven.textToSpeech.convert(voice.voiceId, { ...req, outputFormat: 'mp3_44100_128' });
@@ -44,7 +72,7 @@ async function elevenLine(i, line) {
   await mkdir(join(ROOT, 'audio', 'vo-cache'), { recursive: true });
   await writeFile(file, Buffer.concat(chunks));
   console.log(`  generated line ${i + 1}: "${line.say}"`);
-  return file;
+  return remember(line.say, file);
 }
 
 const lines = [];
@@ -60,6 +88,7 @@ for (const [i, line] of ep.vo.entries()) {
   const samples = decode(src);
   lines.push({ at: line.at, dur: +(samples.length / SR).toFixed(3), say: line.say, samples });
 }
+if (voice.engine === 'elevenlabs') await saveIndex();
 // warn when a line runs into the next one
 lines.forEach((l, i) => {
   const next = lines[i + 1];

@@ -1,0 +1,150 @@
+{
+  "voice": "elevenlabs:George",
+  "lines": [
+    {
+      "at": 0.3,
+      "dur": 1.847,
+      "say": "Eleven of you moved in last night."
+    },
+    {
+      "at": 2.347,
+      "dur": 1.562,
+      "say": "And one of you is a shark."
+    },
+    {
+      "at": 4.509,
+      "dur": 1.704,
+      "say": "The tower grew two floors."
+    },
+    {
+      "at": 9.113,
+      "dur": 2.417,
+      "say": "Thirty-nine. One short."
+    },
+    {
+      "at": 11.78,
+      "dur": 3.074,
+      "say": "So our new mason laid the last one himself."
+    },
+    {
+      "at": 15.303999999999998,
+      "dur": 1.887,
+      "say": "Floor four: the kitchen."
+    },
+    {
+      "at": 17.391000000000002,
+      "dur": 1.928,
+      "say": "Floor five: the shop."
+    },
+    {
+      "at": 19.569000000000003,
+      "dur": 1.344,
+      "say": "The cook got the kitchen."
+    },
+    {
+      "at": 21.163000000000004,
+      "dur": 2.081,
+      "say": "The other rooms went to the most points."
+    },
+    {
+      "at": 23.744000000000003,
+      "dur": 1.341,
+      "say": "And you made some wishes."
+    },
+    {
+      "at": 25.785000000000007,
+      "dur": 3.341,
+      "say": "An electrician. Lights on every floor."
+    },
+    {
+      "at": 29.92600000000001,
+      "dur": 2.266,
+      "say": "Glorbus. The alien cat."
+    },
+    {
+      "at": 32.99200000000001,
+      "dur": 3.123,
+      "say": "An alien baby. It eats nails."
+    },
+    {
+      "at": 36.91500000000001,
+      "dur": 2.293,
+      "say": "A nuclear reactor. A small one."
+    },
+    {
+      "at": 40.00800000000002,
+      "dur": 2.347,
+      "say": "A cooler. With monsters."
+    },
+    {
+      "at": 43.15500000000002,
+      "dur": 2.204,
+      "say": "A radio mechanic, in the radio room."
+    },
+    {
+      "at": 46.15900000000003,
+      "dur": 3.172,
+      "say": "Our second fisher. The first one is not happy."
+    },
+    {
+      "at": 50.13100000000003,
+      "dur": 3.137,
+      "say": "A rat. In his hands. As requested."
+    },
+    {
+      "at": 54.06800000000003,
+      "dur": 1.913,
+      "say": "And the sleeper finally got a bed."
+    },
+    {
+      "at": 56.781000000000034,
+      "dur": 2.214,
+      "say": "More cats. And the ears."
+    },
+    {
+      "at": 59.79500000000004,
+      "dur": 2.902,
+      "say": "The philosopher has been thinking for two days."
+    },
+    {
+      "at": 62.89700000000004,
+      "dur": 2.36,
+      "say": "He still doesn't know why the sea is wet."
+    },
+    {
+      "at": 65.85700000000006,
+      "dur": 2.472,
+      "say": "Steve and Lory talked their way into rooms."
+    },
+    {
+      "at": 68.82900000000005,
+      "dur": 3.293,
+      "say": "Aiman said, if it gets hot, open a window."
+    },
+    {
+      "at": 72.32200000000005,
+      "dur": 2.136,
+      "say": "So he did. The pigeons left."
+    },
+    {
+      "at": 75.15800000000004,
+      "dur": 1.76,
+      "say": "The sea came up another metre."
+    },
+    {
+      "at": 77.41800000000005,
+      "dur": 2.143,
+      "say": "Twenty-one of you still sleep on the roof."
+    },
+    {
+      "at": 79.86100000000005,
+      "dur": 2.943,
+      "say": "Tag a friend. More bricks, more rooms."
+    },
+    {
+      "at": 83.10400000000004,
+      "dur": 3.571,
+      "say": "Froinky, you promised a hundred bricks. We're waiting."
+    }
+  ]
+}

@@ -93,7 +93,8 @@ async function comments() {
   // move in now (newcomers only: residents already got their points for it)
   const prevId = !arg && recent[1]?.id;
   if (prevId) {
-    const living = new Set(latest.tenants.map(t => t.handle.toLowerCase()));
+    const st = JSON.parse(await readFile(join(ROOT, 'world/state', latest.file), 'utf8'));
+    const living = new Set(st.tenants.map(t => t.handle.toLowerCase()));
     const late = (await fetchAll(prevId)).filter(c => c.username !== me.username && !living.has('@' + c.username.toLowerCase()));
     if (late.length) console.log(`+ ${late.length} late comments on the previous Reel`);
     all.push(...late);

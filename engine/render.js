@@ -3,7 +3,7 @@
 import { P } from './palette.js';
 import { WORLD as Wd, floorBottom, waterY, topY, floorsBuilt, isFlooded, wander, seedOf } from './world.js';
 import { hash, h2, clamp, makeCanvas, disc, bayer, hexToRgb } from './util.js';
-import { sprite, draw, person, prop, gull, lookFromHandle, FOUNDER_LOOK, GHOST_LOOK, WISH_LOOK, WISH_PROP } from './sprites.js';
+import { sprite, draw, person, prop, gull, lookFromHandle, FOUNDER_LOOK, GHOST_LOOK, WISH_LOOK, WISH_PROP, fin } from './sprites.js';
 import { roomPlan, paintPaper, paintRoom, paintOutside, animateRoom, setSignMeasure } from './rooms.js';
 import { text as pixText, measure } from './font.js';
 setSignMeasure(s => measure(s));
@@ -269,13 +269,34 @@ export function createRenderer() {
       const pose = a.pose || (a.walking ? (Math.floor((a.phase ?? t) / 0.15) & 1 ? 'walkA' : 'walkB') : 'stand');
       const wl = a.wish && WISH_LOOK[a.wish], wp = a.wish && WISH_PROP[a.wish];
       const spr = person(wl ? wl(a.look) : a.look, pose);
+      if (wp?.bed) { // asleep in bed: the bed, a head on the pillow, z's
+        const b = prop('bed'), bx = Math.round(a.x - 7), by = cy(a.y) - b.height + 1;
+        draw(w, b, bx, by, { alpha: a.alpha ?? 1 });
+        w.save(); w.globalAlpha *= a.alpha ?? 1; w.drawImage(spr, 0, 0, 9, 7, bx + 1, by - 2, 9, 7); w.restore();
+        w.fillStyle = P.ink; w.fillRect(bx + 6, by + 3, 12, 1);
+        const zt = (t * 0.7) % 1, zx = bx + 10 + Math.round(zt * 4), zy = by - 4 - Math.round(zt * 7); // a small pixel z
+        w.save(); w.globalAlpha *= 1 - zt * 0.6; w.fillStyle = P.white; w.fillRect(zx, zy, 3, 1); w.fillRect(zx + 1, zy + 1, 1, 1); w.fillRect(zx, zy + 2, 3, 1); w.restore();
+        continue;
+      }
+      if (wp?.glow) { w.save(); w.globalCompositeOperation = 'lighter'; for (const [r, al] of [[16, 0.06], [9, 0.1]]) { w.globalAlpha = al * (0.8 + 0.2 * Math.sin(t * 6)); disc(w, a.x + wp.dx + 3, cy(a.y) - 4, r, wp.glow); } w.restore(); }
       const lift = (a.lift || 0) + (wp?.lift || 0), alpha = a.alpha ?? 1;
       if (wp?.under || (wp && !wp.hand)) { const ps = prop(wp.prop); draw(w, ps, a.x + wp.dx, cy(a.y) - ps.height + 1 - (a.lift || 0), { alpha }); }
       draw(w, spr, a.x - 4, cy(a.y) - 16 + 1 - lift, { flip: a.flip, alpha });
-      if (wp?.hand) { const ps = prop(wp.prop); draw(w, ps, a.x + (a.flip ? -8 : wp.dx), cy(a.y) - 10 - lift, { alpha }); }
+      if (wp?.hand) { const ps = prop(wp.prop); draw(w, ps, a.x + (a.flip ? -8 : wp.dx), cy(a.y) - 10 - lift - (wp.up || 0), { alpha, flip: a.flip }); }
     }
 
     w.drawImage(front, 0, 0);
+    // the electrician's string of lights, up the outside of every floor
+    if (!extra.hide?.wire && state.tenants.some(x => x.wish?.item === 'wire')) {
+      const wx = TX + TW / 2, y0 = cy(floorBottom(1)), y1 = cy(topY(state) + 4), cols = ['#ffd84d', '#ff6a5a', '#7de0ff', '#9dff6a'];
+      w.fillStyle = P.ink; w.fillRect(wx, y1, 1, y0 - y1);
+      for (let y = y1 + 3, k = 0; y < y0; y += 7, k++) {
+        const on = Math.floor(t * 3 + k) % 4 !== 0;
+        w.fillStyle = P.ink; w.fillRect(wx - 1, y - 1, 3, 3);
+        w.fillStyle = on ? cols[k % 4] : P.grey[0]; w.fillRect(wx, y, 1, 1);
+        if (on) { w.save(); w.globalCompositeOperation = 'lighter'; w.globalAlpha = 0.12; disc(w, wx, y, 4, cols[k % 4]); w.restore(); }
+      }
+    }
     // a stolen brick in flight, the pile's missing brick
     if (extra.brickGone) { w.fillStyle = P.mortar; w.fillRect(IX + 10, cy(topY(state) + SLAB) - 6, 6, 2); }
     // flag on the roof
@@ -319,6 +340,15 @@ export function createRenderer() {
       w.fillStyle = P.sea[4]; w.fillRect(x, y0 + 126, 1, H);
       w.globalAlpha = 1;
       if (h2(x, Math.floor(t * 3)) > 0.93 || (Math.sin(x * 0.11 + t * 1.6) > 0.95)) { w.fillStyle = P.foam; w.fillRect(x, y0, 1, 1); }
+    }
+    // the shark: a fin circling the tower
+    for (const sh of extra.hide?.shark ? [] : sharksAt(state, extra.sharkT ?? t)) {
+      // its shadow under the water, then the fin
+      w.save(); w.globalAlpha = 0.35; w.fillStyle = '#0e1a2a';
+      for (let i = -14; i <= 14; i++) { const hh = Math.round(3.2 * Math.sqrt(1 - (i / 15) ** 2)); w.fillRect(Math.round(sh.x + (sh.flip ? i : -i) - 1), cy(wl) + 3, 1, hh); }
+      w.restore();
+      draw(w, fin(), sh.x - 4, cy(wl) - 7 + Math.round(Math.sin(t * 2 + sh.x * 0.05)), { flip: sh.flip });
+      w.fillStyle = P.foam; w.fillRect(Math.round(sh.x + (sh.flip ? 3 : -5)), cy(wl) + 1, 4, 1);
     }
     // moving light streaks on the water, brighter under the sun
     for (let i = 0; i < 60; i++) {
@@ -365,14 +395,23 @@ export function createRenderer() {
   return { render };
 }
 
+// residents who live in the sea (the shark), at time t: a slow lap around the tower
+export function sharksAt(state, t) {
+  return (state.tenants || []).filter(x => x.sea).map(x => {
+    const k = seedOf(x.id), a = t * 0.32 + k;
+    return { id: x.id, x: TX + Math.sin(a) * 150, flip: Math.cos(a) < 0 };
+  });
+}
 // Everyone living here, going about their day.
 export function defaultActors(state, t) {
   const list = [], roof = [];
   for (const tn of state.tenants || []) {
     const look = tn.id === 'founder' ? FOUNDER_LOOK : lookFromHandle(tn.handle);
     const seed = seedOf(tn.id);
+    if (tn.sea) continue; // drawn as a fin, see sharksAt
     if (tn.floor && !isFlooded(state, tn.floor)) {
       const m = wander(t + seed % 7, seed, IX + 14, IX + IW - 26); // keep clear of the walls and the ladder
+      if (tn.wish?.item === 'bed') { m.x = IX + IW - 32; m.walking = false; m.flip = false; }
       list.push({ id: tn.id, look, wish: tn.wish?.item, x: m.x, y: floorBottom(tn.floor) + SLAB, walking: m.walking, flip: m.flip, phase: m.phase });
     } else roof.push({ tn, look, seed });
   }

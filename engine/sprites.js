@@ -30,6 +30,7 @@ const HEAD = {
   long: ['...ooo...', '..ohhho..', '.ohhhhho.', 'ohhssshho', 'ohsesesho', 'ohsssssho', 'oh.sss.ho'],
   beanie: ['...ooo...', '..ohhho..', '.ohhhhho.', '.oHHHHHo.', '.oseseso.', '.ossssso.', '..ossso..'],
   bald: ['.........', '...ooo...', '..ossso..', '.ossssso.', '.oseseso.', '.ossssso.', '..ossso..'],
+  ears: ['o.......o', 'oHo...oHo', 'ohhhhhhho', '.ohsssho.', '.oseseso.', '.ossssso.', '..ossso..'],
   horns: ['.o.....o.', 'oho...oho', '.ohhhhho.', '.ohhhhho.', '.oseseso.', '.ossssso.', '..ossso..'],
 };
 const BODY = ['..occco..', '.occCcco.', 'occcCccco', 'osccCccso', '.occCcco.'];
@@ -68,6 +69,8 @@ const GULL = {
   stand: ['..ww.', '.wwwy', 'gwww.', 'ggww.', '.y.y.'],
 };
 export const gull = pose => sprite('gull:' + pose, GULL[pose], { w: P.white, g: P.grey[1], y: P.gold });
+export const pigeon = pose => sprite('pigeon:' + pose, GULL[pose], { w: '#9aa3b8', g: '#6d6f8a', y: '#e07a5a' });
+export const fin = () => sprite('fin', ['......o.', '.....oo.', '....ogo.', '...oggo.', '..oGggo.', '.oGgggo.', 'oGggggo.', 'oooooooo'], { o: P.ink, g: '#8a95a8', G: '#c3ccd8' });
 
 // ---------- props ----------
 const W = { o: P.ink, n: P.wood[0], N: P.wood[1], t: P.wood[2], T: P.wood[3], r: P.red[1], R: P.red[0], w: P.white, G: P.grey[0], g: P.grey[1], y: P.lamp, Y: P.gold, l: P.leaf[1], L: P.leaf[0], b: P.blue[1], B: P.blue[0] };
@@ -88,12 +91,22 @@ const PROPS = {
   heater: ['.oooo.', 'oRRRRo', 'oryryo', 'oRRRRo', 'oryryo', 'oRRRRo', 'oooooo', 'o....o'],
   cat: ['o..o....', 'oyoyo..o', 'oGGGo..o', '.oGGGooo', '.oGGGGGo', '.oo..oo.'],
   shield: ['oooooo', 'obbYbo', 'obYYbo', 'oYYYYo', 'obYYbo', '.obbo.', '..oo..'],
+  rat: ['.oo.....', 'oggo....', 'oggggoo.', 'oyggggo.', '.oooooRR'],
+  book: ['oooooo', 'obbwbo', 'obbwbo', 'obbwbo', 'oooooo'],
+  rod: ['......o', '.....o.', '....o.w', '...o..w', '..o...w', '.o....y', 'o......'],
+  wrench: ['o.o', 'ooo', '.o.', '.o.', '.o.'],
+  glorbus: ['..Y.....', '..o.....', 'o..o....', 'oyoyo..o', 'olllo..o', '.olllooo', '.olllllo', '.oo..oo.'],
+  alienbaby: ['.o.o.....', '.lll.....', 'lylyl..G.', '.lll...G.', '.l.l..GGG'],
+  reactor: ['.ooooo.', 'oLlLlLo', 'oyyyyyo', 'oLoyoLo', 'oLyoyLo', 'oyyyyyo', 'oLlLlLo', '.ooooo.'],
+  cooler: ['oooooooo', 'oGGGGGGo', 'oooooooo', 'owlwwrwo', 'owLwwRwo', 'owwwwwwo', 'oooooooo'],
+  cats2: ['o..o.........o..o....', 'oyoyo..o.....oyoyo..o', 'oGGGo..o.....oYYYo..o', '.oGGGooo......oYYYooo', '.oGGGGGo......oYYYYYo', '.oo..oo.......oo..oo.'],
   filter: ['.ooooo..', 'oGGGGGo.', 'obbbbboo', 'obBbbbGo', 'obbbbboo', 'obbBbbo.', 'oGGGGGo.', '.ooooo..'],
 };
 export const prop = name => sprite('prop:' + name, PROPS[name], W);
 
 // a wish someone was granted, carried with them (see render.js)
 export const WISH_LOOK = {
+  catboy: look => ({ ...look, style: 'ears' }),
   monster: look => ({ ...look, style: 'horns', skin: '#7ab85a', skinD: '#4f8a3a', hair: '#3f6e2e', hairD: '#2a4a1e', shirt: '#5a9a48', shirtD: '#3f6e2e' }),
 };
 export const WISH_PROP = {        // prop, x offset from the person, lift for the person
@@ -102,4 +115,15 @@ export const WISH_PROP = {        // prop, x offset from the person, lift for th
   shield: { prop: 'shield', dx: 4, hand: true },
   filter: { prop: 'filter', dx: 7 },
   crate: { prop: 'crate', dx: -4, lift: 7, under: true },
+  catboy: { prop: 'cats2', dx: -24 },
+  glorbus: { prop: 'glorbus', dx: -11 },
+  alienbaby: { prop: 'alienbaby', dx: 7 },
+  bricks: { prop: 'bricks', dx: 7 },
+  reactor: { prop: 'reactor', dx: 7, glow: '#7dff6a' },
+  cooler: { prop: 'cooler', dx: 7 },
+  rat: { prop: 'rat', dx: 3, hand: true },
+  book: { prop: 'book', dx: 4, hand: true },
+  rod: { prop: 'rod', dx: 5, hand: true, up: 4 },
+  radio: { prop: 'wrench', dx: 6, hand: true },
+  bed: { prop: 'bed', bed: true },
 };

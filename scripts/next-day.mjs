@@ -17,7 +17,7 @@ const input = await read(`world/input/day-${pad(day)}.json`);
 if (input.shares == null) throw new Error(`Fill in "shares" in world/input/day-${pad(day)}.json first (0 if unknown).`);
 const rules = await read('world/rules.json');
 
-const s = applyDay(prev, { followers: input.followers, shares: input.shares, storm: !!input.storm, comments: input.comments.filter(c => !c.skip) }, rules); // skip = left out on review
+const s = applyDay(prev, { followers: input.followers, shares: input.shares, storm: !!input.storm, bonus: input.bonus, plots: input.plots, comments: input.comments.filter(c => !c.skip) }, rules); // skip = left out on review
 const d = s.today;
 const line = [`Day ${day}.`, `${d.movedIn.length} moved in.`, d.built.length ? `Built floor ${d.built.join(', ')}.` : `${s.bricks}/${rules.bricks_per_floor} bricks.`,
   `The sea rose ${d.rise} m.`, ...(d.became || []).map(b => `Floor ${b.floor} became the ${b.name}.`)].join(' ');
