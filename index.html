@@ -33,7 +33,10 @@
 
   <div class="panel" data-panel="room">
     <form class="search" id="find">
-      <input id="q" placeholder="@handle or floor number" autocomplete="off" aria-label="Your handle or a floor number">
+      <div class="qwrap">
+        <input id="q" placeholder="@handle, job or floor number" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search residents by handle, job or floor" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+        <ul id="sugg" role="listbox" hidden></ul>
+      </div>
       <button class="btn">Fly there</button>
     </form>
     <div id="me"></div>

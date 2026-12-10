@@ -273,7 +273,7 @@ function renderMe(missing) {
       h('div', {}, h('h2', {}, t.handle), h('div', { class: 'sub' }, `${t.job}${t.fact ? ' · ' + t.fact : ''}`),
         h('div', { class: 'sub' }, t.floor ? floorLabel(t.floor) : 'On the roof, waiting for a floor', ` · moved in day ${t.day}`)),
       h('button', { class: 'btn ghost', 'aria-label': 'Close', onclick: () => { selected = null; renderMe(); } }, '×')),
-    !t.floor ? h('div', { class: 'note' }, `No dry room free yet. The next floor needs ${rules.bricks_per_floor - state.bricks} more bricks (follows).`) : null,
+    !t.floor ? h('div', { class: 'note' }, `No dry room free yet. The next floor needs ${rules.bricks_per_floor - state.bricks} more bricks (move-ins + follows).`) : null,
     h('button', { class: 'action', onclick: () => shareRoom(t) }, '📸', h('span', {}, h('b', {}, 'Share my room'), h('small', {}, `Post it on your story, tag ${config.handle}: +${rules.points.story} pts`))),
     h('button', { class: 'action blue', onclick: () => copyInvite(t) }, '✉', h('span', {}, h('b', {}, 'Invite a neighbour'), h('small', {}, `+${rules.points.recruit} pts when they move in`))),
     h('div', { class: 'action grey', style: 'cursor:default' }, '⌂', h('span', {}, h('b', {}, title), h('small', {}, t.staff ? 'runs the tower' : pos.toCaptain ? `${pos.toCaptain} pts this week to become captain of floor ${t.floor}` : pos.isCaptain ? 'top of the floor this week' : ''))),
@@ -292,6 +292,49 @@ function renderMe(missing) {
       h('div', { class: 'earn' }, EARN.flatMap(([k, a, b]) => [h('div', { class: 'pts' }, `+${rules.points[k]}`), h('div', {}, h('b', {}, a), h('br'), h('span', { class: 'sub' }, b))]))),
     h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn ghost', onclick: () => { $('#q').value = ''; $('#q').focus(); } }, 'Look up another'))));
 }
+
+// ---------- suggestions as you type: handle (with or without @, dots, underscores), job, floor ----------
+const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+let sugg = [], hi = -1;
+function suggest() {
+  const raw = $('#q').value.trim(), q = norm(raw), list = $('#sugg');
+  sugg = [];
+  if (q && !/^\d+$/.test(raw)) {
+    const score = t => {
+      const h = norm(t.handle), j = norm(t.job);
+      if (h.startsWith(q)) return 0;
+      if (h.includes(q)) return 1;
+      if (j.startsWith(q)) return 2;
+      if (j.includes(q)) return 3;
+      return 9;
+    };
+    sugg = state.tenants.filter(t => !t.staff).map(t => [score(t), t]).filter(([k]) => k < 9)
+      .sort((a, b) => a[0] - b[0] || a[1].handle.localeCompare(b[1].handle)).slice(0, 8).map(([, t]) => t);
+  }
+  hi = sugg.length ? 0 : -1;
+  const where = t => t.sea ? 'IN THE SEA' : t.floor ? `FLOOR ${t.floor}` : 'ROOF';
+  const mark = (txt, part) => { const i = txt.toLowerCase().indexOf(part.toLowerCase().replace(/^@/, '')); return part && i >= 0 ? [txt.slice(0, i), h('b', {}, txt.slice(i, i + part.replace(/^@/, '').length)), txt.slice(i + part.replace(/^@/, '').length)] : [txt]; };
+  list.replaceChildren(...sugg.map((t, i) => h('li', { role: 'option', id: 'sg' + i, class: i === hi ? 'on' : '', 'aria-selected': String(i === hi),
+    onpointerdown: e => { e.preventDefault(); pickSugg(t); } },
+    h('span', { class: 'sh' }, ...mark(t.handle, raw)), h('span', { class: 'sj' }, t.job), h('span', { class: 'sw' }, where(t)))));
+  list.hidden = !sugg.length;
+  $('#q').setAttribute('aria-expanded', String(!!sugg.length));
+}
+function pickSugg(t) { $('#q').value = t.handle; closeSugg(); select(t); $('#q').blur(); }
+function closeSugg() { sugg = []; hi = -1; $('#sugg').hidden = true; $('#q').setAttribute('aria-expanded', 'false'); }
+$('#q').addEventListener('input', suggest);
+$('#q').addEventListener('focus', () => { if ($('#q').value.trim()) suggest(); });
+$('#q').addEventListener('blur', () => setTimeout(closeSugg, 120));
+$('#q').addEventListener('keydown', e => {
+  if ($('#sugg').hidden) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + sugg.length) % sugg.length;
+    [...$('#sugg').children].forEach((li, i) => { li.classList.toggle('on', i === hi); li.setAttribute('aria-selected', String(i === hi)); });
+    $('#sugg').children[hi]?.scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter' && hi >= 0) { e.preventDefault(); pickSugg(sugg[hi]); }
+  else if (e.key === 'Escape') closeSugg();
+});
 
 $('#find').addEventListener('submit', e => {
   e.preventDefault();

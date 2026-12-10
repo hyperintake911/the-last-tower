@@ -4,10 +4,10 @@
   "towerName": null,
   "stats": {
     "followers": 43,
-    "comments": 19,
+    "comments": 20,
     "shares": 0
   },
-  "bricks": 0,
+  "bricks": 1,
   "water_m": 2,
   "sandbags": 0,
   "floors": [
@@ -848,6 +848,23 @@
         "quote": "I CAN BRING 100 BRICKS",
         "day": 3
       }
+    },
+    {
+      "id": "@maapalacioru",
+      "handle": "@maapalacioru",
+      "job": "GARDENER",
+      "fact": "",
+      "floor": null,
+      "day": 3,
+      "shop": null,
+      "points": {
+        "move_in": 10,
+        "comments": 10
+      },
+      "week": {
+        "n": 1,
+        "pts": 20
+      }
     }
   ],
   "plots": [
@@ -889,7 +906,7 @@
   "log": [
     "Day 1. One floor. One resident. The sea is rising.",
     "Day 2. 26 moved in. Built floor 2, 3. The sea rose 1 m.",
-    "Day 3. 11 moved in. Built floor 4, 5. The sea rose 1 m."
+    "Day 3. 12 moved in. Built floor 4, 5. The sea rose 1 m."
   ],
   "history": [
     {
@@ -911,7 +928,7 @@
     {
       "day": 3,
       "followers": 43,
-      "residents": 38,
+      "residents": 39,
       "floors": 5,
       "sea": 2,
       "top": 17.5
@@ -919,7 +936,7 @@
   ],
   "today": {
     "newFollows": 21,
-    "residentBricks": 11,
+    "residentBricks": 12,
     "bonusBricks": 1,
     "bonusBy": "@froinky4zz",
     "housed": [
@@ -948,7 +965,8 @@
       "@j0nath4n.c4t",
       "@themagicman400",
       "@pitha1879_santhat",
-      "@froinky4zz"
+      "@froinky4zz",
+      "@maapalacioru"
     ],
     "became": []
   }

@@ -46,6 +46,7 @@ h3 { font-size: 11px; letter-spacing: 2px; color: var(--gold); margin: 18px 0 8p
 h3:first-child { margin-top: 0; }
 .muted { color: var(--muted); }
 .search { display: flex; gap: 6px; }
+.qwrap { position: relative; flex: 1; min-width: 0; display: flex; }
 .search input { flex: 1; background: var(--ink2); border: 2px solid var(--line); color: var(--white); padding: 9px 10px; font: inherit; min-width: 0; }
 .search input:focus { outline: none; border-color: var(--gold); }
 .btn { background: var(--gold); color: var(--ink); border: 0; padding: 9px 12px; font-weight: 700; box-shadow: 0 3px 0 var(--goldD); }
@@ -116,3 +117,13 @@ table.pts { width: 100%; border-collapse: collapse; } table.pts td { padding: 5p
   .chip { min-width: 56px; padding: 2px 8px; } .chip b { font-size: 13px; } .chip span { font-size: 9px; }
   .ticker { display: none; }
 }
+
+/* search suggestions */
+#sugg { position: absolute; left: 0; right: 0; top: calc(100% + 2px); z-index: 30; margin: 0; padding: 0; list-style: none; background: var(--ink); border: 2px solid var(--gold); max-height: 300px; overflow-y: auto; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+#sugg li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "h w" "j w"; gap: 1px 8px; padding: 8px 10px; cursor: pointer; border-bottom: 1px solid var(--line); }
+#sugg li:last-child { border-bottom: 0; }
+#sugg li.on, #sugg li:hover { background: var(--ink3); }
+#sugg .sh { grid-area: h; color: var(--white); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sugg .sh b { color: var(--gold); font-weight: inherit; }
+#sugg .sj { grid-area: j; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sugg .sw { grid-area: w; align-self: center; color: var(--gold); font-size: 11px; }
